@@ -1,0 +1,3186 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MERVEILLEUX CHARMAINE — Maison de Subliminal</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cormorant Garamond, Playfair Display & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Playfair Display"', '"Cormorant Garamond"', 'serif'],
+                        editorial: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        ivory: 'var(--text-primary)',
+                        champagne: 'var(--accent-primary)',
+                        rosewish: 'var(--accent-secondary)',
+                        pearl: '#C8E2F0',
+                        crimson: {
+                            950: '#160407',
+                            900: '#24070C',
+                            800: '#350B13',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* ============================================================== */
+        /* COUTURE COLOR WORLDS                                           */
+        /* Default (Lobby): Pearl Cream & Warm Silk Ivory (#FAF6F0)       */
+        /* Act I (theme-debut): Deep Royal Crimson Velvet (#160407)       */
+        /* ============================================================== */
+        :root {
+            --bg-base: #FAF6F0;
+            --bg-surface: #F2EBE0;
+            --bg-surface-elevated: #FFFDF9;
+            --bg-header: rgba(250, 246, 240, 0.90);
+            --bg-inset: rgba(235, 224, 209, 0.65);
+            --text-primary: #231715;
+            --text-muted: #5A463E;
+            --text-subtle: #846D62;
+            --accent-primary: #A67C46;
+            --accent-secondary: #9C5A63;
+            --btn-text: #FFFDF9;
+            --border-subtle: rgba(166, 124, 70, 0.26);
+            --border-strong: rgba(166, 124, 70, 0.62);
+            --glow-radial-1: rgba(166, 124, 70, 0.09);
+            --glow-radial-2: rgba(212, 165, 165, 0.12);
+            --glow-top: rgba(242, 232, 217, 0.85);
+            --card-shadow: 0 14px 36px -14px rgba(58, 38, 24, 0.14);
+            --card-hover-shadow: 0 20px 46px -12px rgba(166, 124, 70, 0.22);
+            --star-rgb: 166, 124, 70;
+            --link-rgb: 176, 118, 126;
+        }
+
+        body.theme-debut {
+            --bg-base: #160407;
+            --bg-surface: #24070C;
+            --bg-surface-elevated: #2D0910;
+            --bg-header: rgba(22, 4, 7, 0.92);
+            --bg-inset: rgba(14, 2, 5, 0.65);
+            --text-primary: #F6F0E8;
+            --text-muted: rgba(246, 240, 232, 0.78);
+            --text-subtle: rgba(246, 240, 232, 0.54);
+            --accent-primary: #D4B483;
+            --accent-secondary: #E8B4B8;
+            --btn-text: #160407;
+            --border-subtle: rgba(212, 180, 131, 0.24);
+            --border-strong: rgba(212, 180, 131, 0.58);
+            --glow-radial-1: rgba(232, 180, 184, 0.10);
+            --glow-radial-2: rgba(212, 180, 131, 0.12);
+            --glow-top: rgba(74, 14, 25, 0.75);
+            --card-shadow: 0 14px 36px -12px rgba(0, 0, 0, 0.6);
+            --card-hover-shadow: 0 20px 46px -10px rgba(212, 180, 131, 0.18);
+            --star-rgb: 212, 180, 131;
+            --link-rgb: 232, 180, 184;
+        }
+
+        /* Base Styles */
+        body {
+            background-color: var(--bg-base);
+            color: var(--text-primary);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            -webkit-font-smoothing: antialiased;
+            letter-spacing: 0.01em;
+            transition: background-color 0.85s cubic-bezier(0.22, 1, 0.36, 1), color 0.5s ease;
+        }
+
+        /* Adaptive Text Helpers */
+        .text-ivory\/85, .text-ivory\/90, .text-ivory\/95 { color: var(--text-primary); opacity: 0.92; }
+        .text-ivory\/80, .text-ivory\/75, .text-ivory\/70, .text-ivory\/65 { color: var(--text-muted); }
+        .text-ivory\/60, .text-ivory\/55, .text-ivory\/50, .text-ivory\/45, .text-ivory\/40 { color: var(--text-subtle); }
+
+        .surface-pill {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+        }
+        .surface-inset {
+            background-color: var(--bg-inset);
+            border: 1px solid var(--border-subtle);
+        }
+
+        /* Enchanted Backdrop */
+        .quiet-backdrop {
+            background-image: 
+                radial-gradient(circle at 20% 10%, var(--glow-radial-2) 0%, transparent 44%),
+                radial-gradient(circle at 80% 15%, var(--glow-radial-1) 0%, transparent 48%),
+                radial-gradient(circle at 50% 0%, var(--glow-top) 0%, var(--bg-base) 72%);
+        }
+
+        header.maison-header {
+            background-color: var(--bg-header);
+            transition: background-color 0.85s ease, border-color 0.85s ease;
+        }
+
+        footer.maison-footer {
+            background-color: var(--bg-surface);
+            transition: background-color 0.85s ease, border-color 0.85s ease;
+        }
+
+        /* Floating Fairy Stardust & Crystal Wave Canvas */
+        #stardust-canvas {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* ============================================================== */
+        /* PRELOADER SILK CURTAIN REVEAL                                  */
+        /* ============================================================== */
+        #maison-preloader {
+            position: fixed;
+            inset: 0;
+            z-index: 10000;
+            display: flex;
+            pointer-events: auto;
+            overflow: hidden;
+            transition: opacity 0.6s ease, visibility 0.6s ease;
+        }
+        #maison-preloader.opened {
+            pointer-events: none;
+        }
+        #maison-preloader.hidden-done {
+            opacity: 0;
+            visibility: hidden;
+            display: none;
+        }
+        .velvet-door {
+            width: 50%;
+            height: 100%;
+            position: relative;
+            background: radial-gradient(circle at center, #FAF6F0 0%, #EDE3D3 88%);
+            transition: transform 1.45s cubic-bezier(0.76, 0, 0.24, 1);
+            will-change: transform;
+            box-shadow: inset 0 0 80px rgba(120, 88, 52, 0.14);
+        }
+        .velvet-door-left {
+            border-right: 1px solid rgba(166, 124, 70, 0.42);
+            background-image: 
+                repeating-linear-gradient(90deg, rgba(255,255,255,0.28) 0px, rgba(166,124,70,0.05) 18px, rgba(255,255,255,0.28) 36px),
+                radial-gradient(circle at 100% 50%, rgba(166, 124, 70, 0.14), #FAF6F0 78%);
+        }
+        .velvet-door-right {
+            border-left: 1px solid rgba(166, 124, 70, 0.42);
+            background-image: 
+                repeating-linear-gradient(90deg, rgba(255,255,255,0.28) 0px, rgba(166,124,70,0.05) 18px, rgba(255,255,255,0.28) 36px),
+                radial-gradient(circle at 0% 50%, rgba(166, 124, 70, 0.14), #FAF6F0 78%);
+        }
+        #maison-preloader.opened .velvet-door-left {
+            transform: translateX(-102%);
+        }
+        #maison-preloader.opened .velvet-door-right {
+            transform: translateX(102%);
+        }
+        .preloader-crest {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 10;
+            text-align: center;
+            transition: opacity 0.55s ease, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        #maison-preloader.opened .preloader-crest {
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(1.14);
+        }
+        .wax-seal-medallion {
+            width: 112px;
+            height: 112px;
+            margin: 0 auto 18px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 30%, #DFC08E 0%, #B88E52 58%, #8E6834 100%);
+            box-shadow: 0 0 0 6px rgba(166, 124, 70, 0.16), 0 18px 40px rgba(68, 46, 24, 0.25), inset 0 2px 6px rgba(255,255,255,0.6);
+            display: grid;
+            place-items: center;
+            position: relative;
+            animation: waxPulse 2.4s ease-in-out infinite;
+        }
+        .wax-seal-medallion::before {
+            content: "";
+            position: absolute;
+            inset: 8px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 253, 249, 0.55);
+        }
+        @keyframes waxPulse {
+            0%, 100% { box-shadow: 0 0 0 6px rgba(166, 124, 70, 0.16), 0 18px 40px rgba(68, 46, 24, 0.25); }
+            50% { box-shadow: 0 0 0 12px rgba(166, 124, 70, 0.24), 0 0 34px rgba(166, 124, 70, 0.35); }
+        }
+
+        /* Crisp 1px Adaptive Borders */
+        .border-quiet {
+            border: 1px solid var(--border-subtle);
+        }
+        .border-quiet-b {
+            border-bottom: 1px solid var(--border-subtle);
+        }
+        .border-quiet-t {
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        /* Enchanted Surface Card */
+        .quiet-card {
+            background: linear-gradient(160deg, var(--bg-surface-elevated) 0%, var(--bg-surface) 100%);
+            border: 1px solid var(--border-subtle);
+            box-shadow: var(--card-shadow);
+            transition: border-color 0.4s ease, box-shadow 0.4s ease, transform 0.4s ease, background 0.85s ease;
+            transform-style: preserve-3d;
+            will-change: transform;
+            position: relative;
+            overflow: hidden;
+        }
+        .quiet-card:hover {
+            border-color: var(--border-strong);
+            box-shadow: var(--card-hover-shadow);
+        }
+        .quiet-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 15;
+            pointer-events: none;
+            background: radial-gradient(340px circle at var(--card-mx, 50%) var(--card-my, 50%), rgba(212, 180, 131, 0.14), rgba(232, 180, 184, 0.06) 40%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.35s ease;
+        }
+        .quiet-card:hover::before {
+            opacity: 1;
+        }
+
+        /* ============================================================== */
+        /* HERO STAINED GLASS & CANDLELIGHT AURA                          */
+        /* ============================================================== */
+        .hero-candle-aura {
+            position: absolute;
+            inset: -18px;
+            border-radius: 16px;
+            background: radial-gradient(circle at 50% 45%, rgba(166, 124, 70, 0.22), rgba(212, 165, 165, 0.14) 45%, transparent 72%);
+            filter: blur(22px);
+            z-index: 0;
+            pointer-events: none;
+            animation: candleBreathe 5.5s ease-in-out infinite alternate;
+        }
+        @keyframes candleBreathe {
+            0% { opacity: 0.55; transform: scale(0.96); }
+            100% { opacity: 0.95; transform: scale(1.03); }
+        }
+        .stained-glass-corner {
+            position: absolute;
+            width: 22px;
+            height: 22px;
+            pointer-events: none;
+            z-index: 25;
+            border-color: var(--accent-primary);
+            opacity: 0.75;
+        }
+        .stained-glass-corner.tl { top: 8px; left: 8px; border-top: 1px solid; border-left: 1px solid; }
+        .stained-glass-corner.tr { top: 8px; right: 8px; border-top: 1px solid; border-right: 1px solid; }
+        .stained-glass-corner.bl { bottom: 8px; left: 8px; border-bottom: 1px solid; border-left: 1px solid; }
+        .stained-glass-corner.br { bottom: 8px; right: 8px; border-bottom: 1px solid; border-right: 1px solid; }
+
+        /* LIQUID GOLD FOIL SHIMMER & SPECULAR SHEEN */
+        .foil-sheen-frame {
+            position: relative;
+            overflow: hidden;
+        }
+        .foil-sheen-frame::after {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -75%;
+            width: 55%;
+            height: 200%;
+            background: linear-gradient(
+                105deg,
+                rgba(255, 255, 255, 0) 0%,
+                rgba(255, 255, 255, 0.14) 35%,
+                rgba(212, 180, 131, 0.34) 50%,
+                rgba(255, 255, 255, 0.14) 65%,
+                rgba(255, 255, 255, 0) 100%
+            );
+            transform: rotate(22deg);
+            pointer-events: none;
+            z-index: 20;
+            transition: left 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .foil-sheen-frame:hover::after {
+            left: 135%;
+        }
+
+        /* Editorial Image Frame & Smooth Hover Zoom */
+        .editorial-frame {
+            position: relative;
+            overflow: hidden;
+            background-color: var(--bg-surface);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+        .editorial-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), filter 0.5s ease;
+            filter: brightness(0.97) contrast(1.02);
+        }
+        .quiet-card:hover .editorial-frame img {
+            transform: scale(1.05);
+            filter: brightness(1.02);
+        }
+        .editorial-vignette {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(24, 15, 13, 0.72) 0%, rgba(24, 15, 13, 0.08) 52%, rgba(24, 15, 13, 0.12) 100%);
+            pointer-events: none;
+        }
+
+        /* Refined Buttons with Liquid Gold Foil Sweep */
+        .btn-gold {
+            background: linear-gradient(135deg, #BA8E52 0%, #A67C46 50%, #8E6633 100%);
+            color: var(--btn-text);
+            box-shadow: 0 4px 18px rgba(166, 124, 70, 0.25);
+            transition: opacity 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease, background 0.6s ease;
+            position: relative;
+            overflow: hidden;
+            isolation: isolate;
+        }
+        body.theme-debut .btn-gold {
+            background: linear-gradient(135deg, #E5C89B 0%, #D4B483 50%, #C29B61 100%);
+            color: #160407;
+            box-shadow: 0 4px 20px rgba(212, 180, 131, 0.28);
+        }
+        .btn-gold::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -120%;
+            width: 80%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+            transform: skewX(-22deg);
+            animation: goldBtnShimmer 4.8s ease-in-out infinite;
+            pointer-events: none;
+        }
+        @keyframes goldBtnShimmer {
+            0%, 62% { left: -120%; }
+            100% { left: 160%; }
+        }
+        .btn-gold:hover {
+            opacity: 0.96;
+            box-shadow: 0 8px 26px rgba(166, 124, 70, 0.36);
+        }
+
+        .btn-outline-gold {
+            background-color: transparent;
+            border: 1px solid var(--border-subtle);
+            color: var(--text-primary);
+            transition: border-color 0.25s ease, color 0.25s ease, background-color 0.25s ease;
+            position: relative;
+            overflow: hidden;
+            isolation: isolate;
+        }
+        .btn-outline-gold::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: rgba(166, 124, 70, 0.12);
+            transform: translateX(-102%);
+            transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+            z-index: -1;
+        }
+        .btn-outline-gold:hover {
+            border-color: var(--accent-primary);
+            color: var(--accent-primary);
+        }
+        .btn-outline-gold:hover::before {
+            transform: none;
+        }
+
+        /* STAGGERED BLUR-TO-SHARP SCROLL REVEAL & PARALLAX */
+        .reveal-item {
+            opacity: 0;
+            filter: blur(8px);
+            transform: translateY(24px) scale(0.985);
+            transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                        filter 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+            transition-delay: var(--reveal-delay, 0ms);
+            will-change: opacity, filter, transform;
+        }
+        .reveal-item.is-visible {
+            opacity: 1;
+            filter: blur(0);
+            transform: translateY(0) scale(1);
+        }
+        #hero-parallax-frame {
+            will-change: transform;
+            transition: transform 0.12s ease-out;
+        }
+
+        /* 432HZ CRYSTAL SOUND RIPPLES & VISUALIZER */
+        #ambient-toggle-btn {
+            position: relative;
+            overflow: visible;
+        }
+        .crystal-ripple-ring {
+            position: absolute;
+            inset: -4px;
+            border-radius: 999px;
+            border: 1px solid var(--accent-primary);
+            pointer-events: none;
+            opacity: 0;
+        }
+        .playing-audio .crystal-ripple-ring:nth-child(1) {
+            animation: crystalRipple 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+        }
+        .playing-audio .crystal-ripple-ring:nth-child(2) {
+            animation: crystalRipple 2.4s cubic-bezier(0.16, 1, 0.3, 1) 1.2s infinite;
+        }
+        @keyframes crystalRipple {
+            0% { transform: scale(0.96); opacity: 0.75; }
+            100% { transform: scale(1.42, 1.85); opacity: 0; }
+        }
+        .crystal-wave-bars {
+            display: inline-flex;
+            align-items: center;
+            gap: 2.5px;
+            height: 16px;
+        }
+        .crystal-wave-bars span {
+            width: 2px;
+            height: 4px;
+            border-radius: 2px;
+            background: linear-gradient(to top, var(--accent-primary), var(--accent-secondary));
+            transition: height 0.2s ease;
+        }
+        .crystal-wave-bars.active span {
+            animation: crystalDance 0.75s ease-in-out infinite alternate;
+        }
+        .crystal-wave-bars.active span:nth-child(2) { animation-delay: 0.15s; }
+        .crystal-wave-bars.active span:nth-child(3) { animation-delay: 0.35s; }
+        .crystal-wave-bars.active span:nth-child(4) { animation-delay: 0.2s; }
+        .crystal-wave-bars.active span:nth-child(5) { animation-delay: 0.45s; }
+        @keyframes crystalDance {
+            0% { height: 3px; opacity: 0.55; }
+            100% { height: 15px; opacity: 1; }
+        }
+
+        /* VELLUM PAGE FLIP & STARLIGHT FLASH */
+        .chapter-book-stage {
+            perspective: 1400px;
+        }
+        .vellum-page-card {
+            transform-origin: left center;
+            transform-style: preserve-3d;
+            position: relative;
+        }
+        .vellum-page-card.flipping {
+            animation: vellumPageTurn 0.68s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        @keyframes vellumPageTurn {
+            0% {
+                opacity: 0.25;
+                filter: blur(4px);
+                transform: rotateY(-12deg) translateX(18px) scale(0.985);
+            }
+            100% {
+                opacity: 1;
+                filter: blur(0);
+                transform: rotateY(0deg) translateX(0) scale(1);
+            }
+        }
+        .chapter-starlight-flash {
+            animation: starlightTitleGlow 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        @keyframes starlightTitleGlow {
+            0% {
+                text-shadow: 0 0 22px rgba(166, 124, 70, 0.65);
+                letter-spacing: 0.03em;
+            }
+            100% {
+                text-shadow: none;
+                letter-spacing: normal;
+            }
+        }
+
+        /* Navigation Tab Indicator */
+        .nav-item {
+            position: relative;
+            color: var(--text-muted);
+            transition: color 0.25s ease;
+        }
+        .nav-item:hover,
+        .nav-item.active {
+            color: var(--accent-primary);
+        }
+        .nav-item.active::after {
+            content: '✦';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: -11px;
+            font-size: 8px;
+            color: var(--accent-primary);
+        }
+
+        /* Smooth Page Transitions */
+        .spa-page {
+            display: none;
+            position: relative;
+            z-index: 2;
+            animation: quietFade 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        .spa-page.active {
+            display: block;
+        }
+
+        @keyframes quietFade {
+            from { opacity: 0; transform: translateY(14px) scale(0.992); filter: blur(3px); }
+            to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+        }
+
+        /* BESPOKE CHARMAINE SIGNATURE EFFECTS */
+        #curtain-transition {
+            position: fixed;
+            inset: 0;
+            z-index: 9990;
+            pointer-events: none;
+            background: linear-gradient(120deg, transparent 0%, rgba(166, 124, 70, 0.16) 50%, transparent 100%);
+            transform: translateX(-110%);
+        }
+        #curtain-transition.sweep {
+            animation: curtainSweep 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        @keyframes curtainSweep {
+            0% { transform: translateX(-110%); }
+            100% { transform: translateX(110%); }
+        }
+
+        .vinyl-disc {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: conic-gradient(from 45deg, #3A2922, #6E5142, #D4B483, #3A2922, #6E5142);
+            border: 1px solid var(--border-strong);
+            position: relative;
+            display: grid;
+            place-items: center;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+        .vinyl-disc::after {
+            content: "";
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--bg-base);
+            border: 1.5px solid var(--accent-primary);
+        }
+        .vinyl-disc.playing {
+            animation: vinylSpin 4s linear infinite;
+            box-shadow: 0 0 14px rgba(166, 124, 70, 0.45);
+        }
+        @keyframes vinylSpin {
+            to { transform: rotate(360deg); }
+        }
+        .sound-bars {
+            display: inline-flex;
+            align-items: flex-end;
+            gap: 2px;
+            height: 12px;
+        }
+        .sound-bars span {
+            width: 2px;
+            height: 4px;
+            background: var(--accent-primary);
+            transition: height 0.2s ease;
+        }
+        .playing-audio .sound-bars span {
+            animation: barDance 0.9s ease-in-out infinite alternate;
+        }
+        .playing-audio .sound-bars span:nth-child(2) { animation-delay: 0.2s; }
+        .playing-audio .sound-bars span:nth-child(3) { animation-delay: 0.45s; }
+        @keyframes barDance {
+            0% { height: 3px; }
+            100% { height: 12px; }
+        }
+
+        /* Custom Magnetic Ring Cursor */
+        .charmaine-cursor {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 16px;
+            height: 16px;
+            margin: -8px 0 0 -8px;
+            border: 1px solid var(--accent-primary);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                        height 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                        margin 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                        background-color 0.35s ease,
+                        border-color 0.35s ease;
+        }
+        .charmaine-cursor.big {
+            width: 52px;
+            height: 52px;
+            margin: -26px 0 0 -26px;
+            background-color: rgba(166, 124, 70, 0.14);
+            border-color: var(--accent-secondary);
+        }
+        @media (hover: none), (max-width: 1024px) {
+            .charmaine-cursor { display: none !important; }
+        }
+
+        #page-home {
+            --mx: 72%;
+            --my: 28%;
+        }
+        #page-home::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            background: radial-gradient(520px circle at var(--mx) var(--my), rgba(166, 124, 70, 0.11), transparent 65%);
+        }
+
+        .kinetic-brand {
+            display: inline-block;
+            overflow: hidden;
+            padding: 0.05em 0.02em;
+            line-height: 0.95;
+        }
+        .kinetic-brand .ch {
+            display: inline-block;
+            background-image: linear-gradient(100deg, #231715, #A67C46, #9C5A63, #231715, #A67C46);
+            background-size: var(--gw, 800px) 100%;
+            background-repeat: repeat-x;
+            background-position: calc(var(--ox, 0px) * -1 - var(--gt, 0) * 1px) 50%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: letterRise 1.2s cubic-bezier(0.22, 1, 0.36, 1) calc(0.08s + var(--k) * 0.06s) backwards;
+            will-change: transform;
+        }
+        @keyframes letterRise {
+            from { transform: translateY(105%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .roller-box {
+            display: inline-block;
+            height: 1.25em;
+            overflow: hidden;
+            vertical-align: bottom;
+            color: var(--accent-primary);
+            font-style: italic;
+            border-bottom: 1px solid var(--border-strong);
+            padding: 0 0.18em;
+        }
+        .roller-box b {
+            display: block;
+            font-weight: 500;
+            animation: wordIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+        .roller-box b.out {
+            animation: wordOut 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+        @keyframes wordIn {
+            from { transform: translateY(100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        @keyframes wordOut {
+            to { transform: translateY(-100%); opacity: 0; }
+        }
+
+        .seal-badge {
+            width: 108px;
+            height: 108px;
+            border-radius: 50%;
+            border: 1px solid var(--border-strong);
+            background: var(--bg-surface-elevated);
+            backdrop-filter: blur(6px);
+            display: grid;
+            place-items: center;
+            position: relative;
+            color: var(--accent-primary);
+            box-shadow: 0 6px 24px rgba(166, 124, 70, 0.16);
+            transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.4s ease, color 0.4s ease, box-shadow 0.4s ease;
+        }
+        .seal-badge svg {
+            position: absolute;
+            inset: 4px;
+            width: calc(100% - 8px);
+            height: calc(100% - 8px);
+            animation: sealSpin 24s linear infinite;
+            overflow: visible;
+        }
+        .seal-badge text {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 9.2px;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            fill: currentColor;
+        }
+        .seal-badge:hover {
+            background-color: var(--accent-primary);
+            color: var(--bg-base);
+            transform: scale(1.06);
+            box-shadow: 0 10px 30px rgba(166, 124, 70, 0.32);
+        }
+        @keyframes sealSpin {
+            to { transform: rotate(360deg); }
+        }
+
+        .marquee-wrap {
+            overflow: hidden;
+            white-space: nowrap;
+            border-top: 1px solid var(--border-subtle);
+            border-bottom: 1px solid var(--border-subtle);
+            background: var(--bg-surface);
+        }
+        .marquee-track {
+            display: inline-flex;
+            will-change: transform;
+        }
+        .marquee-track button {
+            display: inline-flex;
+            align-items: center;
+            gap: 28px;
+            padding: 14px 28px 14px 0;
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: clamp(20px, 2.5vw, 28px);
+            color: var(--text-primary);
+            opacity: 0.88;
+            transition: color 0.3s ease, opacity 0.3s ease;
+        }
+        .marquee-track button::after {
+            content: "✦";
+            font-style: normal;
+            font-size: 11px;
+            color: var(--accent-primary);
+        }
+        .marquee-track button:hover {
+            color: var(--accent-primary);
+            opacity: 1;
+        }
+
+        /* Adaptive Bag Drawer & Modal Surfaces */
+        .adaptive-drawer {
+            background-color: var(--bg-surface-elevated);
+            color: var(--text-primary);
+            transition: background-color 0.6s ease, color 0.5s ease;
+        }
+        .adaptive-drawer-header {
+            background-color: var(--bg-surface);
+        }
+
+        ::-webkit-scrollbar {
+            width: 5px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-base);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(166, 124, 70, 0.35);
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(166, 124, 70, 0.65);
+        }
+    </style>
+</head>
+<body class="quiet-backdrop">
+
+    <!-- ===================================================================== -->
+    <!-- PRELOADER SILK CURTAIN REVEAL                                         -->
+    <!-- ===================================================================== -->
+    <div id="maison-preloader" aria-label="Đang mở cửa Merveilleux Charmaine">
+        <div class="velvet-door velvet-door-left"></div>
+        <div class="velvet-door velvet-door-right"></div>
+        <div class="preloader-crest px-6">
+            <div class="wax-seal-medallion">
+                <span class="font-serif text-3xl text-[#FFFDF9] font-semibold tracking-widest">C</span>
+            </div>
+            <span class="font-serif text-xl sm:text-3xl tracking-[0.28em] uppercase text-[#231715] block mb-2">MERVEILLEUX CHARMAINE</span>
+            <span class="text-[10px] uppercase tracking-[0.28em] text-[#A67C46] block mb-6">Maison de Subliminal • Est. 2022</span>
+            <button onclick="openVelvetCurtains(true)" class="px-5 py-2 border border-[#A67C46]/50 bg-[#FFFDF9]/90 hover:border-[#A67C46] text-[10px] uppercase tracking-[0.22em] text-[#A67C46] rounded-full transition-colors shadow-xs">
+                ✦ Bước Vào Ngay
+            </button>
+        </div>
+    </div>
+
+    <!-- Subtle Enchanted Stardust, Fairy Wand Trail & 432Hz Crystal Ripple Layer -->
+    <canvas id="stardust-canvas"></canvas>
+
+    <!-- Silk Curtain Page Transition Overlay -->
+    <div id="curtain-transition"></div>
+
+    <!-- Subtle Toast Notification Stack -->
+    <div id="toast-stack" class="fixed bottom-6 right-6 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- MINIMAL STICKY HEADER -->
+    <header class="maison-header sticky top-0 z-40 backdrop-blur-md border-quiet-b">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 sm:h-20 flex items-center justify-between">
+            <!-- Brand Wordmark -->
+            <button onclick="navigateTo('home')" class="text-left focus:outline-none group">
+                <span class="font-serif text-lg sm:text-xl tracking-[0.22em] uppercase text-ivory group-hover:text-champagne transition-colors block leading-none">
+                    MERVEILLEUX CHARMAINE
+                </span>
+                <span class="text-[9px] uppercase tracking-[0.24em] text-champagne block mt-1">
+                    @charmaine9435 • Est. 2022
+                </span>
+            </button>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden lg:flex items-center gap-8 text-xs tracking-[0.14em] uppercase">
+                <button onclick="navigateTo('home')" data-nav="home" class="nav-item active py-1">Trang Chủ</button>
+                <button onclick="navigateTo('boutique')" data-nav="boutique" class="nav-item py-1">Boutique</button>
+                <button onclick="navigateTo('journal')" data-nav="journal" class="nav-item py-1">Nhật Ký</button>
+                <button onclick="navigateTo('maison')" data-nav="maison" class="nav-item py-1">About Me</button>
+            </nav>
+
+            <!-- Right Actions: Enchanted Sound Toggle, Bag Drawer & Mobile Toggle -->
+            <div class="flex items-center gap-2.5 sm:gap-3">
+                <button id="ambient-toggle-btn" onclick="toggleEnchantedAudio()" class="px-3 py-1.5 surface-pill hover:border-champagne text-xs text-ivory flex items-center gap-2 transition-colors rounded-sm" title="Bật/Tắt giai điệu pha lê 432Hz">
+                    <span class="crystal-ripple-ring" aria-hidden="true"></span>
+                    <span class="crystal-ripple-ring" aria-hidden="true"></span>
+                    <span id="vinyl-icon" class="vinyl-disc"></span>
+                    <span class="sound-bars hidden sm:inline-flex" aria-hidden="true"><span></span><span></span><span></span></span>
+                    <span id="ambient-label" class="hidden md:inline text-[10px] uppercase tracking-[0.14em] text-champagne">Âm Hưởng</span>
+                </button>
+
+                <button onclick="toggleBag(true)" class="px-3.5 py-2 surface-pill hover:border-champagne text-xs tracking-[0.12em] uppercase text-ivory flex items-center gap-2.5 transition-colors rounded-sm">
+                    <i class="fa-solid fa-bag-shopping text-champagne text-xs"></i>
+                    <span class="hidden sm:inline text-[11px]">Túi</span>
+                    <span id="bag-badge" class="text-[11px] font-medium text-champagne">0</span>
+                </button>
+
+                <button onclick="toggleMobileMenu()" class="lg:hidden p-2.5 surface-pill text-ivory hover:text-champagne rounded-sm" aria-label="Menu">
+                    <i class="fa-solid fa-bars text-xs"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Clean Mobile Navigation Drawer -->
+        <div id="mobile-menu" class="hidden lg:hidden adaptive-drawer-header border-quiet-t px-6 py-5 space-y-3">
+            <button onclick="navigateTo('home')" data-nav="home" class="mobile-nav block w-full text-left text-xs uppercase tracking-[0.16em] text-champagne py-1.5">Trang Chủ</button>
+            <button onclick="navigateTo('boutique')" data-nav="boutique" class="mobile-nav block w-full text-left text-xs uppercase tracking-[0.16em] text-ivory/80 py-1.5">Boutique (Cửa Hàng)</button>
+            <button onclick="navigateTo('journal')" data-nav="journal" class="mobile-nav block w-full text-left text-xs uppercase tracking-[0.16em] text-ivory/80 py-1.5">Nhật Ký</button>
+            <button onclick="navigateTo('maison')" data-nav="maison" class="mobile-nav block w-full text-left text-xs uppercase tracking-[0.16em] text-ivory/80 py-1.5">About Me</button>
+        </div>
+    </header>
+
+    <!-- MAIN SPA VIEWPORT -->
+    <main class="flex-1">
+
+        <!-- =================================================================== -->
+        <!-- PAGE 1: TRANG CHỦ                                                   -->
+        <!-- =================================================================== -->
+        <section id="page-home" class="spa-page active pt-12 sm:pt-20 pb-16 px-5 sm:px-8">
+            <div class="max-w-6xl mx-auto relative z-10">
+                <!-- Editorial Split Hero Cover -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center mb-20 sm:mb-24">
+                    <div class="lg:col-span-7 text-left relative">
+                        <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+                            <div class="inline-flex items-center gap-2.5 px-4 py-1.5 surface-pill rounded-full">
+                                <span class="text-champagne text-[10px]">✦</span>
+                                <span id="editable-hero-badge" class="text-[10px] uppercase tracking-[0.24em] text-champagne">
+                                    YouTube: Charmaine (@charmaine9435) • Est. 2022
+                                </span>
+                            </div>
+
+                            <!-- Spinning Fairytale Seal Badge -->
+                            <button onclick="openProductDetail('bt-special-10')" class="seal-badge hidden sm:grid" aria-label="Khám phá Thập Toàn Thập Mỹ">
+                                <svg viewBox="0 0 120 120" aria-hidden="true">
+                                    <defs>
+                                        <path id="sealPath" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/>
+                                    </defs>
+                                    <text>
+                                        <textPath href="#sealPath" textLength="285" lengthAdjust="spacing">MERVEILLEUX CHARMAINE ✦ EST. 2022 ✦ </textPath>
+                                    </text>
+                                </svg>
+                                <span class="text-lg">✦</span>
+                            </button>
+                        </div>
+
+                        <!-- Kinetic Shimmer Brand Title -->
+                        <div class="mb-3">
+                            <span id="kinetic-hero-title" class="kinetic-brand font-serif text-4xl sm:text-5xl lg:text-6xl tracking-[0.12em] uppercase">MERVEILLEUX CHARMAINE</span>
+                        </div>
+
+                        <h1 id="editable-hero-heading" class="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal tracking-tight leading-[1.18] text-ivory mb-5">
+                            Khi Mỗi Thanh Âm <br />
+                            <span class="italic text-champagne">Là Một Phép Màu Cổ Tích</span>
+                        </h1>
+
+                        <!-- Dynamic Word Roller -->
+                        <p class="font-editorial text-xl sm:text-2xl text-ivory/90 mb-5 flex flex-wrap items-baseline gap-2">
+                            <span>Đánh thức hào quang</span>
+                            <span class="roller-box"><b id="hero-word-roller">Thập Toàn Thập Mỹ</b></span>
+                        </p>
+
+                        <p id="editable-hero-quote" class="font-editorial italic text-lg sm:text-xl text-rosewish mb-4 leading-relaxed">
+                            “Giống như khoảnh khắc cánh cửa kính màu mở ra trước ánh hoàng hôn — nơi bạn nhận ra mình chính là nhân vật chính được yêu chiều nhất.”
+                        </p>
+
+                        <p id="editable-hero-desc" class="text-xs sm:text-sm text-ivory/75 font-light leading-relaxed mb-8 max-w-xl">
+                            Merveilleux Charmaine lưu giữ những bộ sưu tập subliminal đặc biệt và nhận chế tác riêng theo yêu cầu — nơi từng câu khẳng định được biên soạn chuẩn xác, hòa quyện cùng giai điệu êm ái để đồng hành cùng sự thay đổi tự nhiên bên trong bạn.
+                        </p>
+
+                        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+                            <button onclick="openProductDetail('bt-special-10')" class="btn-gold px-7 py-3.5 text-xs uppercase tracking-[0.16em] font-medium rounded-sm text-center">
+                                ✦ Bản Debut: Thập Toàn Thập Mỹ
+                            </button>
+                            <button onclick="openBespokeModal()" class="btn-outline-gold px-7 py-3.5 text-xs uppercase tracking-[0.16em] rounded-sm text-center">
+                                + Đặt Chế Tác Riêng
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Hero Editorial Portrait Frame (Clean Fixed Image - No Upload Button) -->
+                    <div class="lg:col-span-5 relative" id="hero-parallax-frame">
+                        <div class="hero-candle-aura" aria-hidden="true"></div>
+                        <div class="quiet-card foil-sheen-frame p-3 rounded-sm relative z-10">
+                            <span class="stained-glass-corner tl" aria-hidden="true"></span>
+                            <span class="stained-glass-corner tr" aria-hidden="true"></span>
+                            <span class="stained-glass-corner bl" aria-hidden="true"></span>
+                            <span class="stained-glass-corner br" aria-hidden="true"></span>
+                            <div class="editorial-frame aspect-[4/5] rounded-sm">
+                                <img id="hero-cover-img" src="https://placehold.co/800x1000/EFE4D4/8E6633?text=MERVEILLEUX%0ACHARMAINE" alt="Merveilleux Charmaine Editorial Cover" onerror="this.src='https://placehold.co/800x1000/F2EBE0/A67C46?text=MERVEILLEUX+CHARMAINE'">
+                                <div class="editorial-vignette"></div>
+                                <div class="absolute bottom-5 left-5 right-5 z-20">
+                                    <span class="text-[9px] uppercase tracking-[0.26em] text-[#E5C89B] block">Édition Enchantée • Est. 2022</span>
+                                    <span class="font-serif italic text-lg text-[#FFFDF9]">Once Upon A Dream</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Featured Boutique Items -->
+                <div class="mb-20 reveal-item">
+                    <div class="flex items-end justify-between mb-8 pb-4 border-quiet-b">
+                        <div>
+                            <span class="text-[10px] uppercase tracking-[0.24em] text-champagne block mb-1">✦ Tuyển Tập Độc Quyền</span>
+                            <h2 class="font-serif text-2xl sm:text-3xl text-ivory font-normal">Ấn Phẩm Chế Tác Tại Merveilleux Charmaine</h2>
+                        </div>
+                        <button onclick="navigateTo('boutique')" class="text-xs uppercase tracking-[0.14em] text-champagne hover:underline">
+                            Xem Chi Tiết Boutique →
+                        </button>
+                    </div>
+
+                    <div id="home-featured-grid" class="grid grid-cols-1 md:grid-cols-2 gap-7">
+                        <!-- Rendered via JS -->
+                    </div>
+                </div>
+
+                <!-- Signature Spotlights -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-6">
+                    <button onclick="openProductDetail('bt-special-10')" class="reveal-item quiet-card foil-sheen-frame p-7 text-left rounded-sm group flex items-center justify-between gap-4" style="--reveal-delay: 80ms;">
+                        <div>
+                            <span class="text-[10px] uppercase tracking-[0.22em] text-[#9C2B3B] block mb-1.5 font-medium">✦ Act I • Nhung Đỏ Hoàng Gia • Ưu Đãi Debut 444k</span>
+                            <h3 class="font-serif text-2xl text-ivory group-hover:text-champagne transition-colors">Thập Toàn Thập Mỹ (10 Chương)</h3>
+                            <p class="text-xs text-ivory/70 font-light mt-1.5 leading-relaxed">Lấy cảm hứng từ 10 yếu tố mệnh lý phương Đông (*Nhất mệnh, nhì vận, tam phong thủy...*), dệt thành 10 chương chúc phúc viên mãn trọn đời.</p>
+                        </div>
+                        <span class="text-champagne text-sm group-hover:translate-x-1 transition-transform">→</span>
+                    </button>
+
+                    <button onclick="openBespokeModal()" class="reveal-item quiet-card foil-sheen-frame p-7 text-left rounded-sm group flex items-center justify-between gap-4" style="--reveal-delay: 200ms;">
+                        <div>
+                            <span class="text-[10px] uppercase tracking-[0.22em] text-champagne block mb-1.5 font-medium">✦ Bespoke Atelier • Chế Tác Theo Yêu Cầu</span>
+                            <h3 class="font-serif text-2xl text-ivory group-hover:text-champagne transition-colors">Thiết Kế Subliminal Độc Bản</h3>
+                            <p class="text-xs text-ivory/70 font-light mt-1.5 leading-relaxed">Cá nhân hóa kịch bản khẳng định theo tên riêng, mục tiêu và bài nhạc nền bạn yêu thích nhất — đồng chuẩn từ 99k.</p>
+                        </div>
+                        <span class="text-champagne text-sm group-hover:translate-x-1 transition-transform">→</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Infinite Marquee Ribbon -->
+            <div class="marquee-wrap mt-20 -mx-5 sm:-mx-8">
+                <div class="marquee-track" id="home-marquee"></div>
+            </div>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- PAGE 2: BOUTIQUE (SCALABLE PRODUCT CATALOG)                         -->
+        <!-- =================================================================== -->
+        <section id="page-boutique" class="spa-page py-16 sm:py-24 px-5 sm:px-8">
+            <div class="max-w-6xl mx-auto">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10 pb-6 border-quiet-b">
+                    <div>
+                        <span class="text-[10px] uppercase tracking-[0.26em] text-champagne block mb-2">✦ Le Catalogue Enchanté</span>
+                        <h1 class="font-serif text-3xl sm:text-5xl text-ivory font-normal">Boutique Ấn Phẩm</h1>
+                        <p class="text-xs sm:text-sm text-ivory/70 font-light mt-2 max-w-xl">
+                            Kho lưu trữ các bộ sưu tập đặc biệt và dịch vụ chế tác subliminal độc bản tại Merveilleux Charmaine.
+                        </p>
+                    </div>
+                    <button onclick="openBespokeModal()" class="self-start sm:self-auto btn-gold px-5 py-2.5 text-xs uppercase tracking-[0.14em] font-medium rounded-sm">
+                        + Đặt Chế Tác Riêng
+                    </button>
+                </div>
+
+                <!-- Filter & Search Controls -->
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button onclick="setBoutiqueCategory('all')" data-cat="all" class="cat-pill px-4 py-2 text-[11px] uppercase tracking-[0.12em] btn-gold font-medium rounded-sm transition-colors">Tất Cả</button>
+                        <button onclick="setBoutiqueCategory('Thập Toàn Thập Mỹ')" data-cat="Thập Toàn Thập Mỹ" class="cat-pill px-4 py-2 text-[11px] uppercase tracking-[0.12em] surface-pill text-ivory/80 hover:border-champagne rounded-sm transition-colors">Thập Toàn Thập Mỹ</button>
+                        <button onclick="setBoutiqueCategory('Chế Tác Riêng')" data-cat="Chế Tác Riêng" class="cat-pill px-4 py-2 text-[11px] uppercase tracking-[0.12em] surface-pill text-ivory/80 hover:border-champagne rounded-sm transition-colors">Chế Tác Riêng</button>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                        <div class="relative">
+                            <i class="fa-solid fa-magnifying-glass text-ivory/40 text-xs absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                            <input id="boutique-search" type="text" oninput="handleBoutiqueFilter()" placeholder="Tìm kiếm ấn phẩm..." class="w-full sm:w-56 pl-9 pr-3.5 py-2 surface-pill focus:border-champagne focus:outline-none text-xs text-ivory placeholder:text-ivory/40 rounded-sm">
+                        </div>
+                        <select id="boutique-sort" onchange="handleBoutiqueFilter()" class="px-3.5 py-2 surface-pill focus:border-champagne focus:outline-none text-xs text-ivory rounded-sm">
+                            <option value="featured">Nổi bật nhất</option>
+                            <option value="newest">Mới nhất</option>
+                            <option value="price-asc">Giá: Thấp đến Cao</option>
+                            <option value="price-desc">Giá: Cao đến Thấp</option>
+                        </select>
+                    </div>
+                </div>
+
+                <p id="boutique-count-label" class="text-[11px] uppercase tracking-[0.16em] text-ivory/50 mb-6">Hiển thị 2 ấn phẩm</p>
+
+                <div id="boutique-grid" class="grid grid-cols-1 md:grid-cols-2 gap-7">
+                    <!-- Rendered via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- PAGE 3: NHẬT KÝ (SPACIOUS EDITORIAL JOURNAL / BLOG)                 -->
+        <!-- =================================================================== -->
+        <section id="page-journal" class="spa-page py-16 sm:py-24 px-5 sm:px-8">
+            <div class="max-w-4xl mx-auto">
+                <div id="journal-list">
+                    <div class="mb-12 pb-6 border-quiet-b">
+                        <span class="text-[10px] uppercase tracking-[0.26em] text-champagne block mb-2">Le Journal</span>
+                        <h1 class="font-serif text-3xl sm:text-5xl text-ivory font-normal">Nhật Ký &amp; Tản Văn</h1>
+                        <p class="text-xs sm:text-sm text-ivory/70 font-light mt-2">
+                            Góc ghi chép nhẹ nhàng về hành trình làm sub từ năm 2022, câu chuyện hậu trường và mỹ học ngôn từ.
+                        </p>
+                    </div>
+
+                    <div id="journal-grid" class="space-y-6">
+                        <!-- Rendered via JS -->
+                    </div>
+                </div>
+
+                <!-- Full Article Reading View -->
+                <div id="journal-article-view" class="hidden">
+                    <button onclick="closeArticle()" class="mb-8 text-xs uppercase tracking-[0.16em] text-champagne hover:underline inline-flex items-center gap-2">
+                        <span>← Quay Lại Nhật Ký</span>
+                    </button>
+
+                    <article class="quiet-card p-8 sm:p-12 rounded-sm">
+                        <div class="text-[10px] uppercase tracking-[0.22em] text-champagne mb-3" id="art-meta">
+                            Tản Văn • Tháng 12, 2026
+                        </div>
+                        <h1 id="art-title" class="font-serif text-3xl sm:text-4xl text-ivory font-normal leading-snug mb-4">
+                            Tiêu đề bài viết
+                        </h1>
+                        <p id="art-lead" class="font-serif italic text-lg text-ivory/75 mb-8 pb-6 border-quiet-b">
+                            Đoạn mở đầu
+                        </p>
+                        <div id="art-content" class="space-y-5 text-sm text-ivory/80 font-light leading-relaxed">
+                            <!-- Paragraphs injected via JS -->
+                        </div>
+                        <div class="mt-10 pt-6 border-quiet-t flex items-center justify-between">
+                            <span class="font-serif italic text-base text-champagne">Thân mến, Charmaine</span>
+                            <button onclick="closeArticle()" class="btn-outline-gold px-4 py-2 text-[11px] uppercase tracking-wider rounded-sm">
+                                Đọc Bài Khác
+                            </button>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- PAGE 5: ABOUT ME (HÀNH TRÌNH TỪ 2022 & Ý NGHĨA MERVEILLEUX CHARMAINE)-->
+        <!-- =================================================================== -->
+        <section id="page-maison" class="spa-page py-16 sm:py-24 px-5 sm:px-8">
+            <div class="max-w-4xl mx-auto">
+                <div class="mb-14 pb-6 border-quiet-b">
+                    <span class="text-[10px] uppercase tracking-[0.26em] text-champagne block mb-2">About Me • Hành Trình Từ 2022</span>
+                    <h1 class="font-serif text-3xl sm:text-5xl text-ivory font-normal">Merveilleux Charmaine</h1>
+                </div>
+
+                <div class="quiet-card p-8 sm:p-11 rounded-sm mb-12 space-y-5 reveal-item">
+                    <h2 class="font-serif text-2xl sm:text-3xl text-champagne font-normal">
+                        Merveilleux Charmaine — Hành trình từ 2022
+                    </h2>
+                    <p class="text-sm sm:text-base text-ivory/85 font-light leading-relaxed">
+                        Mình bắt đầu làm subliminal từ tháng 8/2022 trên kênh YouTube <strong class="text-champagne font-medium">Charmaine</strong> (<a href="https://www.youtube.com/@charmaine9435" target="_blank" rel="noopener noreferrer" class="underline hover:text-champagne">@charmaine9435</a>), xuất phát từ sự tò mò và mong muốn tự tạo ra những bản audio thực sự hợp với bản thân. Suốt mấy năm qua, từ những bản sub đầu tay còn đơn giản, mình dần học cách tối ưu từng câu khẳng định (affirmation), tinh chỉnh cách chia lớp âm thanh sao cho dễ nghe và hiệu quả nhất.
+                    </p>
+                    <p class="text-sm sm:text-base text-ivory/85 font-light leading-relaxed">
+                        Website <strong class="text-champagne font-medium">Merveilleux Charmaine</strong> là bước mở rộng tiếp theo của mình. <em class="text-ivory font-normal">Charmaine</em> là sự thu hút tự nhiên từ bên trong, còn <em class="text-ivory font-normal">Merveilleux</em> trong tiếng Pháp nghĩa là điều kỳ diệu. Với mình, subliminal không phải phép màu viển vông, mà là một công cụ giúp mỗi người tự mở khóa những điều tốt đẹp vốn có của chính mình.
+                    </p>
+                    <p class="text-sm sm:text-base text-ivory/85 font-light leading-relaxed">
+                        Đây là nơi mình lưu giữ các bộ sưu tập đặc biệt và nhận thiết kế sub riêng cho những ai muốn đầu tư nghiêm túc cho bản thân. Cảm ơn bạn đã ghé qua và đồng hành cùng Charmaine.
+                    </p>
+                </div>
+
+                <div>
+                    <span class="text-[10px] uppercase tracking-[0.24em] text-champagne block mb-2">Cách Mình Làm Sub</span>
+                    <h2 class="font-serif text-2xl sm:text-3xl text-ivory font-normal mb-6">Ba Điều Mình Luôn Giữ Vững</h2>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="quiet-card p-6 rounded-sm reveal-item" style="--reveal-delay: 60ms;">
+                            <span class="font-serif text-xl text-champagne block mb-2">01. Affirmation Tự Nhiên</span>
+                            <p class="text-xs text-ivory/75 font-light leading-relaxed">
+                                Viết ở ngôi thứ nhất, thì hiện tại, câu từ rõ ràng và tự nhiên để tâm trí đón nhận nhẹ nhàng, không gượng ép.
+                            </p>
+                        </div>
+
+                        <div class="quiet-card p-6 rounded-sm reveal-item" style="--reveal-delay: 160ms;">
+                            <span class="font-serif text-xl text-champagne block mb-2">02. Chia Lớp Âm Thanh Êm Ái</span>
+                            <p class="text-xs text-ivory/75 font-light leading-relaxed">
+                                Cân chỉnh âm lượng và phân tầng kỹ lưỡng để giọng đọc hòa quyện mịn màng cùng nhạc nền hoặc tiếng mưa.
+                            </p>
+                        </div>
+
+                        <div class="quiet-card p-6 rounded-sm reveal-item" style="--reveal-delay: 260ms;">
+                            <span class="font-serif text-xl text-champagne block mb-2">03. Dễ Nghe Mỗi Ngày</span>
+                            <p class="text-xs text-ivory/75 font-light leading-relaxed">
+                                Tuyển chọn giai điệu Dream Pop, Bedroom Pop và tiếng mưa dịu nhẹ để bạn có thể nghe thư giãn lúc học tập hay trước khi ngủ.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- PAGE 6: FULL EDITORIAL PRODUCT / WORK DETAIL PAGE                   -->
+        <!-- =================================================================== -->
+        <section id="page-detail" class="spa-page py-12 sm:py-20 px-5 sm:px-8">
+            <div class="max-w-5xl mx-auto">
+                <!-- Back Breadcrumb -->
+                <div class="mb-8 flex items-center justify-between">
+                    <button id="pd-back-btn" onclick="navigateTo('boutique')" class="text-xs uppercase tracking-[0.16em] text-champagne hover:underline inline-flex items-center gap-2">
+                        <span>← Quay Lại Boutique</span>
+                    </button>
+                    <span id="pd-breadcrumb-cat" class="text-[10px] uppercase tracking-[0.22em] text-ivory/50">Boutique / Ấn Phẩm</span>
+                </div>
+
+                <!-- Editorial Top Split: Artwork & Core Info -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start mb-12">
+                    <div class="lg:col-span-6 space-y-4">
+                        <div class="quiet-card foil-sheen-frame p-3 rounded-sm">
+                            <div class="editorial-frame aspect-[16/11] rounded-sm">
+                                <img id="pd-image" src="https://placehold.co/800x550/24070C/D4B483?text=MERVEILLEUX+CHARMAINE" alt="Artwork">
+                                <div class="editorial-vignette"></div>
+                                <span id="pd-badge" class="absolute top-3 left-3 px-3 py-1 bg-[#160407]/80 border border-[#D4B483]/40 text-[9px] uppercase tracking-[0.2em] text-[#E5C89B] rounded-sm">
+                                    Danh mục
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Interactive Crystal Audio Atmosphere Preview Bar -->
+                        <div id="pd-preview-player" class="quiet-card p-4 rounded-sm flex items-center justify-between gap-4">
+                            <div class="flex items-center gap-3.5">
+                                <button id="pd-play-btn" onclick="toggleDetailPreviewAudio()" class="w-10 h-10 rounded-full border border-champagne/60 surface-inset text-champagne hover:bg-champagne hover:text-[#FFFDF9] flex items-center justify-center transition-colors shrink-0" aria-label="Nghe thử không khí âm thanh">
+                                    <i id="pd-play-icon" class="fa-solid fa-play text-xs ml-0.5"></i>
+                                </button>
+                                <div>
+                                    <div class="flex items-center gap-2.5">
+                                        <span id="pd-preview-tag" class="text-[10px] uppercase tracking-[0.18em] text-champagne block">✦ Trải Nghiệm Tần Số 432Hz</span>
+                                        <span id="pd-crystal-visualizer" class="crystal-wave-bars" aria-hidden="true">
+                                            <span></span><span></span><span></span><span></span><span></span>
+                                        </span>
+                                    </div>
+                                    <span id="pd-preview-label" class="text-xs text-ivory/75 font-light">Nghe thử hợp âm pha lê &amp; không khí âm thanh của ấn phẩm</span>
+                                </div>
+                            </div>
+                            <span id="pd-preview-time" class="font-serif italic text-sm text-champagne shrink-0">00:30</span>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-6 flex flex-col justify-between">
+                        <div>
+                            <span id="pd-category" class="text-[10px] uppercase tracking-[0.24em] text-champagne block mb-2">Danh mục</span>
+                            <h1 id="pd-title" class="font-serif text-3xl sm:text-4xl lg:text-5xl text-ivory font-normal leading-tight mb-3">
+                                Tên ấn phẩm
+                            </h1>
+                            <p id="pd-subtitle" class="font-editorial italic text-lg sm:text-xl text-rosewish mb-5 leading-relaxed">
+                                Mô tả ngắn
+                            </p>
+
+                            <div id="pd-specs" class="flex flex-wrap gap-2 mb-6"></div>
+
+                            <div id="pd-desc" class="space-y-4 text-xs sm:text-sm text-ivory/80 font-light leading-relaxed mb-8">
+                                <!-- Paragraphs injected via JS -->
+                            </div>
+                        </div>
+
+                        <!-- Purchase / Listen Action Bar -->
+                        <div id="pd-actions" class="p-6 quiet-card rounded-sm flex flex-wrap items-center justify-between gap-4">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- =========================================================== -->
+                <!-- TANGIBLE DELIVERABLES & VALUE ASSURANCE                     -->
+                <!-- =========================================================== -->
+                <div id="pd-deliverables-section" class="mb-12 pt-10 border-quiet-t">
+                    <div class="mb-6">
+                        <span class="text-[10px] uppercase tracking-[0.24em] text-champagne block mb-1">✦ Quy Cách Bàn Giao &amp; Trải Nghiệm</span>
+                        <h2 class="font-serif text-2xl sm:text-3xl text-ivory font-normal">Bạn Sẽ Nhận Được Gì Khi Thỉnh Ấn Phẩm?</h2>
+                    </div>
+
+                    <div id="pd-deliverables-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                        <!-- Rendered dynamically -->
+                    </div>
+                </div>
+
+                <!-- =========================================================== -->
+                <!-- COMPARISON TABLE (FOR MULTI-CHAPTER COLLECTIONS)            -->
+                <!-- =========================================================== -->
+                <div id="pd-comparison-section" class="hidden mb-12 pt-10 border-quiet-t">
+                    <div class="mb-6">
+                        <span class="text-[10px] uppercase tracking-[0.24em] text-champagne block mb-1">✦ Lựa Chọn Phù Hợp Với Hành Trình Của Bạn</span>
+                        <h2 class="font-serif text-2xl sm:text-3xl text-ivory font-normal">Bậc Thang Thỉnh Ấn Phẩm &amp; Ưu Đãi Tuyển Tập</h2>
+                    </div>
+
+                    <div id="pd-comparison-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+                        <!-- Populated dynamically per collection -->
+                    </div>
+                </div>
+
+                <!-- Interactive Multi-Chapter Story Reader -->
+                <div id="pd-chapters-wrapper" class="hidden mb-12 pt-10 border-quiet-t">
+                    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
+                        <div>
+                            <span id="pd-chapters-eyebrow" class="text-[10px] uppercase tracking-[0.24em] text-champagne block mb-1">✦ Mười Ngôi Sao Định Mệnh</span>
+                            <h2 id="pd-chapters-heading" class="font-serif text-2xl sm:text-3xl text-ivory font-normal">Khám Phá Chi Tiết Từng Chương Chúc Phúc</h2>
+                        </div>
+                        <span class="text-xs italic font-editorial text-ivory/65">Chọn từng phần bên dưới để lật trang &amp; thêm lẻ đồng giá 99k (tự động giảm giá khi chọn từ 3 hoặc 5 phần)</span>
+                    </div>
+
+                    <!-- Chapter Selector Pills -->
+                    <div id="pd-chapter-pills" class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 mb-8">
+                        <!-- Chapter Pills -->
+                    </div>
+
+                    <!-- Spacious Chapter Reading Sanctuary with Vellum Flip -->
+                    <div class="chapter-book-stage">
+                        <div id="vellum-reader-card" class="quiet-card vellum-page-card p-7 sm:p-12 rounded-sm">
+                            <!-- Chapter Reading Progress Bar -->
+                            <div class="mb-6">
+                                <div class="flex items-center justify-between text-[10px] uppercase tracking-[0.2em] text-ivory/55 mb-2">
+                                    <span id="pd-ch-progress-label">Ngôi sao đang đọc</span>
+                                    <span id="pd-ch-progress-pct">1 / 10</span>
+                                </div>
+                                <div class="w-full h-1 surface-inset rounded-full overflow-hidden">
+                                    <div id="pd-ch-progress-fill" class="h-full bg-champagne transition-all duration-500 rounded-full" style="width: 10%;"></div>
+                                </div>
+                            </div>
+
+                            <div class="flex flex-wrap items-center justify-between gap-2 text-[10px] uppercase tracking-[0.22em] text-champagne mb-2">
+                                <span id="pd-ch-index">Chương I / X</span>
+                                <span id="pd-ch-motif">✦ Biểu Tượng</span>
+                            </div>
+                            <h3 id="pd-ch-title" class="font-serif text-2xl sm:text-4xl text-ivory font-normal mb-2">Tên chương</h3>
+                            <p id="pd-ch-sub" class="font-editorial italic text-lg sm:text-xl text-rosewish mb-6 pb-6 border-quiet-b">Trích dẫn mở đầu</p>
+
+                            <div id="pd-ch-story" class="space-y-4 text-sm sm:text-base text-ivory/85 font-light leading-relaxed mb-8"></div>
+
+                            <!-- Poetic Blessing Stream -->
+                            <div class="p-6 sm:p-8 surface-inset rounded-sm space-y-5">
+                                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-quiet-b">
+                                    <div>
+                                        <span class="text-[10px] uppercase tracking-[0.24em] text-champagne block">✦ Khúc Chúc Phúc &amp; Dòng Chảy Tiềm Thức</span>
+                                        <span class="text-xs text-ivory/55 font-light">Trích đoạn lời dẫn giàu chất thơ được dệt vào tầng âm thanh của chương này</span>
+                                    </div>
+                                    <button id="pd-single-chapter-btn" onclick="addCollectionSingleFromPage()" class="shrink-0 btn-gold px-5 py-2.5 text-xs uppercase tracking-wider font-medium rounded-sm">
+                                        + Thỉnh Riêng Chương I (99.000đ)
+                                    </button>
+                                </div>
+                                <div id="pd-ch-poetic-stream" class="space-y-3.5 font-editorial italic text-lg sm:text-xl text-ivory/95 leading-relaxed">
+                                    <!-- Multi-verse poetic blessing injected via JS -->
+                                </div>
+                            </div>
+
+                            <!-- Prev / Next Chapter Storybook Navigation -->
+                            <div class="mt-7 pt-5 border-quiet-t flex items-center justify-between gap-3">
+                                <button id="pd-prev-ch-btn" onclick="navigateChapterStep(-1)" class="btn-outline-gold px-4 py-2 text-[11px] uppercase tracking-[0.14em] rounded-sm inline-flex items-center gap-2">
+                                    <span>← Chương Trước</span>
+                                </button>
+                                <span id="pd-ch-footer-hint" class="hidden sm:inline text-xs font-editorial italic text-ivory/50">Lật trang sách cổ tích</span>
+                                <button id="pd-next-ch-btn" onclick="navigateChapterStep(1)" class="btn-outline-gold px-4 py-2 text-[11px] uppercase tracking-[0.14em] rounded-sm inline-flex items-center gap-2">
+                                    <span>Chương Tiếp Theo →</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Standard Sample Affirmations Spread (For Single-Volume Items) -->
+                <div id="pd-standard-samples" class="mb-12 pt-10 border-quiet-t">
+                    <div class="quiet-card p-7 sm:p-10 rounded-sm">
+                        <span class="text-[10px] uppercase tracking-[0.24em] text-champagne block mb-3">✦ Lời Chúc Phúc Gửi Vào Tiềm Thức</span>
+                        <ul id="pd-samples" class="space-y-3 font-editorial italic text-lg sm:text-xl text-ivory/90"></ul>
+                    </div>
+                </div>
+
+                <!-- =========================================================== -->
+                <!-- CUSTOMER ASSURANCE & FAQ                                    -->
+                <!-- =========================================================== -->
+                <div id="pd-faq-section" class="pt-10 border-quiet-t">
+                    <div class="mb-6">
+                        <span class="text-[10px] uppercase tracking-[0.24em] text-champagne block mb-1">✦ Giải Đáp &amp; Cam Kết</span>
+                        <h2 class="font-serif text-2xl sm:text-3xl text-ivory font-normal">Những Điều Bạn Cần Biết Trước Khi Thỉnh</h2>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <div class="quiet-card p-6 rounded-sm">
+                            <h3 class="font-serif text-lg text-champagne mb-2">1. Bao lâu sau khi đặt thì tôi nhận được ấn phẩm?</h3>
+                            <p class="text-xs text-ivory/75 font-light leading-relaxed">
+                                Ngay sau khi bạn sao chép đơn hàng và nhắn qua <strong class="text-ivory font-medium">Instagram (@charmaine260822)</strong> hoặc <strong class="text-ivory font-medium">Facebook (charmaine.sub)</strong>, Charmaine sẽ kiểm tra và gửi quyền truy cập thư mục Google Drive riêng tư trong vòng <strong class="text-ivory font-medium">15 phút – 2 giờ</strong>.
+                            </p>
+                        </div>
+
+                        <div class="quiet-card p-6 rounded-sm">
+                            <h3 class="font-serif text-lg text-champagne mb-2">2. Có thể nghe khi đi ngủ hoặc học tập không?</h3>
+                            <p class="text-xs text-ivory/75 font-light leading-relaxed">
+                                Hoàn toàn được. Mỗi ấn phẩm đều đi kèm <strong class="text-ivory font-medium">phiên bản Tiếng Mưa Tĩnh Lặng</strong> không lời nhạc để bạn thoải mái mở xuyên đêm khi ngủ hoặc lúc đọc sách, làm việc mà không gây xao nhãng.
+                            </p>
+                        </div>
+
+                        <div class="quiet-card p-6 rounded-sm md:col-span-2">
+                            <h3 class="font-serif text-lg text-champagne mb-2">3. Lưu trữ riêng tư &amp; dấu ấn tên riêng</h3>
+                            <p class="text-xs text-ivory/75 font-light leading-relaxed">
+                                Mỗi bộ ấn phẩm khi bàn giao đều được <strong class="text-ivory font-medium">lưu trữ trong thư mục Google Drive riêng tư</strong> và gắn dấu ấn tên riêng dành cho chính bạn, đảm bảo trải nghiệm lắng nghe trọn vẹn, an tâm và tiện lợi trên mọi thiết bị cá nhân.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- MINIMAL LUXURY FOOTER -->
+    <footer class="maison-footer border-quiet-t py-10 px-5 sm:px-8 mt-auto">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+            <div>
+                <span class="font-serif text-base sm:text-lg tracking-[0.22em] uppercase text-ivory block">MERVEILLEUX CHARMAINE</span>
+                <span class="text-[11px] text-ivory/50 font-light mt-1 block">© 2026 Merveilleux Charmaine • YouTube: Charmaine (@charmaine9435). Est. 2022.</span>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-5 text-xs text-ivory/70">
+                <a href="https://www.youtube.com/@charmaine9435" target="_blank" rel="noopener noreferrer" class="hover:text-champagne transition-colors flex items-center gap-1.5">
+                    <i class="fa-brands fa-youtube text-champagne"></i> Charmaine (@charmaine9435)
+                </a>
+                <a href="https://www.instagram.com/charmaine260822" target="_blank" rel="noopener noreferrer" class="hover:text-champagne transition-colors flex items-center gap-1.5">
+                    <i class="fa-brands fa-instagram text-champagne"></i> @charmaine260822
+                </a>
+                <a href="https://www.facebook.com/charmaine.sub" target="_blank" rel="noopener noreferrer" class="hover:text-champagne transition-colors flex items-center gap-1.5">
+                    <i class="fa-brands fa-facebook-f text-champagne"></i> charmaine.sub
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL: BESPOKE CUSTOM ORDER BUILDER MODAL                             -->
+    <!-- ===================================================================== -->
+    <div id="bespoke-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+        <div class="quiet-card max-w-xl w-full p-7 sm:p-8 rounded-sm relative max-h-[90vh] overflow-y-auto">
+            <button onclick="closeBespokeModal()" class="absolute top-5 right-5 text-ivory/60 hover:text-champagne p-1">
+                <i class="fa-solid fa-xmark text-base"></i>
+            </button>
+
+            <span class="text-[10px] uppercase tracking-[0.24em] text-champagne block mb-1">Bespoke Atelier</span>
+            <h3 class="font-serif text-2xl sm:text-3xl text-ivory font-normal mb-2">Đặt Chế Tác Subliminal Riêng</h3>
+            <p class="text-xs text-ivory/65 font-light mb-6">
+                Cá nhân hóa kịch bản khẳng định theo tên riêng, mục tiêu và phong cách nhạc nền bạn yêu thích.
+            </p>
+
+            <form onsubmit="submitBespokeOrder(event)" class="space-y-5">
+                <div>
+                    <label class="block text-xs text-ivory/85 mb-2">1. Chọn chủ đề chính</label>
+                    <div class="grid grid-cols-2 gap-2 text-xs">
+                        <label class="flex items-center gap-2 p-2.5 surface-inset rounded-sm cursor-pointer">
+                            <input type="checkbox" name="bspTheme" value="Nhan Sắc & Khí Chất" checked onchange="calcBespokePrice()" class="accent-[#A67C46]">
+                            <span>Nhan Sắc &amp; Khí Chất</span>
+                        </label>
+                        <label class="flex items-center gap-2 p-2.5 surface-inset rounded-sm cursor-pointer">
+                            <input type="checkbox" name="bspTheme" value="Y/N Nữ Chính & Thu Hút" onchange="calcBespokePrice()" class="accent-[#A67C46]">
+                            <span>Y/N &amp; Thu Hút Tự Nhiên</span>
+                        </label>
+                        <label class="flex items-center gap-2 p-2.5 surface-inset rounded-sm cursor-pointer">
+                            <input type="checkbox" name="bspTheme" value="Học Vấn & Trí Tuệ" onchange="calcBespokePrice()" class="accent-[#A67C46]">
+                            <span>Học Vấn &amp; Trí Tuệ</span>
+                        </label>
+                        <label class="flex items-center gap-2 p-2.5 surface-inset rounded-sm cursor-pointer">
+                            <input type="checkbox" name="bspTheme" value="Vận May & Vạn Nhân Mê" onchange="calcBespokePrice()" class="accent-[#A67C46]">
+                            <span>Vận May &amp; Vạn Nhân Mê</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs text-ivory/85 mb-2">2. Trải nghiệm âm thanh (Đồng chuẩn từ 99k)</label>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+                        <label class="cursor-pointer">
+                            <input type="radio" name="bspLayer" value="Phiên Bản Tiêu Chuẩn" data-price="99000" checked onchange="calcBespokePrice()" class="peer sr-only">
+                            <div class="p-3 surface-inset peer-checked:border-champagne rounded-sm">
+                                <span class="block text-ivory font-medium">Tiêu Chuẩn</span>
+                                <span class="text-champagne text-[11px]">99.000đ</span>
+                            </div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="bspLayer" value="Phiên Bản Chuyên Sâu" data-price="159000" onchange="calcBespokePrice()" class="peer sr-only">
+                            <div class="p-3 surface-inset peer-checked:border-champagne rounded-sm">
+                                <span class="block text-ivory font-medium">Chuyên Sâu</span>
+                                <span class="text-champagne text-[11px]">159.000đ</span>
+                            </div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="bspLayer" value="Tuyệt Tác Độc Bản" data-price="259000" onchange="calcBespokePrice()" class="peer sr-only">
+                            <div class="p-3 surface-inset peer-checked:border-champagne rounded-sm">
+                                <span class="block text-ivory font-medium">Tuyệt Tác</span>
+                                <span class="text-champagne text-[11px]">259.000đ</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs text-ivory/85 mb-1.5">3. Tên riêng &amp; Ghi chú nguyện vọng</label>
+                    <textarea id="bsp-note" rows="3" placeholder="Nhập tên của bạn, bài nhạc nền mong muốn và các chi tiết cần lồng ghép..." class="w-full p-3 surface-inset focus:border-champagne focus:outline-none text-xs text-ivory placeholder:text-ivory/40 rounded-sm"></textarea>
+                </div>
+
+                <div class="pt-4 border-quiet-t flex items-center justify-between">
+                    <div>
+                        <span class="text-[10px] uppercase tracking-wider text-ivory/55 block">Chi phí dự kiến</span>
+                        <span id="bsp-price-display" class="font-serif text-2xl text-champagne">99.000đ</span>
+                    </div>
+                    <button type="submit" class="btn-gold px-6 py-3 text-xs uppercase tracking-[0.14em] font-medium rounded-sm">
+                        + Thêm Vào Túi
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- SLIDE-OVER BAG DRAWER                                                 -->
+    <!-- ===================================================================== -->
+    <div id="bag-backdrop" onclick="toggleBag(false)" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-xs"></div>
+    <aside id="bag-drawer" class="adaptive-drawer fixed top-0 right-0 z-50 h-full w-full max-w-md border-l border-quiet transform translate-x-full transition-transform duration-300 flex flex-col">
+        <div class="adaptive-drawer-header p-6 border-quiet-b flex items-center justify-between">
+            <div>
+                <h3 class="font-serif text-2xl text-ivory font-normal">Túi Ấn Phẩm</h3>
+                <span class="text-[10px] uppercase tracking-[0.2em] text-champagne">Merveilleux Charmaine</span>
+            </div>
+            <button onclick="toggleBag(false)" class="text-ivory/60 hover:text-champagne p-1">
+                <i class="fa-solid fa-xmark text-base"></i>
+            </button>
+        </div>
+
+        <div id="bag-list" class="flex-1 overflow-y-auto p-6 space-y-3.5">
+            <!-- Rendered via JS -->
+        </div>
+
+        <div id="bag-checkout-box" class="adaptive-drawer-header p-6 border-quiet-t space-y-4">
+            <div id="bag-discount-banner" class="hidden p-3 surface-pill border-champagne rounded-sm text-xs text-champagne flex items-center justify-between gap-2">
+                <span id="bag-discount-label">✦ Ưu đãi Combo</span>
+                <span id="bag-discount-amount" class="font-medium shrink-0">-0đ</span>
+            </div>
+
+            <div class="flex items-center justify-between">
+                <span class="text-xs uppercase tracking-wider text-ivory/70">Tổng cộng</span>
+                <div class="text-right">
+                    <span id="bag-original-total" class="hidden text-xs text-ivory/40 line-through mr-2">0đ</span>
+                    <span id="bag-total" class="font-serif text-2xl text-champagne">0đ</span>
+                </div>
+            </div>
+
+            <div>
+                <label for="customer-contact" class="block text-[11px] text-ivory/75 mb-1.5">
+                    Tài khoản nhận file (Instagram / Facebook / Email) <span class="text-champagne">*</span>
+                </label>
+                <input id="customer-contact" type="text" placeholder="Ví dụ: @ten_instagram_cua_ban" class="w-full px-3.5 py-2.5 surface-pill focus:border-champagne focus:outline-none text-xs text-ivory placeholder:text-ivory/40 rounded-sm">
+            </div>
+
+            <button onclick="copyCheckoutOrder()" class="w-full btn-gold py-3 text-xs uppercase tracking-[0.14em] font-medium rounded-sm flex items-center justify-center gap-2">
+                <i class="fa-regular fa-copy"></i>
+                <span>Sao Chép Đơn Đặt Hàng</span>
+            </button>
+
+            <div class="grid grid-cols-2 gap-2.5 text-[11px]">
+                <a href="https://www.instagram.com/charmaine260822" target="_blank" rel="noopener noreferrer" class="btn-outline-gold py-2 text-center rounded-sm">
+                    Nhắn qua IG
+                </a>
+                <a href="https://www.facebook.com/charmaine.sub" target="_blank" rel="noopener noreferrer" class="btn-outline-gold py-2 text-center rounded-sm">
+                    Nhắn qua FB
+                </a>
+            </div>
+        </div>
+    </aside>
+
+    <script>
+        // ==========================================
+        // 1. BOUTIQUE CATALOG DATA
+        // ==========================================
+        const UNIFIED_SINGLE_PRICE = 99000;
+        const UNIFIED_COMBO3_PRICE = 259000;
+        const UNIFIED_COMBO5_PRICE = 399000;
+
+        const boutiqueProducts = [
+            {
+                id: 'bt-special-10',
+                title: 'Thập Toàn Thập Mỹ (Unisex Edition)',
+                subtitle: '“Nhất mệnh, nhì vận, tam phong thủy...” — Mười chương chúc phúc viên mãn trọn đời',
+                category: 'Thập Toàn Thập Mỹ',
+                badge: 'Act I • Nhung Đỏ Hoàng Gia • Ưu Đãi Debut',
+                worldTheme: 'theme-debut',
+                collectionKey: 'thaptoan',
+                price: 444000,
+                listedPrice: 990000,
+                singleChapterPrice: UNIFIED_SINGLE_PRICE,
+                featured: true,
+                newestOrder: 10,
+                isMultiChapter: true,
+                chapterLabel: '10 Chương',
+                image: 'https://placehold.co/800x500/2B080F/D4B483?text=TH%E1%BA%ACP+TO%C3%80N+TH%E1%BA%ACP+M%E1%BB%B8%0AUnisex+Debut+Edition',
+                specs: ['Phiên Bản Unisex', '10 Chương Cổ Tích', 'Lẻ 99k • Trọn Bộ 444k (Giá lẻ 990k)', 'Lưu Trữ Vĩnh Viễn'],
+                descriptionParagraphs: [
+                    'Lấy cảm hứng từ câu đúc kết kinh điển của cổ học phương Đông về mười yếu tố làm nên một đời người trọn vẹn: “Nhất mệnh, nhì vận, tam phong thủy, tứ tích đức, ngũ độc thư, lục danh tính, thất tướng mạo, bát kính thần, cửu kết giao, thập dưỡng sinh”.',
+                    'Charmaine đã dệt nên tác phẩm mở đầu này trong không gian Nhung Đỏ Hoàng Gia dành cho tất cả mọi người (cả nam lẫn nữ) — nơi mỗi chương là một lời chúc phúc nhiệm màu, dìu bạn đi từ sự vững vàng của thiên mệnh, sự hanh thông của thời vận, nét hài hòa của dung mạo cho đến bình yên viên mãn từ sâu thẳm tâm hồn.'
+                ],
+                deliverables: [
+                    { icon: 'fa-compact-disc', title: '10 Chương Độc Lập', desc: 'Tách riêng 10 chủ đề rõ ràng để bạn linh hoạt nghe tập trung từng khía cạnh hoặc nghe trọn bộ.' },
+                    { icon: 'fa-cloud-moon-rain', title: '2 Phiên Bản Âm Thanh', desc: 'Mỗi chương đều có sẵn bản Nhạc Nền Mộng Mơ và bản Tiếng Mưa Êm Dịu chuyên dụng để nghe khi ngủ.' },
+                    { icon: 'fa-file-audio', title: 'Chất Lượng Gốc Không Nén', desc: 'Định dạng WAV lossless giữ trọn vẹn độ trong trẻo của từng lớp âm thanh + MP3 320kbps tiện lợi.' },
+                    { icon: 'fa-fingerprint', title: 'Dấu Ấn Tên Riêng', desc: 'Mỗi bộ ấn phẩm được cấp quyền cá nhân hóa trên thư mục Google Drive riêng tư dành riêng cho bạn.' }
+                ],
+                samples: [
+                    '“Tôi thấu hiểu giá trị độc bản của chính mình, tâm thế vững vàng và tự tại giữa vương quốc đời tôi.”',
+                    '“Vận may, trí tuệ, dung mạo và những mối nhân duyên lành đều dịu dàng hội tụ quanh tôi.”'
+                ]
+            },
+            {
+                id: 'bt-6',
+                title: 'Chế Tác Lời Chúc Phúc Độc Bản (Bespoke)',
+                subtitle: 'Dệt riêng một bản subliminal mang tên bạn và nguyện vọng của riêng bạn',
+                category: 'Chế Tác Riêng',
+                badge: 'Bespoke Atelier',
+                worldTheme: '',
+                collectionKey: 'bespoke',
+                price: 99000,
+                featured: true,
+                newestOrder: 9,
+                isBespokeTrigger: true,
+                image: 'https://placehold.co/800x500/EFE4D4/8E6633?text=Bespoke+Atelier%0AYour+Own+Fairytale',
+                specs: ['Cá Nhân Hóa Tên Riêng', 'Chọn Nhạc Nền Yêu Thích', 'Đồng Chuẩn Từ 99k'],
+                descriptionParagraphs: [
+                    'Mỗi tâm hồn đều có một hành trình riêng. Charmaine sẽ lắng nghe điều ước của bạn, viết nên kịch bản khẳng định độc bản và hòa âm cùng bản nhạc bạn yêu thích nhất.'
+                ],
+                deliverables: [
+                    { icon: 'fa-feather-pointed', title: 'Kịch Bản Viết Riêng', desc: 'Lồng ghép tên thật và các mục tiêu cá nhân hóa 100% theo nguyện vọng của bạn.' },
+                    { icon: 'fa-music', title: 'Tự Chọn Nhạc Nền', desc: 'Bạn được gửi link bài nhạc yêu thích để Charmaine hòa âm riêng.' },
+                    { icon: 'fa-cloud-moon-rain', title: 'Tặng Kèm Bản Tiếng Mưa', desc: 'Luôn đi kèm thêm 1 bản tiếng mưa tĩnh lặng để nghe ban đêm.' },
+                    { icon: 'fa-lock', title: 'Bảo Mật Tuyệt Đối', desc: 'Bản thu độc quyền chỉ gửi riêng cho một mình bạn, không đăng tải công khai.' }
+                ],
+                samples: [
+                    '“Mọi lời chúc phúc trong bản thu này đều được viết dành riêng cho tên và hành trình của bạn.”'
+                ]
+            }
+        ];
+
+        // ==========================================
+        // 2. 10 CHAPTERS DATA FOR "THẬP TOÀN THẬP MỸ"
+        // ==========================================
+        const specialLayers = [
+            {
+                num: 'I',
+                shortTitle: 'Nhất Mệnh',
+                starName: 'Ngôi Sao Bản Mệnh',
+                motif: '✦ Biểu Tượng: Vương Miện Ánh Sao',
+                title: 'Nhất Mệnh — Khúc Dạo Đầu Của Người Được Chọn',
+                subtitle: '“Trước khi thế giới kịp đặt tên cho bạn, bầu trời đã khắc sẵn một vị trí dành riêng cho hào quang của bạn.”',
+                story: [
+                    'Trong những câu chuyện cổ tích đẹp nhất, nhân vật chính luôn mang trong mình một thiên mệnh rực rỡ và độc bản không thể sao chép — ngay từ khoảnh khắc cất tiếng khóc chào đời, họ đã được bầu trời ưu ái trao cho ánh sáng nguyên bản của riêng mình.',
+                    'Cổ học phương Đông đặt “Nhất Mệnh” lên vị trí đầu tiên của mười yếu tố đời người bởi mọi phép màu bên ngoài đều bắt nguồn từ gốc rễ vững vàng bên trong.',
+                    'Hãy hình dung khoảnh khắc chiếc vương miện ánh sao khẽ chạm lên mái tóc bạn trong sảnh đường lộng lẫy ngập tràn ánh nến: mọi lớp sương mù mờ ảo tan biến, nhường chỗ cho cảm giác bình yên kiêu hãnh và sự thấu hiểu sâu sắc rằng sự tồn tại của bạn vốn dĩ đã là một món quà.',
+                    'Chương Nhất Mệnh đưa bạn trở về với bản nguyên thuần khiết nhất — đánh thức lòng tự tôn vững vàng, tâm thế an nhiên của người thực sự nắm giữ quyền trượng của chính cuộc đời mình.'
+                ],
+                poeticVerses: [
+                    '“Trước khi thế giới kịp đặt tên cho tôi, bầu trời đã khắc sẵn một vị trí dành riêng cho hào quang của tôi — độc bản, kiêu hãnh và không thể thay thế.”',
+                    '“Tôi bước vào vương quốc đời mình với tâm thế an nhiên của người thực sự nắm giữ quyền trượng số phận.”',
+                    '“Mỗi hơi thở của tôi đều mang theo sự vững vàng của thiên mệnh; tôi xứng đáng với những điều rực rỡ nhất một cách tự nhiên và nhẹ nhàng.”'
+                ]
+            },
+            {
+                num: 'II',
+                shortTitle: 'Nhì Vận',
+                starName: 'Ngôi Sao Thời Vận',
+                motif: '✦ Biểu Tượng: Cỗ Xe Bí Ngô Lúc Nửa Đêm',
+                title: 'Nhì Vận — Cơn Gió Thuận Chiều Của Phép Màu',
+                subtitle: '“Khi đồng hồ điểm đúng khoảnh khắc nhiệm màu, mọi ngã rẽ đều dẫn bạn về phía ánh sáng.”',
+                story: [
+                    'Người xưa có câu “mệnh tốt không bằng vận thông”. Nếu Mệnh là con thuyền kiên cố bạn đang lái, thì Vận chính là luồng gió đẩy cánh buồm căng tràn giữa đại dương — chỉ một cơn gió thuận cũng đủ mở ra cả một chân trời mới.',
+                    'Giống như khoảnh khắc chiếc đũa phép khẽ chạm vào màn đêm tĩnh mịch, biến những điều bình dị nhất thành cỗ xe pha lê lộng lẫy đưa bạn tới vũ hội của cuộc đời, chương Nhì Vận xoay chuyển tần số quanh bạn sang trạng thái đón nhận nhẹ nhàng.',
+                    'Mọi cơ hội quý giá tự nhiên xuất hiện đúng lúc bạn cần nhất, như thể cả vũ trụ đang âm thầm trải sẵn thảm đỏ dưới từng bước chân tỏa sáng của bạn.'
+                ],
+                poeticVerses: [
+                    '“Khi đồng hồ điểm đúng khoảnh khắc nhiệm màu, mọi ngã rẽ trong đời tôi đều dịu dàng mở lối về phía ánh sáng.”',
+                    '“Vận may luôn mỉm cười với tôi như một người bạn tri kỷ, mang những cơ hội rực rỡ tìm đến đúng lúc.”',
+                    '“Tần số bình yên của tôi tự nhiên thu hút những bước ngoặt hanh thông nhất về phía mình.”'
+                ]
+            },
+            {
+                num: 'III',
+                shortTitle: 'Tam Phong Thủy',
+                starName: 'Ngôi Sao Địa Linh',
+                motif: '✦ Biểu Tượng: La Bàn Tinh Tú & Dòng Suối Ngọc',
+                title: 'Tam Phong Thủy — Tàng Phong Tụ Khí, Đất Lành Sinh Vượng Khí',
+                subtitle: '“Nơi nào bạn chọn dừng chân, gió lành tụ lại, ánh sáng khai thông và đất trời đều mở lòng sinh tài lộc.”',
+                story: [
+                    'Cổ học phương Đông xếp “Tam Phong Thủy” ngay sau Mệnh và Vận bởi một chân lý sâu sắc: con người giống như một loài cây quý — muốn đâm chồi nảy lộc và trổ hoa rực rỡ thì cần một vùng đất màu mỡ, nguồn nước ngọt lành và ánh nắng chan hòa để bén rễ.',
+                    'Trong nghĩa gốc sâu xa nhất, “Phong” là luồng gió lưu thông mang theo sinh khí, còn “Thủy” là dòng chảy của tài lộc, trí tuệ và sự hanh thông. Phong thủy tốt chính là nghệ thuật “tàng phong tụ khí” khiến không gian sống và làm việc của bạn trở thành nơi hội tụ cát lành.',
+                    'Dù bạn đang ở ngôi nhà hiện tại hay đặt chân đến một vùng đất mới, bạn đều mang theo phúc phần “đất lành chim đậu” — mọi không gian quanh bạn đều tự nhiên sắp đặt hài hòa, thuận hướng đón lộc và che chở bình an.'
+                ],
+                poeticVerses: [
+                    '“Không gian sống và làm việc quanh tôi luôn thông thoáng, ngập tràn ánh sáng tự nhiên, tàng phong tụ khí và sinh sôi vượng khí mỗi ngày.”',
+                    '“Tôi đi tới đâu cũng gặp đất lành chim đậu; mọi nơi tôi đặt chân qua đều hài hòa địa lợi, thuận hướng đón tài lộc và bình an.”',
+                    '“Gió lành luân chuyển, thủy khí hanh thông — ngôi nhà và góc nhỏ của tôi chính là chốn địa linh nuôi dưỡng sự thịnh vượng và an cư lạc nghiệp.”'
+                ]
+            },
+            {
+                num: 'IV',
+                shortTitle: 'Tứ Tích Đức',
+                starName: 'Ngôi Sao Nhân Hậu',
+                motif: '✦ Biểu Tượng: Đóa Hồng Pha Lê',
+                title: 'Tứ Tích Đức — Phép Màu Của Trái Tim Thuần Khiết',
+                subtitle: '“Sự dịu dàng và lòng nhân hậu chính là loại ma thuật bền bỉ nhất trên thế gian.”',
+                story: [
+                    'Ở chương cuối của mọi câu chuyện cổ tích kinh điển, mọi bóng tối đều tan biến trước ánh sáng ấm áp của một trái tim chân thành. Người xưa gọi đó là “đức năng thắng số” — thứ phúc phần âm thầm tích tụ nhưng đủ sức mang lại bình an bền vững.',
+                    'Tích đức bắt đầu từ việc bạn biết yêu thương và bao dung cho chính mình đúng cách, giữ cho tâm hồn luôn sáng trong và lan tỏa sự tử tế một cách tự nhiên.',
+                    'Phúc đức giống như những giọt sương mai lặng lẽ thấm vào lòng đất, để rồi nở thành cả vườn hồng rực rỡ che chở cho bạn qua mọi mùa.'
+                ],
+                poeticVerses: [
+                    '“Sự dịu dàng và lòng chân thành bên trong tôi chính là thứ phép màu bền bỉ nhất, mang lại bình an trên mọi nẻo đường đời.”',
+                    '“Tôi biết yêu thương và trân trọng chính mình, giữ cho trái tim luôn ấm áp, thuần khiết và tràn đầy lòng bao dung.”',
+                    '“Mọi hạt mầm tử tế tôi gieo đi đều lặng lẽ nở hoa, mang lại cho tôi những phúc lành dịu dàng và sâu thẳm nhất.”'
+                ]
+            },
+            {
+                num: 'V',
+                shortTitle: 'Ngũ Độc Thư',
+                starName: 'Ngôi Sao Tri Thức',
+                motif: '✦ Biểu Tượng: Cuốn Sách Phép Thuật Cổ',
+                title: 'Ngũ Độc Thư — Ánh Sáng Của Trí Tuệ & Sự Tinh Anh',
+                subtitle: '“Vẻ đẹp khiến người ta say mê trong khoảnh khắc, nhưng trí tuệ mới là thứ giữ chân cả một đời.”',
+                story: [
+                    'Trong những tòa thư viện cổ kính ngập tràn ánh nắng xuyên qua khung cửa vòm, tri thức luôn được ví như chiếc chìa khóa vạn năng mở ra mọi kho báu của thế gian.',
+                    'Chương Ngũ Độc Thư dìu tâm trí bạn bước vào trạng thái dòng chảy (flow) tĩnh tại: khả năng tiếp thu kiến thức mới trở nên nhanh nhạy, trí nhớ sắc bén và những ý tưởng sáng tạo tuôn chảy tự nhiên như dòng suối nguồn.',
+                    'Dù bạn đang đứng trước những kỳ thi quan trọng hay những dự án lớn, ánh sáng của trí tuệ luôn giúp bạn tỏa sáng đầy thuyết phục và kiêu hãnh.'
+                ],
+                poeticVerses: [
+                    '“Tâm trí tôi tĩnh tại như mặt hồ trong vắt, đón nhận tri thức mới một cách nhẹ nhàng, mạch lạc và sâu sắc.”',
+                    '“Trí nhớ của tôi sắc bén, tư duy tinh anh giúp tôi luôn nhìn thấu cốt lõi vấn đề và đưa ra những quyết định sáng suốt nhất.”',
+                    '“Vẻ đẹp của tôi được thắp sáng từ bên trong bởi chiều sâu trí tuệ, khiến từng lời tôi nói đều mang sức thuyết phục tự nhiên.”'
+                ]
+            },
+            {
+                num: 'VI',
+                shortTitle: 'Lục Danh Tính',
+                starName: 'Ngôi Sao Hào Quang',
+                motif: '✦ Biểu Tượng: Dấu Ấn Hoàng Gia',
+                title: 'Lục Danh Tính — Dấu Ấn Độc Bản Không Thể Thay Thế',
+                subtitle: '“Giữa vũ hội muôn ngàn ánh nến, chỉ cần một ánh nhìn cũng đủ nhận ra khí chất của riêng bạn.”',
+                story: [
+                    'Có những người chỉ cần xuất hiện điềm tĩnh cũng đủ gợi lên sự trân trọng, ngưỡng mộ và thiện cảm sâu sắc. Đó chính là sức mạnh của Danh Tính — dấu ấn khí chất khắc sâu vào ký ức người đối diện.',
+                    'Chương Lục Danh Tính giúp bạn định hình rõ nét hào quang riêng biệt của bản thân: thanh lịch, tự chủ, tinh tế và đầy sức hút.',
+                    'Tiếng nói của bạn có trọng lượng, sự hiện diện của bạn được trân quý và tên tuổi của bạn luôn gắn liền với những dấu ấn rực rỡ, đáng tự hào.'
+                ],
+                poeticVerses: [
+                    '“Giữa muôn ngàn ánh nến của thế gian, khí chất độc bản của tôi tỏa sáng theo một cách rất riêng đầy kiêu hãnh.”',
+                    '“Tôi bước đi với phong thái thanh lịch, tự chủ và điềm tĩnh; sự hiện diện của tôi tự nhiên gợi lên sự trân trọng và ngưỡng mộ.”',
+                    '“Tiếng nói của tôi có trọng lượng, giá trị của tôi được ghi nhận và tên tuổi tôi luôn gắn liền với những dấu ấn rực rỡ.”'
+                ]
+            },
+            {
+                num: 'VII',
+                shortTitle: 'Thất Tướng Mạo',
+                starName: 'Ngôi Sao Nhan Sắc',
+                motif: '✦ Biểu Tượng: Chiếc Gương Thần Ánh Trăng',
+                title: 'Thất Tướng Mạo — Vẻ Đẹp Hài Hòa Như Bức Họa Cổ Tích',
+                subtitle: '“Khi tâm hồn nở hoa, từng đường nét trên gương mặt cũng được ánh trăng chạm khắc dịu dàng.”',
+                story: [
+                    'Cổ nhân có câu “tướng tùy tâm sinh” — vẻ đẹp lay động lòng người bền bỉ nhất nằm ở khoảnh khắc từng đường nét trên gương mặt hòa quyện trọn vẹn với thần thái tự tin tỏa ra từ sâu bên trong.',
+                    'Chương Thất Tướng Mạo đánh thức sự cân đối hài hòa trên gương mặt: đôi mắt có thần sâu thẳm biết nói, làn da sáng mịn tràn đầy sinh khí, đường nét thanh tú và nụ cười cuốn hút khó rời mắt.',
+                    'Bạn yêu lấy từng đường nét của chính mình trước gương, và cả thế giới cũng nhìn thấy vẻ đẹp tỏa sáng rạng ngời ấy ở bạn.'
+                ],
+                poeticVerses: [
+                    '“Khi tâm hồn tôi nở hoa, từng đường nét trên gương mặt cũng được ánh trăng chạm khắc trở nên thanh tú và hài hòa.”',
+                    '“Đôi mắt tôi có thần sâu thẳm biết nói, làn da sáng mịn tràn đầy sinh khí và nụ cười mang sức hút dịu dàng.”',
+                    '“Tôi say mê vẻ đẹp nguyên bản của chính mình mỗi khi soi gương, tỏa ra thần thái kiêu sa và rạng rỡ tự nhiên.”'
+                ]
+            },
+            {
+                num: 'VIII',
+                shortTitle: 'Bát Kính Thần',
+                starName: 'Ngôi Sao Trực Giác',
+                motif: '✦ Biểu Tượng: Ngọn Đèn Dẫn Lối Trong Đêm',
+                title: 'Bát Kính Thần — Tiếng Thì Thầm Của Trực Giác & Sự Che Chở',
+                subtitle: '“Giữa khu rừng sương mù, luôn có một đốm sáng nhỏ dẫn bước bạn đi qua mọi bình an.”',
+                story: [
+                    'Trong mỗi cuộc phiêu lưu kỳ thú qua khu rừng thẳm, người lữ hành luôn được trao một chiếc la bàn nhiệm màu chỉ hướng về phía ánh sáng — đó chính là trực giác tinh nhạy và sự kết nối sâu sắc với phần cao đẹp nhất bên trong mình.',
+                    'Khi lòng người tĩnh lại, tiếng nói của trực giác trở nên rõ ràng hơn bao giờ hết, giúp bạn nhận diện cơ hội thật sự và vững bước trên mọi hành trình.',
+                    'Chương Bát Kính Thần mang lại cho bạn cảm giác vững tâm như luôn có một vầng hào quang che chở bình an trên mọi nẻo đường.'
+                ],
+                poeticVerses: [
+                    '“Giữa những ngã rẽ của cuộc đời, tiếng nói trực giác bên trong tôi luôn sáng rõ như ngọn đèn pha lê dẫn lối bình an.”',
+                    '“Tôi sống ngay thẳng, khiêm nhường và tinh nhạy trước những tín hiệu tốt đẹp mà vũ trụ dịu dàng gửi đến.”',
+                    '“Tôi luôn cảm thấy được che chở, bảo vệ và vững tâm trên từng bước chân mình đi.”'
+                ]
+            },
+            {
+                num: 'IX',
+                shortTitle: 'Cửu Kết Giao',
+                starName: 'Ngôi Sao Nhân Duyên',
+                motif: '✦ Biểu Tượng: Dải Lụa Kết Nối Định Mệnh',
+                title: 'Cửu Kết Giao — Những Cuộc Gặp Gỡ Mang Phép Màu',
+                subtitle: '“Những tâm hồn đồng điệu sẽ luôn tìm thấy nhau giữa thế gian rộng lớn này.”',
+                story: [
+                    'Một câu chuyện cổ tích trọn vẹn luôn có sự đồng hành của những người bạn chân thành, những vị quý nhân xuất hiện đúng lúc ngã rẽ và những rung động dịu dàng sưởi ấm trái tim.',
+                    'Chương Cửu Kết Giao mở rộng vòng tròn nhân duyên lành mạnh để quanh bạn luôn hiện diện những người bạn tri kỷ, những người thầy tận tâm và tình yêu thương chân thật.',
+                    'Mỗi cuộc gặp gỡ đều trở thành một kỷ niệm đẹp, góp phần dệt nên bức tranh thanh xuân rực rỡ, ấm áp và đầy ắp tiếng cười.'
+                ],
+                poeticVerses: [
+                    '“Những tâm hồn đồng điệu, chân thành và tử tế luôn tự nhiên tìm thấy tôi giữa thế gian rộng lớn này.”',
+                    '“Tôi mở lòng đón nhận những người bạn tri kỷ, quý nhân nâng đỡ và tình yêu thương trọn vẹn.”',
+                    '“Sự chân thành và duyên dáng của tôi khiến mọi cuộc gặp gỡ đều trở thành những kỷ niệm ấm áp và đáng trân quý.”'
+                ]
+            },
+            {
+                num: 'X',
+                shortTitle: 'Thập Dưỡng Sinh',
+                starName: 'Ngôi Sao Sinh Lực',
+                motif: '✦ Biểu Tượng: Suối Nguồn Thanh Xuân',
+                title: 'Thập Dưỡng Sinh — Khúc Khải Hoàn Của Sức Sống Viên Mãn',
+                subtitle: '“Khép lại vòng tròn mười ngôi sao bằng một cơ thể nhẹ bẫng và nguồn sinh lực bất tận.”',
+                story: [
+                    'Phép màu thực sự trọn vẹn khi bạn có đủ sức khỏe dồi dào, tâm trí thư thái và nguồn năng lượng tươi mới để tận hưởng từng khoảnh khắc rực rỡ của cuộc sống này.',
+                    'Chương Thập Dưỡng Sinh giống như một khúc hát ru êm ái bên suối nguồn thanh xuân: xoa dịu hệ thần kinh, thả lỏng từng thớ cơ, giúp giấc ngủ của bạn sâu và ngọt ngào hơn.',
+                    'Vòng tròn mười ngôi sao khép lại cũng là lúc một chu kỳ viên mãn mở ra — nơi thân, tâm và trí của bạn hòa làm một bản giao hưởng rạng ngời sức sống.'
+                ],
+                poeticVerses: [
+                    '“Tôi lắng nghe và nâng niu cơ thể mình bằng nhịp sống cân bằng, thư thái sau mỗi ngày dài.”',
+                    '“Giấc ngủ của tôi sâu, êm ái và chữa lành; mỗi sớm mai thức dậy tôi đều cảm thấy cơ thể nhẹ bẫng và tràn đầy nhựa sống.”',
+                    '“Thân, tâm và trí của tôi hòa làm một bản giao hưởng bình yên, khỏe khoắn và rạng ngời sức sống viên mãn.”'
+                ]
+            }
+        ];
+
+        // ==========================================
+        // 3. CHAPTER READER & WORLD MOOD SWITCHER
+        // ==========================================
+        let currentCollectionKey = 'thaptoan';
+        let selectedModalChapterIdx = 0;
+
+        function setWorldTheme(worldClass) {
+            document.body.classList.remove('theme-debut');
+            if (worldClass) {
+                document.body.classList.add(worldClass);
+            }
+        }
+
+        function getActiveLayersList() {
+            return specialLayers;
+        }
+
+        function selectPageChapter(idx, animateFlip = true) {
+            const layersList = getActiveLayersList();
+            if (!layersList || idx < 0 || idx >= layersList.length) return;
+            selectedModalChapterIdx = idx;
+            const layer = layersList[idx];
+
+            const unitName = 'Chương';
+            const totalRoman = 'X';
+
+            document.querySelectorAll('.pd-ch-pill').forEach((btn, i) => {
+                if (i === idx) {
+                    btn.className = 'pd-ch-pill p-3 text-left rounded-sm border border-[#D4B483] bg-[#350B13] text-[#D4B483] transition-all shadow-md';
+                } else {
+                    btn.className = 'pd-ch-pill p-3 text-left rounded-sm surface-inset text-ivory/75 hover:border-champagne transition-all';
+                }
+            });
+
+            // Vellum Page Flip & Starlight Flash
+            const readerCard = document.getElementById('vellum-reader-card');
+            const titleEl = document.getElementById('pd-ch-title');
+
+            if (animateFlip && readerCard) {
+                readerCard.classList.remove('flipping');
+                void readerCard.offsetWidth;
+                readerCard.classList.add('flipping');
+            }
+            if (animateFlip && titleEl) {
+                titleEl.classList.remove('chapter-starlight-flash');
+                void titleEl.offsetWidth;
+                titleEl.classList.add('chapter-starlight-flash');
+            }
+
+            // Update Progress Bar & Prev/Next Buttons
+            const pct = Math.round(((idx + 1) / layersList.length) * 100);
+            const progLabel = document.getElementById('pd-ch-progress-label');
+            const progPct = document.getElementById('pd-ch-progress-pct');
+            const progFill = document.getElementById('pd-ch-progress-fill');
+            if (progLabel) progLabel.textContent = 'Ngôi sao đang đọc';
+            if (progPct) progPct.textContent = `${idx + 1} / ${layersList.length}`;
+            if (progFill) {
+                progFill.style.width = `${pct}%`;
+            }
+
+            const prevBtn = document.getElementById('pd-prev-ch-btn');
+            const nextBtn = document.getElementById('pd-next-ch-btn');
+            if (prevBtn) {
+                prevBtn.disabled = idx === 0;
+                prevBtn.classList.toggle('opacity-35', idx === 0);
+                prevBtn.classList.toggle('pointer-events-none', idx === 0);
+                prevBtn.innerHTML = `<span>← ${unitName} Trước</span>`;
+            }
+            if (nextBtn) {
+                nextBtn.disabled = idx === layersList.length - 1;
+                nextBtn.classList.toggle('opacity-35', idx === layersList.length - 1);
+                nextBtn.classList.toggle('pointer-events-none', idx === layersList.length - 1);
+                nextBtn.innerHTML = `<span>${unitName} Tiếp Theo →</span>`;
+            }
+
+            document.getElementById('pd-ch-index').textContent = `${unitName} ${layer.num} / ${totalRoman} • ${layer.starName}`;
+            document.getElementById('pd-ch-motif').textContent = layer.motif;
+            titleEl.textContent = layer.title;
+            document.getElementById('pd-ch-sub').textContent = layer.subtitle;
+            document.getElementById('pd-ch-story').innerHTML = layer.story.map(p => `<p>${p}</p>`).join('');
+
+            const poeticEl = document.getElementById('pd-ch-poetic-stream');
+            if (poeticEl && layer.poeticVerses) {
+                poeticEl.innerHTML = layer.poeticVerses.map(v => `<p class="pl-4 border-l border-champagne/50">${v}</p>`).join('');
+            }
+
+            const singleBtn = document.getElementById('pd-single-chapter-btn');
+            if (singleBtn) {
+                singleBtn.textContent = `+ Thỉnh Riêng ${unitName} ${layer.num} (${formatPrice(UNIFIED_SINGLE_PRICE)})`;
+            }
+        }
+
+        function navigateChapterStep(delta) {
+            const layersList = getActiveLayersList();
+            const targetIdx = selectedModalChapterIdx + delta;
+            if (targetIdx >= 0 && targetIdx < layersList.length) {
+                selectPageChapter(targetIdx, true);
+                const reader = document.getElementById('pd-chapters-wrapper');
+                if (reader) reader.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+        }
+
+        function addCollectionSingleFromPage() {
+            const layersList = getActiveLayersList();
+            const layer = layersList[selectedModalChapterIdx];
+            if (!layer) return;
+
+            bagItems.push({
+                uid: 'sp-single-' + Date.now(),
+                chapterNum: layer.num,
+                collectionKey: 'thaptoan',
+                title: `Thập Toàn Thập Mỹ (Chương ${layer.num}: ${layer.shortTitle})`,
+                subtitle: `${layer.starName} • Phiên bản Unisex độc lập`,
+                price: UNIFIED_SINGLE_PRICE
+            });
+            updateBag();
+            showToast(`✦ Đã thêm Chương ${layer.num} (${layer.shortTitle}) vào túi`);
+        }
+
+        // ==========================================
+        // 4. BOUTIQUE RENDER & FILTERING
+        // ==========================================
+        let activeBoutiqueCategory = 'all';
+
+        function formatPrice(num) {
+            return num.toLocaleString('vi-VN') + 'đ';
+        }
+
+        function renderProductCard(item, idx = 0) {
+            const actionBtn = item.isBespokeTrigger
+                ? `<button onclick="openBespokeModal()" class="btn-gold px-3.5 py-2 text-[11px] uppercase tracking-wider font-medium rounded-sm">Thiết Kế</button>`
+                : `<button onclick="addProductToBag('${item.id}')" class="btn-gold px-3.5 py-2 text-[11px] uppercase tracking-wider font-medium rounded-sm">+ Thêm</button>`;
+
+            const detailLabel = item.isMultiChapter ? item.chapterLabel : 'Chi tiết';
+            const delayMs = (idx % 3) * 110;
+            const listedHtml = item.listedPrice
+                ? `<span class="text-xs font-sans text-ivory/40 line-through ml-1.5">${formatPrice(item.listedPrice)}</span>`
+                : '';
+
+            return `
+                <article class="reveal-item quiet-card foil-sheen-frame rounded-sm overflow-hidden flex flex-col justify-between group" style="--reveal-delay: ${delayMs}ms;">
+                    <div>
+                        <div class="editorial-frame aspect-[16/10] cursor-pointer" onclick="openProductDetail('${item.id}')">
+                            <img src="${item.image}" alt="${item.title}" onerror="this.src='https://placehold.co/800x500/F2EBE0/A67C46?text=MERVEILLEUX+CHARMAINE'">
+                            <div class="editorial-vignette"></div>
+                            <span class="absolute top-3 left-3 px-2.5 py-1 bg-[#160407]/80 border border-[#D4B483]/40 text-[9px] uppercase tracking-[0.2em] text-[#E5C89B] rounded-sm">
+                                ${item.badge}
+                            </span>
+                        </div>
+
+                        <div class="p-6 pb-4">
+                            <span class="text-[10px] uppercase tracking-[0.16em] text-ivory/45 block mb-1.5">${item.category}</span>
+                            <h3 class="font-serif text-2xl text-ivory font-normal leading-snug mb-1.5 group-hover:text-champagne transition-colors cursor-pointer" onclick="openProductDetail('${item.id}')">${item.title}</h3>
+                            <p class="text-xs text-ivory/65 font-light line-clamp-2">${item.subtitle}</p>
+                        </div>
+                    </div>
+
+                    <div class="px-6 pb-6 pt-4 border-quiet-t flex items-center justify-between gap-3">
+                        <div>
+                            <span class="font-serif text-xl text-champagne">${item.isBespokeTrigger ? 'Từ ' : ''}${formatPrice(item.price)}</span>
+                            ${listedHtml}
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button onclick="openProductDetail('${item.id}')" class="btn-outline-gold px-3 py-2 text-[11px] uppercase tracking-wider rounded-sm">
+                                ${detailLabel}
+                            </button>
+                            ${actionBtn}
+                        </div>
+                    </div>
+                </article>
+            `;
+        }
+
+        function renderHomeFeatured() {
+            const featured = boutiqueProducts.filter(p => p.featured).slice(0, 3);
+            document.getElementById('home-featured-grid').innerHTML = featured.map((p, idx) => renderProductCard(p, idx)).join('');
+        }
+
+        function setBoutiqueCategory(cat) {
+            activeBoutiqueCategory = cat;
+            document.querySelectorAll('.cat-pill').forEach(btn => {
+                if (btn.dataset.cat === cat) {
+                    btn.className = 'cat-pill px-4 py-2 text-[11px] uppercase tracking-[0.12em] btn-gold font-medium rounded-sm transition-colors';
+                } else {
+                    btn.className = 'cat-pill px-4 py-2 text-[11px] uppercase tracking-[0.12em] surface-pill text-ivory/80 hover:border-champagne rounded-sm transition-colors';
+                }
+            });
+            handleBoutiqueFilter();
+        }
+
+        function handleBoutiqueFilter() {
+            const query = document.getElementById('boutique-search').value.trim().toLowerCase();
+            const sortVal = document.getElementById('boutique-sort').value;
+
+            let list = boutiqueProducts.filter(item => {
+                const matchCat = activeBoutiqueCategory === 'all' || item.category === activeBoutiqueCategory;
+                const matchText = !query ||
+                    item.title.toLowerCase().includes(query) ||
+                    item.subtitle.toLowerCase().includes(query) ||
+                    item.category.toLowerCase().includes(query);
+                return matchCat && matchText;
+            });
+
+            if (sortVal === 'price-asc') {
+                list.sort((a, b) => a.price - b.price);
+            } else if (sortVal === 'price-desc') {
+                list.sort((a, b) => b.price - a.price);
+            } else if (sortVal === 'newest') {
+                list.sort((a, b) => b.newestOrder - a.newestOrder);
+            }
+
+            document.getElementById('boutique-count-label').textContent = `Hiển thị ${list.length} ấn phẩm`;
+            const grid = document.getElementById('boutique-grid');
+
+            if (list.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full quiet-card p-10 text-center rounded-sm">
+                        <p class="font-serif text-2xl text-ivory mb-2">Không tìm thấy ấn phẩm phù hợp</p>
+                        <p class="text-xs text-ivory/65 font-light mb-4">Bạn có thể thử từ khóa khác hoặc đặt chế tác riêng theo nguyện vọng.</p>
+                        <button onclick="openBespokeModal()" class="btn-gold px-5 py-2.5 text-xs uppercase tracking-wider font-medium rounded-sm">
+                            Đặt Chế Tác Riêng
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = list.map((item, idx) => renderProductCard(item, idx)).join('');
+            observeScrollReveals();
+            attach3DCardTilt();
+        }
+
+        // ==========================================
+        // 5. JOURNAL / BLOG DATA & RENDER
+        // ==========================================
+        const journalArticles = [
+            {
+                id: 'art-1',
+                meta: 'Mỹ Học Thanh Âm • Act I: Thập Toàn Thập Mỹ',
+                title: 'Vì Sao Mình Chọn Nhung Đỏ Hoàng Gia & Mười Chương Cho Bản Mở Đầu “Thập Toàn Thập Mỹ”?',
+                lead: '“Vẻ đẹp rực rỡ nhất không chỉ nằm ở gương mặt, mà ở sự hài hòa giữa thiên mệnh, phong thủy, trí tuệ, tâm hồn và sức sống bên trong.”',
+                paragraphs: [
+                    'Lấy cảm hứng từ mười yếu tố mệnh lý phương Đông xưa, mình luôn ấp ủ một tác phẩm debut không giới hạn ở riêng nhan sắc hay tình cảm, mà ôm trọn cả mười phương diện của một đời người viên mãn — dành cho cả nam lẫn nữ.',
+                    'Mười chương trong “Thập Toàn Thập Mỹ” được ví như mười ngôi sao định mệnh: từ sự vững vàng của Nhất Mệnh, sự hanh thông của Nhì Vận, vượng khí của Tam Phong Thủy cho đến giấc ngủ bình yên của Thập Dưỡng Sinh.'
+                ]
+            },
+            {
+                id: 'art-3',
+                meta: 'Hậu Trường Chế Tác • Bespoke Atelier',
+                title: 'Nghệ Thuật Viết Lời Chúc Phúc Độc Bản Mang Tên Riêng',
+                lead: '“Mỗi tâm hồn đều có một tần số riêng, và một bản hòa âm chỉ thực sự chạm tới tiềm thức khi nó cất lên đúng câu chuyện của bạn.”',
+                paragraphs: [
+                    'Khi thực hiện các đơn chế tác riêng tại Merveilleux Charmaine, phần mình dành nhiều thời gian nhất luôn là lắng nghe tâm sự của từng người bạn. Từng câu chữ đều được viết chậm rãi, chọn lọc từng thanh điệu để khi hòa cùng bản nhạc bạn yêu thích, người nghe cảm thấy lòng mình nhẹ bẫng đi một nhịp.'
+                ]
+            }
+        ];
+
+        function renderJournal() {
+            const grid = document.getElementById('journal-grid');
+            if (!grid) return;
+
+            grid.innerHTML = journalArticles.map((art, idx) => `
+                <article class="reveal-item quiet-card foil-sheen-frame p-7 sm:p-9 rounded-sm cursor-pointer group" style="--reveal-delay: ${idx * 100}ms;" onclick="openArticle('${art.id}')">
+                    <span class="text-[10px] uppercase tracking-[0.22em] text-champagne block mb-2">${art.meta}</span>
+                    <h2 class="font-serif text-2xl sm:text-3xl text-ivory font-normal leading-snug mb-3 group-hover:text-champagne transition-colors">
+                        ${art.title}
+                    </h2>
+                    <p class="font-editorial italic text-base sm:text-lg text-ivory/75 mb-4">${art.lead}</p>
+                    <span class="text-xs uppercase tracking-[0.14em] text-champagne inline-flex items-center gap-1.5">
+                        Đọc Toàn Văn <span class="group-hover:translate-x-1 transition-transform">→</span>
+                    </span>
+                </article>
+            `).join('');
+        }
+
+        function openArticle(id) {
+            const art = journalArticles.find(a => a.id === id);
+            if (!art) return;
+
+            document.getElementById('art-meta').textContent = art.meta;
+            document.getElementById('art-title').textContent = art.title;
+            document.getElementById('art-lead').textContent = art.lead;
+            document.getElementById('art-content').innerHTML = art.paragraphs.map(p => `<p>${p}</p>`).join('');
+
+            document.getElementById('journal-list').classList.add('hidden');
+            document.getElementById('journal-article-view').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function closeArticle(scrollTop = true) {
+            const list = document.getElementById('journal-list');
+            const view = document.getElementById('journal-article-view');
+            if (list && view) {
+                view.classList.add('hidden');
+                list.classList.remove('hidden');
+            }
+            if (scrollTop) {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        // ==========================================
+        // 6. FULL DETAIL PAGE, 432HZ AUDIO PREVIEW & UNIFIED TIER TABLES
+        // ==========================================
+        let detailPreviewTimer = null;
+        let isDetailPreviewing = false;
+
+        function stopDetailPreviewAudio() {
+            isDetailPreviewing = false;
+            clearInterval(detailPreviewTimer);
+            const icon = document.getElementById('pd-play-icon');
+            const timeEl = document.getElementById('pd-preview-time');
+            const vizEl = document.getElementById('pd-crystal-visualizer');
+            if (icon) icon.className = 'fa-solid fa-play text-xs ml-0.5';
+            if (timeEl) timeEl.textContent = '00:30';
+            if (vizEl) vizEl.classList.remove('active');
+        }
+
+        function toggleDetailPreviewAudio() {
+            const icon = document.getElementById('pd-play-icon');
+            const timeEl = document.getElementById('pd-preview-time');
+            const vizEl = document.getElementById('pd-crystal-visualizer');
+            const playBtn = document.getElementById('pd-play-btn');
+
+            if (isDetailPreviewing) {
+                stopDetailPreviewAudio();
+                return;
+            }
+
+            try {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                if (!audioCtx) audioCtx = new AudioContextClass();
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+
+                isDetailPreviewing = true;
+                icon.className = 'fa-solid fa-pause text-xs';
+                if (vizEl) vizEl.classList.add('active');
+
+                let secLeft = 30;
+                timeEl.textContent = '00:30';
+
+                const chordNotes = [432, 540, 648, 864, 1080];
+
+                const playPreviewChord = () => {
+                    if (!isDetailPreviewing || !audioCtx) return;
+                    const now = audioCtx.currentTime;
+                    const freq = chordNotes[Math.floor(Math.random() * chordNotes.length)];
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, now);
+                    gain.gain.setValueAtTime(0.0001, now);
+                    gain.gain.exponentialRampToValueAtTime(0.04, now + 0.25);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.6);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now);
+                    osc.stop(now + 2.7);
+
+                    if (typeof spawnCrystalPulse === 'function' && playBtn) {
+                        const rect = playBtn.getBoundingClientRect();
+                        spawnCrystalPulse(rect.left + rect.width / 2, rect.top + rect.height / 2);
+                    }
+                };
+
+                playPreviewChord();
+                detailPreviewTimer = setInterval(() => {
+                    secLeft--;
+                    if (secLeft <= 0) {
+                        stopDetailPreviewAudio();
+                        return;
+                    }
+                    timeEl.textContent = `00:${String(secLeft).padStart(2, '0')}`;
+                    if (secLeft % 2 === 0) playPreviewChord();
+                }, 1000);
+            } catch (e) {
+                showToast('Trình duyệt chưa hỗ trợ phát âm thanh mẫu');
+            }
+        }
+
+        function renderComparisonTiersForCollection(item) {
+            const grid = document.getElementById('pd-comparison-grid');
+            if (!grid) return;
+
+            const unit = 'chương';
+            const unitCap = 'Chương';
+            const combo3Name = 'Combo Tam Tinh (3)';
+            const combo5Name = 'Combo Ngũ Phúc (5)';
+            const fullName = 'Trọn Bộ 10 Chương';
+            const fullPriceStr = '444.000đ';
+            const fullListedStr = '990k';
+            const fullBadge = 'Ưu Đãi Debut • Giảm 546k';
+            const fullTag = '✦ Angel Number 444';
+            const fullBtnLabel = '+ Thỉnh Trọn Bộ 444k';
+            const totalUnits = 10;
+            const totalFiles = 20;
+            const mergeTrackName = 'Bản Tổng Hợp 10 Ngôi Sao';
+            const altAudioName = 'Tiếng Mưa';
+
+            grid.innerHTML = `
+                <div class="quiet-card p-6 rounded-sm flex flex-col justify-between">
+                    <div>
+                        <span class="text-[10px] uppercase tracking-[0.2em] text-ivory/60 block mb-1">Chuẩn Đồng Giá</span>
+                        <h3 class="font-serif text-xl text-ivory mb-1">1 ${unitCap} Lẻ</h3>
+                        <p class="font-serif text-2xl text-champagne mb-4">99.000đ <span class="text-[11px] font-sans text-ivory/50">/ ${unit}</span></p>
+                        <ul class="space-y-2 text-xs text-ivory/80 font-light mb-6">
+                            <li class="flex items-start gap-2"><span class="text-champagne">✓</span><span>Chọn 01 ${unit} bất kỳ trong ${totalUnits} ${unit}.</span></li>
+                            <li class="flex items-start gap-2"><span class="text-champagne">✓</span><span>Đầy đủ 2 bản phối: Nhạc Nền &amp; ${altAudioName}.</span></li>
+                            <li class="flex items-start gap-2"><span class="text-champagne">✓</span><span>File WAV gốc + MP3 320kbps trọn đời.</span></li>
+                        </ul>
+                    </div>
+                    <a href="#pd-chapters-wrapper" class="btn-outline-gold py-2.5 text-center text-[11px] uppercase tracking-wider rounded-sm block">Chọn ${unitCap} ↓</a>
+                </div>
+
+                <div class="quiet-card p-6 rounded-sm flex flex-col justify-between">
+                    <div>
+                        <span class="text-[10px] uppercase tracking-[0.2em] text-champagne block mb-1">Tiết Kiệm 38.000đ</span>
+                        <h3 class="font-serif text-xl text-ivory mb-1">${combo3Name}</h3>
+                        <p class="font-serif text-2xl text-champagne mb-4">259.000đ <span class="text-[11px] font-sans text-ivory/45 line-through">297k</span></p>
+                        <ul class="space-y-2 text-xs text-ivory/80 font-light mb-6">
+                            <li class="flex items-start gap-2"><span class="text-champagne">✓</span><span>Tự chọn <strong>03 ${unit}</strong> bất kỳ trong ${totalUnits} ${unit} (chỉ ~86k/${unit}).</span></li>
+                            <li class="flex items-start gap-2"><span class="text-champagne">✓</span><span>Tự động áp dụng ưu đãi ngay khi thêm đủ 3 ${unit} vào túi.</span></li>
+                            <li class="flex items-start gap-2"><span class="text-champagne">✓</span><span>Gồm 6 file WAV/MP3 chất lượng phòng thu.</span></li>
+                        </ul>
+                    </div>
+                    <a href="#pd-chapters-wrapper" class="btn-outline-gold py-2.5 text-center text-[11px] uppercase tracking-wider rounded-sm block">Chọn 3 ${unitCap} ↓</a>
+                </div>
+
+                <div class="quiet-card p-6 rounded-sm flex flex-col justify-between">
+                    <div>
+                        <span class="text-[10px] uppercase tracking-[0.2em] text-champagne block mb-1">Tiết Kiệm 96.000đ</span>
+                        <h3 class="font-serif text-xl text-ivory mb-1">${combo5Name}</h3>
+                        <p class="font-serif text-2xl text-champagne mb-4">399.000đ <span class="text-[11px] font-sans text-ivory/45 line-through">495k</span></p>
+                        <ul class="space-y-2 text-xs text-ivory/80 font-light mb-6">
+                            <li class="flex items-start gap-2"><span class="text-champagne">✓</span><span>Tự chọn <strong>05 ${unit}</strong> bất kỳ trong ${totalUnits} ${unit} (chỉ ~79k/${unit}).</span></li>
+                            <li class="flex items-start gap-2"><span class="text-champagne">✓</span><span>Tự động chiết khấu 96.000đ khi chọn đủ 5 ${unit} trong túi.</span></li>
+                            <li class="flex items-start gap-2"><span class="text-champagne">✓</span><span>Gồm 10 file WAV/MP3 + dấu ấn tên riêng.</span></li>
+                        </ul>
+                    </div>
+                    <a href="#pd-chapters-wrapper" class="btn-outline-gold py-2.5 text-center text-[11px] uppercase tracking-wider rounded-sm block">Chọn 5 ${unitCap} ↓</a>
+                </div>
+
+                <div class="quiet-card foil-sheen-frame p-6 rounded-sm border-champagne/60 flex flex-col justify-between relative">
+                    <span class="absolute top-3 right-3 px-2 py-0.5 btn-gold text-[8px] uppercase tracking-widest font-semibold rounded-sm">
+                        ${fullBadge}
+                    </span>
+                    <div>
+                        <span class="text-[10px] uppercase tracking-[0.2em] text-champagne block mb-1">${fullTag}</span>
+                        <h3 class="font-serif text-xl text-ivory mb-1">${fullName}</h3>
+                        <p class="font-serif text-2xl text-champagne mb-4">${fullPriceStr} <span class="text-[11px] font-sans text-ivory/45 line-through">${fullListedStr}</span></p>
+                        <ul class="space-y-2 text-xs text-ivory/85 font-light mb-6">
+                            <li class="flex items-start gap-2"><span class="text-champagne">✦</span><span><strong>Trọn vẹn cả ${totalUnits} ${unit}</strong> (${totalFiles} file WAV/MP3 nhạc nền &amp; ${altAudioName.toLowerCase()}).</span></li>
+                            <li class="flex items-start gap-2"><span class="text-champagne">✦</span><span><strong>Độc quyền ${mergeTrackName}</strong> kết nối hài hòa cả bộ.</span></li>
+                            <li class="flex items-start gap-2"><span class="text-champagne">✦</span><span><strong>Đóng dấu định danh cá nhân</strong> trọn đời trên Drive riêng.</span></li>
+                        </ul>
+                    </div>
+                    <button onclick="addProductToBag('${item.id}')" class="btn-gold py-2.5 text-center text-[11px] uppercase tracking-wider font-medium rounded-sm w-full">
+                        ${fullBtnLabel}
+                    </button>
+                </div>
+            `;
+        }
+
+        function openProductDetail(id) {
+            const item = boutiqueProducts.find(p => p.id === id);
+            if (!item) return;
+
+            stopDetailPreviewAudio();
+            currentCollectionKey = item.collectionKey || 'thaptoan';
+            setWorldTheme(item.worldTheme || '');
+
+            const backBtn = document.getElementById('pd-back-btn');
+            backBtn.innerHTML = '<span>← Quay Lại Boutique</span>';
+            backBtn.onclick = () => navigateTo('boutique');
+
+            document.getElementById('pd-breadcrumb-cat').textContent = `Boutique / ${item.category}`;
+            document.getElementById('pd-image').src = item.image;
+            document.getElementById('pd-badge').textContent = item.badge;
+            document.getElementById('pd-category').textContent = `${item.badge} • ${item.category}`;
+            document.getElementById('pd-title').textContent = item.title;
+            document.getElementById('pd-subtitle').textContent = item.subtitle;
+            document.getElementById('pd-desc').innerHTML = item.descriptionParagraphs.map(p => `<p>${p}</p>`).join('');
+            document.getElementById('pd-specs').innerHTML = item.specs.map(s =>
+                `<span class="px-3 py-1 surface-inset text-[11px] text-ivory/80 rounded-sm">${s}</span>`
+            ).join('');
+
+            const previewTag = document.getElementById('pd-preview-tag');
+            const previewLabel = document.getElementById('pd-preview-label');
+            if (previewTag) previewTag.textContent = '✦ Trải Nghiệm Tần Số 432Hz';
+            if (previewLabel) previewLabel.textContent = 'Nghe thử hợp âm pha lê & không khí âm thanh của ấn phẩm';
+
+            const delivSec = document.getElementById('pd-deliverables-section');
+            const delivGrid = document.getElementById('pd-deliverables-grid');
+            if (item.deliverables && item.deliverables.length > 0) {
+                delivSec.classList.remove('hidden');
+                delivGrid.innerHTML = item.deliverables.map(d => `
+                    <div class="quiet-card p-5 rounded-sm">
+                        <i class="fa-solid ${d.icon} text-champagne text-sm mb-3 block"></i>
+                        <h3 class="font-serif text-lg text-ivory mb-1.5">${d.title}</h3>
+                        <p class="text-xs text-ivory/70 font-light leading-relaxed">${d.desc}</p>
+                    </div>
+                `).join('');
+            } else {
+                delivSec.classList.add('hidden');
+            }
+
+            document.getElementById('pd-faq-section').classList.remove('hidden');
+
+            const chaptersWrapper = document.getElementById('pd-chapters-wrapper');
+            const comparisonSec = document.getElementById('pd-comparison-section');
+            const stdSamples = document.getElementById('pd-standard-samples');
+
+            if (item.isMultiChapter) {
+                chaptersWrapper.classList.remove('hidden');
+                comparisonSec.classList.remove('hidden');
+                stdSamples.classList.add('hidden');
+
+                renderComparisonTiersForCollection(item);
+
+                const layersList = getActiveLayersList();
+                const unitLabel = 'Chương';
+
+                document.getElementById('pd-chapters-eyebrow').textContent = '✦ Mười Ngôi Sao Định Mệnh';
+                document.getElementById('pd-chapters-heading').textContent = 'Khám Phá Chi Tiết 10 Chương Chúc Phúc';
+
+                document.getElementById('pd-chapter-pills').innerHTML = layersList.map((layer, idx) => `
+                    <button onclick="selectPageChapter(${idx}, true)" class="pd-ch-pill p-3 text-left rounded-sm surface-inset text-ivory/75 transition-all">
+                        <span class="text-[9px] uppercase tracking-wider block opacity-70">${unitLabel} ${layer.num}</span>
+                        <span class="font-serif text-sm block truncate mt-0.5">${layer.shortTitle}</span>
+                    </button>
+                `).join('');
+
+                selectPageChapter(0, false);
+
+                const bundleSubtitle = 'Trọn Bộ 10 Chương + Bản Tổng Hợp (Ưu Đãi Debut)';
+                const listedSpan = item.listedPrice
+                    ? `<span class="text-sm font-sans text-ivory/40 line-through ml-2">${formatPrice(item.listedPrice)}</span>`
+                    : '';
+
+                document.getElementById('pd-actions').innerHTML = `
+                    <div>
+                        <span class="text-[10px] uppercase tracking-wider text-ivory/55 block">${bundleSubtitle}</span>
+                        <span class="font-serif text-2xl sm:text-3xl text-champagne">${formatPrice(item.price)}</span>
+                        ${listedSpan}
+                    </div>
+                    <div class="flex flex-wrap items-center gap-3">
+                        <button onclick="addProductToBag('${item.id}')" class="btn-gold px-6 py-3 text-xs uppercase tracking-wider font-medium rounded-sm">
+                            + Thỉnh Trọn Bộ
+                        </button>
+                    </div>
+                `;
+            } else {
+                chaptersWrapper.classList.add('hidden');
+                comparisonSec.classList.add('hidden');
+                stdSamples.classList.remove('hidden');
+                document.getElementById('pd-samples').innerHTML = item.samples.map(s => `<li>${s}</li>`).join('');
+
+                const actionHtml = item.isBespokeTrigger
+                    ? `<div>
+                           <span class="text-[10px] uppercase tracking-wider text-ivory/55 block">Chi phí khởi điểm</span>
+                           <span class="font-serif text-2xl text-champagne">Từ ${formatPrice(item.price)}</span>
+                       </div>
+                       <button onclick="openBespokeModal()" class="btn-gold px-6 py-3 text-xs uppercase tracking-wider font-medium rounded-sm">Mở Bảng Thiết Kế</button>`
+                    : `<div>
+                           <span class="text-[10px] uppercase tracking-wider text-ivory/55 block">Giá ấn phẩm trọn gói</span>
+                           <span class="font-serif text-2xl text-champagne">${formatPrice(item.price)}</span>
+                       </div>
+                       <button onclick="addProductToBag('${item.id}')" class="btn-gold px-6 py-3 text-xs uppercase tracking-wider font-medium rounded-sm">+ Thêm Vào Túi</button>`;
+
+                document.getElementById('pd-actions').innerHTML = actionHtml;
+            }
+
+            navigateTo('detail', 'boutique', true);
+        }
+
+        function openBespokeModal() {
+            const modal = document.getElementById('bespoke-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeBespokeModal() {
+            const modal = document.getElementById('bespoke-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function calcBespokePrice() {
+            const layerInput = document.querySelector('input[name="bspLayer"]:checked');
+            const base = layerInput ? parseInt(layerInput.dataset.price, 10) : UNIFIED_SINGLE_PRICE;
+            const themes = document.querySelectorAll('input[name="bspTheme"]:checked');
+            const extra = Math.max(0, themes.length - 1) * 20000;
+            const total = base + extra;
+            document.getElementById('bsp-price-display').textContent = formatPrice(total);
+            return total;
+        }
+
+        function submitBespokeOrder(e) {
+            e.preventDefault();
+            const themes = Array.from(document.querySelectorAll('input[name="bspTheme"]:checked')).map(el => el.value);
+            if (themes.length === 0) {
+                showToast('Vui lòng chọn ít nhất một chủ đề');
+                return;
+            }
+            const layer = document.querySelector('input[name="bspLayer"]:checked').value;
+            const note = document.getElementById('bsp-note').value.trim();
+            const price = calcBespokePrice();
+
+            bagItems.push({
+                uid: 'bsp-' + Date.now(),
+                title: `Chế Tác Riêng (${layer})`,
+                subtitle: `${themes.join(', ')}${note ? ' • ' + note : ''}`,
+                price: price
+            });
+
+            updateBag();
+            closeBespokeModal();
+            showToast('Đã thêm yêu cầu chế tác riêng vào túi');
+            toggleBag(true);
+        }
+
+        // ==========================================
+        // 7. BAG DRAWER & UNIFIED TIERED PRICING
+        // ==========================================
+        let bagItems = [];
+
+        function calculateCollectionChapterTier(count, fullCount, fullPrice, labelPrefix) {
+            const raw = count * UNIFIED_SINGLE_PRICE;
+            if (count === 0) return { raw: 0, discounted: 0, label: '' };
+
+            let discounted = raw;
+            let label = '';
+
+            if (count >= fullCount) {
+                const sets = Math.floor(count / fullCount);
+                const rem = count % fullCount;
+                let remPrice = rem * UNIFIED_SINGLE_PRICE;
+                if (rem >= 5) remPrice = Math.min(fullPrice, UNIFIED_COMBO5_PRICE + (rem - 5) * 40000);
+                else if (rem >= 3) remPrice = UNIFIED_COMBO3_PRICE + (rem - 3) * 70000;
+                discounted = sets * fullPrice + remPrice;
+                label = `${labelPrefix} Trọn Bộ (${count})`;
+            } else if (count >= 5) {
+                const step = Math.floor((fullPrice - UNIFIED_COMBO5_PRICE) / Math.max(1, fullCount - 5));
+                discounted = Math.min(fullPrice, UNIFIED_COMBO5_PRICE + (count - 5) * step);
+                label = discounted === fullPrice
+                    ? `${labelPrefix} Trọn Bộ (${count})`
+                    : `${labelPrefix} Combo 5 (${count})`;
+            } else if (count >= 3) {
+                const extra = count - 3;
+                discounted = UNIFIED_COMBO3_PRICE + extra * 70000;
+                label = `${labelPrefix} Combo 3 (${count})`;
+            }
+
+            return { raw, discounted, label };
+        }
+
+        function calculateBagPricing() {
+            const ttChapters = bagItems.filter(i => i.collectionKey === 'thaptoan');
+            const otherItems = bagItems.filter(i => !i.collectionKey);
+
+            const otherTotal = otherItems.reduce((sum, i) => sum + i.price, 0);
+            const ttTier = calculateCollectionChapterTier(ttChapters.length, 10, 444000, 'Thập Toàn');
+
+            const originalTotal = ttTier.raw + otherTotal;
+            const finalTotal = Math.max(0, ttTier.discounted + otherTotal);
+            const discountAmount = originalTotal - finalTotal;
+
+            const activeLabels = [];
+            if (ttTier.label) activeLabels.push(ttTier.label);
+
+            return {
+                originalTotal,
+                finalTotal,
+                discountAmount,
+                discountLabel: activeLabels.length ? `✦ ${activeLabels.join(' + ')}` : '',
+                ttCount: ttChapters.length
+            };
+        }
+
+        function addProductToBag(id) {
+            const item = boutiqueProducts.find(p => p.id === id);
+            if (!item) return;
+
+            bagItems.push({
+                uid: item.id + '-' + Date.now(),
+                productId: item.id,
+                title: item.title,
+                subtitle: item.subtitle,
+                price: item.price
+            });
+
+            updateBag();
+            showToast(`Đã thêm “${item.title}” vào túi`);
+        }
+
+        function removeFromBag(uid) {
+            bagItems = bagItems.filter(i => i.uid !== uid);
+            updateBag();
+        }
+
+        function updateBag() {
+            document.getElementById('bag-badge').textContent = bagItems.length;
+            const listEl = document.getElementById('bag-list');
+            const boxEl = document.getElementById('bag-checkout-box');
+
+            if (bagItems.length === 0) {
+                boxEl.classList.add('hidden');
+                listEl.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-12">
+                        <p class="font-serif text-2xl text-ivory mb-2">Túi ấn phẩm đang trống</p>
+                        <p class="text-xs text-ivory/60 font-light max-w-xs">
+                            Khám phá Boutique để chọn bản subliminal phù hợp với hành trình của bạn.
+                        </p>
+                    </div>
+                `;
+                return;
+            }
+
+            boxEl.classList.remove('hidden');
+            const pricing = calculateBagPricing();
+
+            const discountBanner = document.getElementById('bag-discount-banner');
+            const origTotalEl = document.getElementById('bag-original-total');
+
+            if (pricing.discountAmount > 0) {
+                discountBanner.classList.remove('hidden');
+                document.getElementById('bag-discount-label').textContent = pricing.discountLabel;
+                document.getElementById('bag-discount-amount').textContent = `-${formatPrice(pricing.discountAmount)}`;
+                origTotalEl.classList.remove('hidden');
+                origTotalEl.textContent = formatPrice(pricing.originalTotal);
+            } else {
+                discountBanner.classList.add('hidden');
+                origTotalEl.classList.add('hidden');
+            }
+
+            document.getElementById('bag-total').textContent = formatPrice(pricing.finalTotal);
+
+            let hintHtml = '';
+            if (pricing.ttCount === 2) {
+                hintHtml += `<div class="p-3 surface-pill border-champagne rounded-sm text-[11px] text-champagne font-light">✦ Thập Toàn Thập Mỹ: Chọn thêm <strong>1 chương nữa</strong> để kích hoạt <strong>Combo Tam Tinh (3 chương chỉ 259.000đ)</strong> — tiết kiệm 38.000đ!</div>`;
+            } else if (pricing.ttCount === 4) {
+                hintHtml += `<div class="p-3 surface-pill border-champagne rounded-sm text-[11px] text-champagne font-light">✦ Thập Toàn Thập Mỹ: Chọn thêm <strong>1 chương nữa</strong> để kích hoạt <strong>Combo Ngũ Phúc (5 chương chỉ 399.000đ)</strong> — tiết kiệm 96.000đ!</div>`;
+            } else if (pricing.ttCount >= 6 && pricing.ttCount <= 9) {
+                hintHtml += `<div class="p-3 surface-pill border-champagne rounded-sm text-[11px] text-champagne font-light">✦ Bạn đã chọn ${pricing.ttCount} chương — chọn <strong>Trọn Bộ 10 Chương chỉ 444.000đ</strong> để sở hữu toàn bộ 10 ngôi sao kèm Bản Tổng Hợp độc quyền!</div>`;
+            }
+
+            listEl.innerHTML = hintHtml + bagItems.map(item => `
+                <div class="p-4 surface-inset rounded-sm flex items-start justify-between gap-3">
+                    <div>
+                        <h4 class="font-serif text-lg text-ivory leading-snug">${item.title}</h4>
+                        <p class="text-[11px] text-ivory/60 font-light mt-0.5">${item.subtitle}</p>
+                        <span class="inline-block mt-2 font-serif text-base text-champagne">${formatPrice(item.price)}</span>
+                    </div>
+                    <button onclick="removeFromBag('${item.uid}')" class="text-ivory/45 hover:text-champagne p-1" aria-label="Xóa">
+                        <i class="fa-solid fa-trash-can text-xs"></i>
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function toggleBag(open) {
+            const drawer = document.getElementById('bag-drawer');
+            const backdrop = document.getElementById('bag-backdrop');
+            if (open) {
+                backdrop.classList.remove('hidden');
+                drawer.classList.remove('translate-x-full');
+            } else {
+                backdrop.classList.add('hidden');
+                drawer.classList.add('translate-x-full');
+            }
+        }
+
+        function copyCheckoutOrder() {
+            const contact = document.getElementById('customer-contact').value.trim();
+            if (!contact) {
+                showToast('Vui lòng nhập tài khoản IG, Facebook hoặc Email nhận file');
+                document.getElementById('customer-contact').focus();
+                return;
+            }
+
+            const pricing = calculateBagPricing();
+            const lines = bagItems.map((item, idx) => `${idx + 1}. ${item.title} (${formatPrice(item.price)})`).join('\n');
+            const discountLine = pricing.discountAmount > 0
+                ? `\nƯu đãi áp dụng: ${pricing.discountLabel} (-${formatPrice(pricing.discountAmount)})`
+                : '';
+            const text = `MERVEILLEUX CHARMAINE — ĐƠN ĐẶT ẤN PHẨM\nKhách hàng: ${contact}\n\nDanh sách:\n${lines}${discountLine}\n\nTổng thanh toán: ${formatPrice(pricing.finalTotal)}`;
+
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                showToast('Đã sao chép đơn hàng! Hãy dán gửi qua IG @charmaine260822 hoặc FB.');
+            } catch (err) {
+                showToast('Đã tạo đơn hàng thành công!');
+            }
+            document.body.removeChild(ta);
+        }
+
+        // ==========================================
+        // 8. SPA NAVIGATION & SCROLL REVEAL / PARALLAX
+        // ==========================================
+        const pages = ['home', 'boutique', 'journal', 'maison', 'detail'];
+
+        function navigateTo(pageId, highlightNavId = null, keepWorld = false) {
+            if (!pages.includes(pageId)) pageId = 'home';
+
+            if (pageId !== 'detail') {
+                stopDetailPreviewAudio();
+                if (!keepWorld) setWorldTheme('');
+            }
+
+            const curtain = document.getElementById('curtain-transition');
+            if (curtain) {
+                curtain.classList.remove('sweep');
+                void curtain.offsetWidth;
+                curtain.classList.add('sweep');
+            }
+
+            document.querySelectorAll('.spa-page').forEach(p => p.classList.remove('active'));
+            document.getElementById('page-' + pageId).classList.add('active');
+
+            const activeNavTarget = highlightNavId || pageId;
+
+            document.querySelectorAll('.nav-item').forEach(nav => {
+                nav.classList.toggle('active', nav.dataset.nav === activeNavTarget);
+            });
+
+            document.querySelectorAll('.mobile-nav').forEach(m => {
+                if (m.dataset.nav === activeNavTarget) {
+                    m.classList.add('text-champagne');
+                    m.classList.remove('text-ivory/80');
+                } else {
+                    m.classList.remove('text-champagne');
+                    m.classList.add('text-ivory/80');
+                }
+            });
+
+            document.getElementById('mobile-menu').classList.add('hidden');
+            if (pageId === 'journal') closeArticle(false);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            attach3DCardTilt();
+            observeScrollReveals();
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+
+        function showToast(msg) {
+            const stack = document.getElementById('toast-stack');
+            const el = document.createElement('div');
+            el.className = 'pointer-events-auto px-4 py-3 adaptive-drawer border-quiet text-xs text-ivory rounded-sm shadow-lg flex items-center gap-2 transition-opacity duration-300';
+            el.innerHTML = `<span class="text-champagne">•</span><span>${msg}</span>`;
+            stack.appendChild(el);
+            setTimeout(() => {
+                el.style.opacity = '0';
+                setTimeout(() => el.remove(), 300);
+            }, 3200);
+        }
+
+        function observeScrollReveals() {
+            const items = document.querySelectorAll('.spa-page.active .reveal-item');
+            if (!('IntersectionObserver' in window)) {
+                items.forEach(el => el.classList.add('is-visible'));
+                return;
+            }
+            const io = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        io.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+
+            items.forEach(el => {
+                el.classList.remove('is-visible');
+                io.observe(el);
+            });
+        }
+
+        function initEditorialParallax() {
+            const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (reduced) return;
+
+            window.addEventListener('scroll', () => {
+                const homeSec = document.getElementById('page-home');
+                const heroFrame = document.getElementById('hero-parallax-frame');
+                if (homeSec && homeSec.classList.contains('active') && heroFrame && window.innerWidth >= 1024) {
+                    const y = Math.min(window.scrollY, 600);
+                    heroFrame.style.transform = `translate3d(0, ${(y * -0.06).toFixed(1)}px, 0)`;
+                }
+            }, { passive: true });
+        }
+
+        function openVelvetCurtains(withSparkle = true) {
+            const preloader = document.getElementById('maison-preloader');
+            if (!preloader || preloader.classList.contains('opened')) return;
+
+            preloader.classList.add('opened');
+            if (withSparkle && typeof triggerGoldenBurst === 'function') {
+                triggerGoldenBurst(window.innerWidth / 2, window.innerHeight / 2, 36);
+            }
+            setTimeout(() => {
+                preloader.classList.add('hidden-done');
+            }, 1500);
+        }
+
+        window.onload = function () {
+            renderHomeFeatured();
+            handleBoutiqueFilter();
+            renderJournal();
+            updateBag();
+            initConstellationStardust();
+            initCharmaineKineticEffects();
+            initEditorialParallax();
+            attach3DCardTilt();
+            observeScrollReveals();
+
+            setTimeout(() => {
+                openVelvetCurtains(true);
+            }, 1050);
+        };
+
+        // ==========================================
+        // 9. BESPOKE FAIRY TRAIL, CLICK SPARKLE BURST & 432HZ RIPPLES
+        // ==========================================
+        let audioCtx = null;
+        let isAmbientPlaying = false;
+        let chimeInterval = null;
+
+        function toggleEnchantedAudio() {
+            const btn = document.getElementById('ambient-toggle-btn');
+            const disc = document.getElementById('vinyl-icon');
+            const label = document.getElementById('ambient-label');
+
+            if (!isAmbientPlaying) {
+                try {
+                    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                    if (!audioCtx) audioCtx = new AudioContextClass();
+                    if (audioCtx.state === 'suspended') audioCtx.resume();
+
+                    isAmbientPlaying = true;
+                    btn.classList.add('playing-audio', 'border-champagne');
+                    disc.classList.add('playing');
+                    if (label) label.textContent = 'Đang Phát';
+
+                    const notes = [432, 540, 648, 864, 972, 1296];
+                    const playSparkleNote = () => {
+                        if (!isAmbientPlaying || !audioCtx) return;
+                        const now = audioCtx.currentTime;
+                        const osc = audioCtx.createOscillator();
+                        const gain = audioCtx.createGain();
+                        const freq = notes[Math.floor(Math.random() * notes.length)];
+
+                        osc.type = 'sine';
+                        osc.frequency.setValueAtTime(freq, now);
+
+                        gain.gain.setValueAtTime(0.0001, now);
+                        gain.gain.exponentialRampToValueAtTime(0.032, now + 0.18);
+                        gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.8);
+
+                        osc.connect(gain);
+                        gain.connect(audioCtx.destination);
+                        osc.start(now);
+                        osc.stop(now + 2.9);
+
+                        if (typeof spawnCrystalPulse === 'function') {
+                            const rect = btn.getBoundingClientRect();
+                            spawnCrystalPulse(rect.left + rect.width / 2, rect.top + rect.height / 2);
+                        }
+                    };
+
+                    playSparkleNote();
+                    chimeInterval = setInterval(playSparkleNote, 2400);
+                    showToast('✦ Đã bật âm hưởng pha lê 432Hz');
+                } catch (e) {
+                    showToast('Trình duyệt chưa hỗ trợ âm thanh tự động');
+                }
+            } else {
+                isAmbientPlaying = false;
+                clearInterval(chimeInterval);
+                btn.classList.remove('playing-audio', 'border-champagne');
+                disc.classList.remove('playing');
+                if (label) label.textContent = 'Âm Hưởng';
+                showToast('Đã tạm dừng âm hưởng');
+            }
+        }
+
+        function attach3DCardTilt() {
+            const hasHover = window.matchMedia('(hover: hover)').matches;
+            const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (!hasHover || reduced) return;
+
+            document.querySelectorAll('.quiet-card').forEach(card => {
+                if (card.dataset.tiltBound) return;
+                card.dataset.tiltBound = '1';
+
+                card.addEventListener('mousemove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    card.style.setProperty('--card-mx', x + 'px');
+                    card.style.setProperty('--card-my', y + 'px');
+
+                    const rx = ((y / rect.height) - 0.5) * -4.5;
+                    const ry = ((x / rect.width) - 0.5) * 4.5;
+                    card.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-2px)`;
+                });
+
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = '';
+                });
+            });
+        }
+
+        let triggerGoldenBurst = null;
+        let spawnCrystalPulse = null;
+
+        function initConstellationStardust() {
+            const canvas = document.getElementById('stardust-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            let width = canvas.width = window.innerWidth;
+            let height = canvas.height = window.innerHeight;
+            let pointerX = -9999;
+            let pointerY = -9999;
+            let wandSparkles = [];
+            let crystalRipples = [];
+
+            function getWorldStarColors() {
+                if (document.body.classList.contains('theme-debut')) {
+                    return { primary: '#D4B483', secondary: '#E8B4B8', starRgb: '212, 180, 131', linkRgb: '232, 180, 184' };
+                }
+                return { primary: '#A67C46', secondary: '#C48B92', starRgb: '166, 124, 70', linkRgb: '196, 139, 146' };
+            }
+
+            triggerGoldenBurst = function(cx, cy, count = 24) {
+                const palette = getWorldStarColors();
+                for (let i = 0; i < count; i++) {
+                    const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.3;
+                    const speed = Math.random() * 2.6 + 0.8;
+                    wandSparkles.push({
+                        x: cx,
+                        y: cy,
+                        vx: Math.cos(angle) * speed,
+                        vy: Math.sin(angle) * speed,
+                        size: Math.random() * 5.2 + 2.8,
+                        rot: Math.random() * Math.PI,
+                        vRot: (Math.random() - 0.5) * 0.08,
+                        life: 1.1,
+                        color: i % 2 === 0 ? palette.primary : palette.secondary
+                    });
+                }
+            };
+
+            spawnCrystalPulse = function(cx, cy) {
+                crystalRipples.push({
+                    x: cx,
+                    y: cy,
+                    r: 14,
+                    maxR: Math.max(width, height) * 0.32,
+                    alpha: 0.45
+                });
+            };
+
+            function drawFourPointStar(cx, cy, outerR, innerR, rot, color, alpha) {
+                ctx.save();
+                ctx.translate(cx, cy);
+                ctx.rotate(rot);
+                ctx.globalAlpha = Math.max(0, Math.min(1, alpha));
+                ctx.beginPath();
+                for (let i = 0; i < 8; i++) {
+                    const r = i % 2 === 0 ? outerR : innerR;
+                    const angle = (i * Math.PI) / 4;
+                    if (i === 0) ctx.moveTo(Math.cos(angle) * r, Math.sin(angle) * r);
+                    else ctx.lineTo(Math.cos(angle) * r, Math.sin(angle) * r);
+                }
+                ctx.closePath();
+                ctx.fillStyle = color;
+                ctx.fill();
+                ctx.restore();
+            }
+
+            window.addEventListener('pointerdown', (e) => {
+                const interactive = e.target.closest('button, a, .quiet-card, label');
+                if (interactive && typeof triggerGoldenBurst === 'function') {
+                    triggerGoldenBurst(e.clientX, e.clientY, 16);
+                }
+            }, { passive: true });
+
+            window.addEventListener('pointermove', (e) => {
+                pointerX = e.clientX;
+                pointerY = e.clientY;
+                const palette = getWorldStarColors();
+                if (Math.random() < 0.55) {
+                    wandSparkles.push({
+                        x: pointerX + (Math.random() - 0.5) * 14,
+                        y: pointerY + (Math.random() - 0.5) * 14,
+                        vx: (Math.random() - 0.5) * 0.6,
+                        vy: Math.random() * 0.9 + 0.35,
+                        size: Math.random() * 4.5 + 2.5,
+                        rot: Math.random() * Math.PI,
+                        vRot: (Math.random() - 0.5) * 0.06,
+                        life: 1,
+                        color: Math.random() > 0.4 ? palette.primary : palette.secondary
+                    });
+                }
+            }, { passive: true });
+
+            window.addEventListener('pointerleave', () => {
+                pointerX = -9999;
+                pointerY = -9999;
+            });
+
+            let particles = [];
+            function createParticles() {
+                const count = Math.min(54, Math.max(24, Math.round((width * height) / 24000)));
+                particles = Array.from({ length: count }, () => ({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    r: Math.random() * 1.7 + 0.6,
+                    vx: (Math.random() - 0.5) * 0.26,
+                    vy: (Math.random() - 0.5) * 0.26,
+                    alpha: Math.random() * 0.55 + 0.25,
+                    phase: Math.random() * Math.PI * 2
+                }));
+            }
+            createParticles();
+
+            window.addEventListener('resize', () => {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+                createParticles();
+            });
+
+            function animate() {
+                ctx.clearRect(0, 0, width, height);
+                const palette = getWorldStarColors();
+
+                for (const p of particles) {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.phase += 0.025;
+
+                    if (p.x < 0 || p.x > width) p.vx *= -1;
+                    if (p.y < 0 || p.y > height) p.vy *= -1;
+
+                    const dx = pointerX - p.x;
+                    const dy = pointerY - p.y;
+                    const dist = Math.hypot(dx, dy);
+                    if (dist < 190 && dist > 1) {
+                        p.x += (dx / dist) * 0.32;
+                        p.y += (dy / dist) * 0.32;
+                    }
+
+                    const twinkle = p.alpha * (0.65 + 0.35 * Math.sin(p.phase));
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(${palette.starRgb}, ${twinkle})`;
+                    ctx.fill();
+                }
+
+                ctx.lineWidth = 0.7;
+                for (let i = 0; i < particles.length; i++) {
+                    for (let j = i + 1; j < particles.length; j++) {
+                        const a = particles[i];
+                        const b = particles[j];
+                        const d = Math.hypot(a.x - b.x, a.y - b.y);
+                        if (d < 120) {
+                            ctx.strokeStyle = `rgba(${palette.starRgb}, ${(1 - d / 120) * 0.22})`;
+                            ctx.beginPath();
+                            ctx.moveTo(a.x, a.y);
+                            ctx.lineTo(b.x, b.y);
+                            ctx.stroke();
+                        }
+                    }
+                }
+
+                for (const p of particles) {
+                    const d = Math.hypot(pointerX - p.x, pointerY - p.y);
+                    if (d < 170) {
+                        ctx.strokeStyle = `rgba(${palette.linkRgb}, ${(1 - d / 170) * 0.42})`;
+                        ctx.beginPath();
+                        ctx.moveTo(p.x, p.y);
+                        ctx.lineTo(pointerX, pointerY);
+                        ctx.stroke();
+                    }
+                }
+
+                for (let i = crystalRipples.length - 1; i >= 0; i--) {
+                    const rip = crystalRipples[i];
+                    rip.r += 2.3;
+                    rip.alpha *= 0.985;
+                    if (rip.alpha <= 0.015 || rip.r >= rip.maxR) {
+                        crystalRipples.splice(i, 1);
+                        continue;
+                    }
+                    ctx.save();
+                    ctx.beginPath();
+                    ctx.arc(rip.x, rip.y, rip.r, 0, Math.PI * 2);
+                    ctx.strokeStyle = `rgba(${palette.starRgb}, ${rip.alpha})`;
+                    ctx.lineWidth = 0.9;
+                    ctx.stroke();
+                    ctx.restore();
+                }
+
+                for (let i = wandSparkles.length - 1; i >= 0; i--) {
+                    const s = wandSparkles[i];
+                    s.x += s.vx;
+                    s.y += s.vy;
+                    s.rot += s.vRot;
+                    s.life -= 0.022;
+                    if (s.life <= 0) {
+                        wandSparkles.splice(i, 1);
+                        continue;
+                    }
+                    drawFourPointStar(s.x, s.y, s.size * s.life, s.size * 0.3 * s.life, s.rot, s.color, s.life * 0.85);
+                }
+
+                requestAnimationFrame(animate);
+            }
+            animate();
+        }
+
+        function initCharmaineKineticEffects() {
+            const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const hasHover = window.matchMedia('(hover: hover)').matches;
+
+            if (hasHover && !reduced) {
+                const cursor = document.createElement('div');
+                cursor.className = 'charmaine-cursor';
+                document.body.appendChild(cursor);
+
+                let targetX = -100, targetY = -100;
+                let curX = -100, curY = -100;
+
+                window.addEventListener('pointermove', (e) => {
+                    targetX = e.clientX;
+                    targetY = e.clientY;
+                    const interactive = e.target.closest('a, button, .quiet-card, input, select, textarea, label');
+                    cursor.classList.toggle('big', !!interactive);
+                }, { passive: true });
+
+                (function followCursor() {
+                    curX += (targetX - curX) * 0.2;
+                    curY += (targetY - curY) * 0.2;
+                    cursor.style.transform = `translate3d(${curX}px, ${curY}px, 0)`;
+                    requestAnimationFrame(followCursor);
+                })();
+            }
+
+            const homeSec = document.getElementById('page-home');
+            const brandEl = document.getElementById('kinetic-hero-title');
+            if (homeSec && brandEl) {
+                const rawText = brandEl.textContent.trim();
+                brandEl.innerHTML = [...rawText].map((ch, idx) =>
+                    ch === ' ' ? `<span class="ch" style="--k:${idx}">&nbsp;</span>` : `<span class="ch" style="--k:${idx}">${ch}</span>`
+                ).join('');
+                const chars = Array.from(brandEl.querySelectorAll('.ch'));
+
+                function layoutBrandChars() {
+                    const rect = brandEl.getBoundingClientRect();
+                    if (!rect.width) return;
+                    brandEl.style.setProperty('--gw', Math.max(520, rect.width * 2.2) + 'px');
+                    chars.forEach(c => {
+                        const r = c.getBoundingClientRect();
+                        const ox = r.left - rect.left;
+                        c.style.setProperty('--ox', ox + 'px');
+                        c._cx = ox + r.width / 2;
+                    });
+                }
+                if (document.fonts && document.fonts.ready) {
+                    document.fonts.ready.then(layoutBrandChars);
+                }
+                window.addEventListener('resize', layoutBrandChars);
+                setTimeout(layoutBrandChars, 400);
+
+                let px = -9999, py = -9999;
+                homeSec.addEventListener('pointermove', (e) => {
+                    px = e.clientX;
+                    py = e.clientY;
+                    const r = homeSec.getBoundingClientRect();
+                    homeSec.style.setProperty('--mx', ((e.clientX - r.left) / r.width) * 100 + '%');
+                    homeSec.style.setProperty('--my', ((e.clientY - r.top) / r.height) * 100 + '%');
+                }, { passive: true });
+
+                homeSec.addEventListener('pointerleave', () => {
+                    px = -9999;
+                    py = -9999;
+                });
+
+                if (!reduced) {
+                    (function animateBrand(t) {
+                        if (homeSec.classList.contains('active')) {
+                            const rect = brandEl.getBoundingClientRect();
+                            brandEl.style.setProperty('--gt', (t * 0.025 + window.scrollY * 0.3).toFixed(1));
+                            chars.forEach(c => {
+                                const dx = px - (rect.left + (c._cx || 0));
+                                const dy = py - (rect.top + rect.height / 2);
+                                const k = Math.max(0, 1 - Math.hypot(dx, dy) / (rect.height * 1.35));
+                                c.style.transform = k > 0.01
+                                    ? `translateY(${(-k * rect.height * 0.14).toFixed(1)}px) scale(${(1 + k * 0.1).toFixed(3)})`
+                                    : '';
+                            });
+                        }
+                        requestAnimationFrame(animateBrand);
+                    })(0);
+                }
+            }
+
+            const rollerEl = document.getElementById('hero-word-roller');
+            const rollerWords = [
+                'Thập Toàn Thập Mỹ',
+                'Nhất Mệnh Nhì Vận',
+                'Merveilleux Charmaine',
+                'Chế Tác Độc Bản'
+            ];
+            let wordIdx = 0;
+            if (rollerEl && !reduced) {
+                setInterval(() => {
+                    rollerEl.className = 'out';
+                    setTimeout(() => {
+                        wordIdx = (wordIdx + 1) % rollerWords.length;
+                        rollerEl.className = '';
+                        rollerEl.style.animation = 'none';
+                        void rollerEl.offsetWidth;
+                        rollerEl.style.animation = '';
+                        rollerEl.textContent = rollerWords[wordIdx];
+                    }, 350);
+                }, 2900);
+            }
+
+            const marqueeEl = document.getElementById('home-marquee');
+            if (marqueeEl) {
+                const items = [
+                    { label: 'Thập Toàn Thập Mỹ (Ưu Đãi Debut 444k • Giá lẻ 990k)', action: "openProductDetail('bt-special-10')" },
+                    { label: 'Đồng Giá 99k / Chương • Combo 3 (259k) & Combo 5 (399k)', action: "openProductDetail('bt-special-10')" },
+                    { label: 'Merveilleux Charmaine — YouTube: Charmaine (@charmaine9435) • Est. 2022', action: "navigateTo('maison')" },
+                    { label: 'Chế Tác Subliminal Độc Bản (Bespoke Atelier)', action: "openBespokeModal()" }
+                ];
+                const html = items.map(i => `<button type="button" onclick="${i.action}">${i.label}</button>`).join('');
+                marqueeEl.innerHTML = html + html;
+
+                if (!reduced) {
+                    let x = 0, vel = 0, lastY = window.scrollY, paused = false;
+                    marqueeEl.parentElement.addEventListener('mouseenter', () => paused = true);
+                    marqueeEl.parentElement.addEventListener('mouseleave', () => paused = false);
+                    (function runMarquee() {
+                        vel += (Math.abs(window.scrollY - lastY) * 0.35 - vel) * 0.08;
+                        lastY = window.scrollY;
+                        if (!paused) x -= 1.1 + vel;
+                        const half = marqueeEl.scrollWidth / 2;
+                        if (half > 0 && -x >= half) x += half;
+                        marqueeEl.style.transform = `translate3d(${x}px, 0, 0)`;
+                        requestAnimationFrame(runMarquee);
+                    })();
+                }
+            }
+
+            if (hasHover && !reduced) {
+                document.querySelectorAll('.btn-gold, .btn-outline-gold').forEach(btn => {
+                    btn.addEventListener('mousemove', (e) => {
+                        const r = btn.getBoundingClientRect();
+                        const tx = (e.clientX - r.left - r.width / 2) * 0.14;
+                        const ty = (e.clientY - r.top - r.height / 2) * 0.22;
+                        btn.style.transform = `translate(${tx.toFixed(1)}px, ${ty.toFixed(1)}px)`;
+                    });
+                    btn.addEventListener('mouseleave', () => {
+                        btn.style.transform = '';
+                    });
+                });
+            }
+        }
+    </script>
+</body>
+</html>
