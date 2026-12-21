@@ -1428,7 +1428,7 @@
             <!-- Right Actions: Enchanted Sound Toggle, Bag Drawer & Mobile Toggle -->
             <div class="flex items-center gap-2 sm:gap-3 shrink-0">
                 <audio id="bg-music" src="golden-hour.mp3" loop preload="none"></audio>
-                <button id="ambient-toggle-btn" onclick="toggleEnchantedAudio()" class="px-3 py-1.5 surface-pill hover:border-champagne text-xs text-ivory inline-flex items-center gap-2 whitespace-nowrap shrink-0 transition-colors rounded-sm" title="Bật/Tắt nhạc nền Golden Hour">
+                <button id="ambient-toggle-btn" onclick="toggleEnchantedAudio()" class="px-3 py-1.5 surface-pill hover:border-champagne text-xs text-ivory inline-flex items-center gap-2 whitespace-nowrap shrink-0 transition-colors rounded-sm" title="Bật/Tắt nhạc nền Golden Hour (Instrumental)">
                     <span class="crystal-ripple-ring" aria-hidden="true"></span>
                     <span class="crystal-ripple-ring" aria-hidden="true"></span>
                     <span id="vinyl-icon" class="vinyl-disc"></span>
@@ -3638,14 +3638,14 @@
                                 const rect = btn.getBoundingClientRect();
                                 spawnCrystalPulse(rect.left + rect.width / 2, rect.top + rect.height / 2);
                             }
-                            showToast('✦ Đang phát Golden Hour');
+                            showToast('✦ Đang phát Golden Hour (Instrumental)');
                         }).catch(() => {
                             // If golden-hour.mp3 is missing or unavailable, softly fall back to chimes
                             startFallbackCrystalChimes(btn);
                         });
                     } else {
                         fadeBgMusic(bgMusic, 0.45, 1400);
-                        showToast('✦ Đang phát Golden Hour');
+                        showToast('✦ Đang phát Golden Hour (Instrumental)');
                     }
                 } else {
                     startFallbackCrystalChimes(btn);
