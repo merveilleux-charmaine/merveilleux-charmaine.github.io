@@ -4,6 +4,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CHARMAINE — Maison de Subliminal</title>
+    <meta name="description" content="CHARMAINE — Maison de Subliminal (@charmaine9435). Không gian âm thanh subliminal tuyển chọn, bộ sưu tập All In One: Thập Toàn Thập Mỹ và dịch vụ chế tác độc bản theo yêu cầu.">
+    <meta name="theme-color" content="#F5EFE6">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="vi_VN">
+    <meta property="og:title" content="CHARMAINE — Maison de Subliminal">
+    <meta property="og:description" content="Không gian chế tác subliminal độc bản và tuyển tập All In One: Thập Toàn Thập Mỹ.">
+    <meta property="og:url" content="https://merveilleux-charmaine.github.io/">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="CHARMAINE — Maison de Subliminal">
+    <meta name="twitter:description" content="Không gian chế tác subliminal độc bản và tuyển tập All In One: Thập Toàn Thập Mỹ.">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231B0509'/%3E%3Cpath d='M32 10 L36.5 27.5 L54 32 L36.5 36.5 L32 54 L27.5 36.5 L10 32 L27.5 27.5 Z' fill='%23E8CA96'/%3E%3C/svg%3E">
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Cormorant Garamond, Playfair Display & Plus Jakarta Sans -->
@@ -52,6 +63,8 @@
 
         window.addEventListener('scroll', updateReadingProgressBar, { passive: true });
         window.addEventListener('resize', updateReadingProgressBar, { passive: true });
+
+        let audioCtx = null;
 
         function playAstrolabeStarNote(starIdx) {
             try {
@@ -1542,7 +1555,6 @@
                             </div>
                         </div>
                     </div>
-                    </div>
                 </div>
 
                 <!-- Featured Boutique Items -->
@@ -1917,6 +1929,11 @@
                         <h2 class="font-serif text-2xl sm:text-3xl text-ivory font-normal">Bậc Thang Thỉnh Ấn Phẩm &amp; Ưu Đãi Tuyển Tập</h2>
                     </div>
 
+                    <div class="mb-5 text-center">
+                        <span class="inline-flex items-center gap-2 px-4 py-1.5 surface-pill rounded-full text-[11px] text-champagne tracking-[0.06em]">
+                            <span>✦ Giá ưu đãi đợt đầu áp dụng đến hết <strong class="font-medium text-ivory">15/01/2027</strong></span>
+                        </span>
+                    </div>
                     <div id="pd-comparison-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
                         <!-- Populated dynamically per collection -->
                     </div>
@@ -1934,19 +1951,53 @@
 
                     <!-- Quick Chapter Pairing Guide & Live Combo Progress -->
                     <div class="mb-6 p-5 surface-inset rounded-sm space-y-3.5">
-                        <span class="text-[10px] uppercase tracking-[0.22em] text-champagne block">✦ Gợi ý ghép Combo nhanh</span>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-ivory/80 font-light leading-relaxed">
-                            <div class="p-3 surface-pill rounded-sm space-y-1">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="text-[10px] uppercase tracking-[0.22em] text-champagne block">✦ Gợi ý ghép Combo nhanh</span>
+                            <span class="text-[11px] italic font-editorial text-ivory/60">Chạm một nút để thêm trọn nhóm chương vào túi</span>
+                        </div>
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-3 text-xs text-ivory/80 font-light leading-relaxed">
+                            <div class="p-3.5 surface-pill rounded-sm space-y-2.5">
                                 <span class="text-[10px] uppercase tracking-[0.16em] text-champagne block">Combo Tam Tinh (3 chương • 333k)</span>
-                                <p><strong class="text-ivory font-medium">Học tập &amp; bứt phá:</strong> Nhì Vận · Ngũ Độc Thư · Lục Danh Tính</p>
-                                <p><strong class="text-ivory font-medium">Khí chất &amp; nhan sắc:</strong> Nhất Mệnh · Thất Tướng Mạo · Cửu Kết Giao</p>
-                                <p><strong class="text-ivory font-medium">Bình an &amp; hồi phục:</strong> Tam Phong Thủy · Bát Kính Thần · Thập Dưỡng Sinh</p>
+                                <div class="flex items-start justify-between gap-3 pt-1.5 border-quiet-t">
+                                    <p class="flex-1"><strong class="text-ivory font-medium block sm:inline">Học tập &amp; bứt phá:</strong> Nhì Vận · Ngũ Độc Thư · Lục Danh Tính</p>
+                                    <button type="button" data-combo-preset="study" onclick="addComboPresetToBag('study')" class="btn-outline-gold px-2.5 py-1 text-[10px] uppercase tracking-[0.1em] rounded-sm shrink-0 transition-colors">
+                                        + Thêm
+                                    </button>
+                                </div>
+                                <div class="flex items-start justify-between gap-3 pt-1.5 border-quiet-t">
+                                    <p class="flex-1"><strong class="text-ivory font-medium block sm:inline">Khí chất &amp; nhan sắc:</strong> Nhất Mệnh · Thất Tướng Mạo · Cửu Kết Giao</p>
+                                    <button type="button" data-combo-preset="aura" onclick="addComboPresetToBag('aura')" class="btn-outline-gold px-2.5 py-1 text-[10px] uppercase tracking-[0.1em] rounded-sm shrink-0 transition-colors">
+                                        + Thêm
+                                    </button>
+                                </div>
+                                <div class="flex items-start justify-between gap-3 pt-1.5 border-quiet-t">
+                                    <p class="flex-1"><strong class="text-ivory font-medium block sm:inline">Bình an &amp; hồi phục:</strong> Tam Phong Thủy · Bát Kính Thần · Thập Dưỡng Sinh</p>
+                                    <button type="button" data-combo-preset="peace" onclick="addComboPresetToBag('peace')" class="btn-outline-gold px-2.5 py-1 text-[10px] uppercase tracking-[0.1em] rounded-sm shrink-0 transition-colors">
+                                        + Thêm
+                                    </button>
+                                </div>
                             </div>
-                            <div class="p-3 surface-pill rounded-sm flex flex-col justify-between gap-2">
-                                <div class="space-y-1">
+                            <div class="p-3.5 surface-pill rounded-sm flex flex-col justify-between gap-2.5">
+                                <div class="space-y-2.5">
                                     <span class="text-[10px] uppercase tracking-[0.16em] text-champagne block">Combo Ngũ Phúc (5 chương • 555k)</span>
-                                    <p><strong class="text-ivory font-medium">Nâng cấp toàn diện:</strong> Nhất Mệnh · Nhì Vận · Ngũ Độc Thư · Thất Tướng Mạo · Cửu Kết Giao</p>
-                                    <p><strong class="text-ivory font-medium">Vững tâm &amp; vượng khí:</strong> Tam Phong Thủy · Tứ Tích Đức · Bát Kính Thần · Cửu Kết Giao · Thập Dưỡng Sinh</p>
+                                    <div class="flex items-start justify-between gap-3 pt-1.5 border-quiet-t">
+                                        <p class="flex-1"><strong class="text-ivory font-medium block sm:inline">Nâng cấp toàn diện:</strong> Nhất Mệnh · Nhì Vận · Ngũ Độc Thư · Thất Tướng Mạo · Cửu Kết Giao</p>
+                                        <button type="button" data-combo-preset="upgrade" onclick="addComboPresetToBag('upgrade')" class="btn-outline-gold px-2.5 py-1 text-[10px] uppercase tracking-[0.1em] rounded-sm shrink-0 transition-colors">
+                                            + Thêm
+                                        </button>
+                                    </div>
+                                    <div class="flex items-start justify-between gap-3 pt-1.5 border-quiet-t">
+                                        <p class="flex-1"><strong class="text-ivory font-medium block sm:inline">Vững tâm &amp; vượng khí:</strong> Tam Phong Thủy · Tứ Tích Đức · Bát Kính Thần · Cửu Kết Giao · Thập Dưỡng Sinh</p>
+                                        <button type="button" data-combo-preset="harmony" onclick="addComboPresetToBag('harmony')" class="btn-outline-gold px-2.5 py-1 text-[10px] uppercase tracking-[0.1em] rounded-sm shrink-0 transition-colors">
+                                            + Thêm
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="pt-2 border-quiet-t flex items-center justify-between gap-3">
+                                    <span class="text-[11px] text-ivory/75"><strong class="text-ivory font-medium">Trọn Bộ 10 Chương</strong> • 666.000đ</span>
+                                    <button type="button" data-combo-preset="full10" onclick="addProductToBag('bt-special-10')" class="btn-champagne px-3 py-1.5 text-[10px] uppercase tracking-[0.12em] rounded-sm shrink-0 font-medium">
+                                        ✦ Chọn Cả 10
+                                    </button>
                                 </div>
                             </div>
                         </div>
@@ -2034,7 +2085,7 @@
                         <div class="quiet-card p-6 rounded-sm">
                             <h3 class="font-serif text-lg text-champagne mb-2">1. Bao lâu sau khi đặt thì tôi nhận được ấn phẩm?</h3>
                             <p class="text-sm text-ivory/80 font-light leading-relaxed">
-                                Với bộ sưu tập có sẵn, Charmaine sẽ gắn dấu ấn tên riêng và gửi quyền truy cập thư mục Google Drive cùng <strong class="text-ivory font-medium">liên kết video YouTube riêng tư (Unlisted)</strong> trong vòng <strong class="text-ivory font-medium">3 ngày</strong>. Với đơn chế tác riêng (<strong class="text-ivory font-medium">Bespoke Atelier</strong>), thời gian hoàn thiện tỉ mỉ là <strong class="text-ivory font-medium">7 – 14 ngày</strong>.
+                                Với bộ sưu tập có sẵn, Charmaine sẽ gắn dấu ấn tên riêng và bàn giao trong vòng <strong class="text-ivory font-medium">3 ngày</strong>. Với đơn chế tác riêng (<strong class="text-ivory font-medium">Bespoke Atelier</strong>), thời gian hoàn thiện tỉ mỉ là <strong class="text-ivory font-medium">7 – 14 ngày</strong>.
                             </p>
                         </div>
 
@@ -2048,7 +2099,7 @@
                         <div class="quiet-card p-6 rounded-sm md:col-span-2">
                             <h3 class="font-serif text-lg text-champagne mb-2">3. Hình thức bàn giao ấn phẩm như thế nào?</h3>
                             <p class="text-sm text-ivory/80 font-light leading-relaxed">
-                                Dù bạn thỉnh lẻ từng chương (<strong class="text-ivory font-medium">149.000đ/chương</strong>), chọn Combo (<strong class="text-ivory font-medium">3 chương 333k / 5 chương 555k</strong>), <strong class="text-ivory font-medium">Trọn Bộ 10 Chương (666k)</strong> hay đặt chế tác riêng (<strong class="text-ivory font-medium">Bespoke Atelier</strong>), mỗi đơn hàng đều được chuẩn bị riêng và <strong class="text-ivory font-medium">gắn tên riêng của bạn</strong> trên cả thư mục Google Drive (WAV lossless + MP3 320kbps) lẫn <strong class="text-ivory font-medium">video YouTube không công khai (Unlisted)</strong>, dành riêng cho trải nghiệm nghe cá nhân của bạn.
+                                Mỗi ấn phẩm đều được gắn tên riêng và bàn giao đủ <strong class="text-ivory font-medium">2 phiên bản</strong> (Nhạc Theo Yêu Cầu &amp; Tiếng Mưa Tĩnh Lặng), mỗi phiên bản gồm <strong class="text-ivory font-medium">1 video YouTube không công khai (Unlisted)</strong> và <strong class="text-ivory font-medium">1 file WAV</strong> chất lượng cao qua Google Drive, dành riêng cho trải nghiệm nghe cá nhân của bạn.
                             </p>
                         </div>
                     </div>
@@ -2092,7 +2143,7 @@
             <span class="text-[10px] uppercase tracking-[0.24em] text-champagne block mb-1">Bespoke Atelier • Thời gian hoàn thiện 7 – 14 ngày</span>
             <h3 class="font-serif text-2xl sm:text-3xl text-ivory font-normal mb-2">Đặt Chế Tác Subliminal Độc Bản</h3>
             <p class="text-xs text-ivory/75 font-light mb-2 leading-relaxed">
-                Cá nhân hóa kịch bản khẳng định theo tên riêng, câu chuyện và bản nhạc nền bạn yêu thích. Bàn giao đầy đủ thư mục Google Drive (WAV/MP3) kèm video YouTube riêng tư (Unlisted) tiện nghe trực tuyến.
+                Cá nhân hóa kịch bản khẳng định theo tên riêng, câu chuyện và bản nhạc nền bạn yêu thích. Bàn giao đủ 2 phiên bản (Nhạc & Tiếng Mưa), gồm file WAV qua Google Drive và video YouTube riêng tư (Unlisted).
             </p>
             <div class="space-y-2 mb-6">
                 <div class="inline-flex items-center gap-2 px-3 py-1.5 surface-pill rounded-sm text-[11px] text-champagne">
@@ -2312,14 +2363,13 @@
                 imageTone: 'dark',
                 specs: ['10 Chương Chuyên Sâu', 'Nhạc Nền & Tiếng Mưa', 'Drive & YouTube Unlisted'],
                 descriptionParagraphs: [
-                    'Lấy cảm hứng từ câu đúc kết quen thuộc của cổ học phương Đông về mười yếu tố làm nên một đời người trọn vẹn: “Nhất mệnh, nhì vận, tam phong thủy, tứ tích đức, ngũ độc thư, lục danh tính, thất tướng mạo, bát kính thần, cửu kết giao, thập dưỡng sinh”.',
-                    'Charmaine thực hiện bộ sưu tập này cho tất cả mọi người, không phân biệt nam hay nữ. Bạn có thể chọn lẻ từng chương theo nhu cầu (149.000đ/chương), gom Combo Tam Tinh (3 chương — 333k), Combo Ngũ Phúc (5 chương — 555k), hoặc sở hữu Trọn Bộ 10 Chương kèm Bản Tổng Hợp Liền Mạch (666k). Mỗi bản gửi đến bạn đều được gắn tên riêng cho trải nghiệm nghe cá nhân.'
+                    'Lấy cảm hứng từ câu đúc kết quen thuộc của cổ học phương Đông về mười yếu tố làm nên một đời người trọn vẹn: “Nhất mệnh, nhì vận, tam phong thủy, tứ tích đức, ngũ độc thư, lục danh tính, thất tướng mạo, bát kính thần, cửu kết giao, thập dưỡng sinh”.'
                 ],
                 deliverables: [
                     { icon: 'fa-layer-group', title: 'Hình Thức Thỉnh Linh Hoạt', desc: 'Chọn thỉnh lẻ theo từng chương, gom gói Combo hoặc sở hữu trọn bộ 10 chương kèm bản tổng hợp liền mạch.' },
                     { icon: 'fa-cloud-moon-rain', title: '02 Phiên Bản Âm Thanh', desc: 'Mỗi chương có đủ bản Nhạc Nền Theo Yêu Cầu và bản Tiếng Mưa Tĩnh Lặng để nghe thư giãn hoặc xuyên đêm.' },
                     { icon: 'fa-circle-play', title: 'YouTube Riêng Tư (Unlisted)', desc: 'Liên kết video không công khai gắn tên riêng, tiện mở nghe trực tuyến mọi lúc trên mọi thiết bị.' },
-                    { icon: 'fa-fingerprint', title: 'Thư Mục Drive Định Danh', desc: 'Bàn giao qua Google Drive riêng tư mang tên bạn với đầy đủ file WAV lossless và MP3 320kbps.' }
+                    { icon: 'fa-fingerprint', title: 'Thư Mục Drive Định Danh', desc: 'Bàn giao qua Google Drive riêng tư mang tên bạn với đầy đủ file WAV chất lượng cao.' }
                 ],
                 samples: [
                     '“Tôi thấu hiểu giá trị độc bản của chính mình, tâm thế vững vàng và tự tại giữa vương quốc đời tôi.”',
@@ -2846,84 +2896,8 @@
         }
 
         // ==========================================
-        // 6. FULL DETAIL PAGE, 432HZ AUDIO PREVIEW & UNIFIED TIER TABLES
+        // 6. FULL DETAIL PAGE & UNIFIED TIER TABLES
         // ==========================================
-        let detailPreviewTimer = null;
-        let isDetailPreviewing = false;
-
-        function stopDetailPreviewAudio() {
-            isDetailPreviewing = false;
-            clearInterval(detailPreviewTimer);
-            const icon = document.getElementById('pd-play-icon');
-            const timeEl = document.getElementById('pd-preview-time');
-            const vizEl = document.getElementById('pd-crystal-visualizer');
-            if (icon) icon.className = 'fa-solid fa-play text-xs ml-0.5';
-            if (timeEl) timeEl.textContent = '00:30';
-            if (vizEl) vizEl.classList.remove('active');
-        }
-
-        function toggleDetailPreviewAudio() {
-            const icon = document.getElementById('pd-play-icon');
-            const timeEl = document.getElementById('pd-preview-time');
-            const vizEl = document.getElementById('pd-crystal-visualizer');
-            const playBtn = document.getElementById('pd-play-btn');
-
-            if (isDetailPreviewing) {
-                stopDetailPreviewAudio();
-                return;
-            }
-
-            try {
-                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-                if (!audioCtx) audioCtx = new AudioContextClass();
-                if (audioCtx.state === 'suspended') audioCtx.resume();
-
-                isDetailPreviewing = true;
-                icon.className = 'fa-solid fa-pause text-xs';
-                if (vizEl) vizEl.classList.add('active');
-
-                let secLeft = 30;
-                timeEl.textContent = '00:30';
-
-                const chordNotes = [432, 540, 648, 864, 1080];
-
-                const playPreviewChord = () => {
-                    if (!isDetailPreviewing || !audioCtx) return;
-                    const now = audioCtx.currentTime;
-                    const freq = chordNotes[Math.floor(Math.random() * chordNotes.length)];
-                    const osc = audioCtx.createOscillator();
-                    const gain = audioCtx.createGain();
-                    osc.type = 'sine';
-                    osc.frequency.setValueAtTime(freq, now);
-                    gain.gain.setValueAtTime(0.0001, now);
-                    gain.gain.exponentialRampToValueAtTime(0.04, now + 0.25);
-                    gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.6);
-                    osc.connect(gain);
-                    gain.connect(audioCtx.destination);
-                    osc.start(now);
-                    osc.stop(now + 2.7);
-
-                    if (typeof spawnCrystalPulse === 'function' && playBtn) {
-                        const rect = playBtn.getBoundingClientRect();
-                        spawnCrystalPulse(rect.left + rect.width / 2, rect.top + rect.height / 2);
-                    }
-                };
-
-                playPreviewChord();
-                detailPreviewTimer = setInterval(() => {
-                    secLeft--;
-                    if (secLeft <= 0) {
-                        stopDetailPreviewAudio();
-                        return;
-                    }
-                    timeEl.textContent = `00:${String(secLeft).padStart(2, '0')}`;
-                    if (secLeft % 2 === 0) playPreviewChord();
-                }, 1000);
-            } catch (e) {
-                showToast('Trình duyệt chưa hỗ trợ phát âm thanh mẫu');
-            }
-        }
-
         function renderComparisonTiersForCollection(item) {
             const grid = document.getElementById('pd-comparison-grid');
             if (!grid) return;
@@ -2966,7 +2940,7 @@
                         <ul class="space-y-2 text-xs text-ivory/80 font-light mb-6">
                             <li class="flex items-start gap-2"><span class="text-champagne">✓</span><span>Tự chọn <strong>03 ${unit}</strong> bất kỳ trong ${totalUnits} ${unit} (chỉ 111k/${unit}).</span></li>
                             <li class="flex items-start gap-2"><span class="text-champagne">✓</span><span>Tự động áp dụng ưu đãi ngay khi thêm đủ 3 ${unit} vào túi.</span></li>
-                            <li class="flex items-start gap-2"><span class="text-champagne">✓</span><span>Gồm 6 file WAV/MP3 + Video YouTube Unlisted.</span></li>
+                            <li class="flex items-start gap-2"><span class="text-champagne">✓</span><span>Gồm 6 file WAV + 6 Video YouTube Unlisted (đủ 2 bản nhạc & tiếng mưa).</span></li>
                         </ul>
                     </div>
                     <a href="#pd-chapters-wrapper" class="btn-outline-gold py-2.5 text-center text-[11px] uppercase tracking-wider rounded-sm block">Chọn 3 ${unitCap} ↓</a>
@@ -2980,7 +2954,7 @@
                         <ul class="space-y-2 text-xs text-ivory/80 font-light mb-6">
                             <li class="flex items-start gap-2"><span class="text-champagne">✓</span><span>Tự chọn <strong>05 ${unit}</strong> bất kỳ trong ${totalUnits} ${unit} (chỉ 111k/${unit}).</span></li>
                             <li class="flex items-start gap-2"><span class="text-champagne">✓</span><span>Tự động chiết khấu 190.000đ khi chọn đủ 5 ${unit} trong túi.</span></li>
-                            <li class="flex items-start gap-2"><span class="text-champagne">✓</span><span>Gồm 10 file WAV/MP3 + Video YouTube Unlisted.</span></li>
+                            <li class="flex items-start gap-2"><span class="text-champagne">✓</span><span>Gồm 10 file WAV + 10 Video YouTube Unlisted (đủ 2 bản nhạc & tiếng mưa).</span></li>
                         </ul>
                     </div>
                     <a href="#pd-chapters-wrapper" class="btn-outline-gold py-2.5 text-center text-[11px] uppercase tracking-wider rounded-sm block">Chọn 5 ${unitCap} ↓</a>
@@ -2995,7 +2969,7 @@
                         <h3 class="font-serif text-xl text-ivory mb-1">${fullName}</h3>
                         <p class="font-serif text-2xl text-champagne mb-4">${fullPriceStr} <span class="text-[11px] font-sans text-ivory/45 line-through">${fullListedStr}</span></p>
                         <ul class="space-y-2 text-xs text-ivory/85 font-light mb-6">
-                            <li class="flex items-start gap-2"><span class="text-champagne">✦</span><span><strong>Trọn vẹn cả ${totalUnits} ${unit}</strong> (${totalFiles} file WAV/MP3 nhạc theo yêu cầu &amp; ${altAudioName.toLowerCase()}).</span></li>
+                            <li class="flex items-start gap-2"><span class="text-champagne">✦</span><span><strong>Trọn vẹn cả ${totalUnits} ${unit}</strong> (${totalFiles} file WAV &amp; ${totalFiles} Video YouTube Unlisted — nhạc theo yêu cầu &amp; ${altAudioName.toLowerCase()}).</span></li>
                             <li class="flex items-start gap-2"><span class="text-champagne">✦</span><span><strong>Độc quyền ${mergeTrackName}</strong> kết nối hài hòa cả bộ.</span></li>
                             <li class="flex items-start gap-2"><span class="text-champagne">✦</span><span><strong>Drive riêng tư &amp; Video YouTube Unlisted</strong> trọn đời.</span></li>
                         </ul>
@@ -3011,13 +2985,22 @@
             const item = boutiqueProducts.find(p => p.id === id);
             if (!item) return;
 
-            stopDetailPreviewAudio();
+            const activePageEl = document.querySelector('.spa-page.active');
+            const prevPage = (activePageEl && activePageEl.id !== 'page-detail')
+                ? activePageEl.id.replace('page-', '')
+                : 'boutique';
+
             currentCollectionKey = item.collectionKey || 'thaptoan';
             setWorldTheme(item.worldTheme || '');
 
             const backBtn = document.getElementById('pd-back-btn');
-            backBtn.innerHTML = '<span>← Quay Lại Boutique</span>';
-            backBtn.onclick = () => navigateTo('boutique');
+            if (prevPage === 'home') {
+                backBtn.innerHTML = '<span>← Quay Lại Trang Chủ</span>';
+                backBtn.onclick = () => navigateTo('home');
+            } else {
+                backBtn.innerHTML = '<span>← Quay Lại Boutique</span>';
+                backBtn.onclick = () => navigateTo('boutique');
+            }
 
             document.getElementById('pd-breadcrumb-cat').textContent = `Boutique / ${item.category}`;
 
@@ -3028,8 +3011,6 @@
                 artImg.src = item.imageUri;
                 artImg.alt = item.title;
             }
-            const pdBadge = document.getElementById('pd-badge');
-            if (pdBadge) pdBadge.textContent = item.badge;
             document.getElementById('pd-category').textContent = `${item.badge} • ${item.category}`;
             document.getElementById('pd-title').textContent = item.title;
             document.getElementById('pd-subtitle').textContent = item.subtitle;
@@ -3174,6 +3155,18 @@
                 price: price
             });
 
+            const bspForm = document.getElementById('bespoke-modal')?.querySelector('form');
+            if (bspForm) {
+                bspForm.reset();
+            } else {
+                const topicEl = document.getElementById('bsp-topic');
+                const noteEl = document.getElementById('bsp-note');
+                if (topicEl) topicEl.value = '';
+                if (noteEl) noteEl.value = '';
+                document.querySelectorAll('input[name="bspAddon"]').forEach(cb => cb.checked = false);
+            }
+            calcBespokePrice();
+
             updateBag();
             closeBespokeModal();
             showToast('Đã thêm yêu cầu chế tác riêng vào túi');
@@ -3244,6 +3237,12 @@
             const layer = layersList[idx];
             if (!layer) return;
 
+            if (bagItems.some(i => i.productId === 'bt-special-10')) {
+                showToast('Trọn Bộ 10 Chương Thập Toàn Thập Mỹ đã có trong túi của bạn');
+                toggleBag(true);
+                return;
+            }
+
             const chapterId = `thaptoan-ch-${idx + 1}`;
             const exists = bagItems.some(i => i.chapterId === chapterId);
             if (exists) {
@@ -3278,6 +3277,33 @@
             const item = boutiqueProducts.find(p => p.id === id);
             if (!item) return;
 
+            if (item.id === 'bt-special-10') {
+                if (bagItems.some(i => i.productId === 'bt-special-10')) {
+                    showToast('Trọn Bộ 10 Chương Thập Toàn Thập Mỹ đã có trong túi của bạn');
+                    toggleBag(true);
+                    return;
+                }
+                const hadSingleChapters = bagItems.some(i => i.isSpecialChapter);
+                if (hadSingleChapters) {
+                    bagItems = bagItems.filter(i => !i.isSpecialChapter);
+                }
+                bagItems.push({
+                    uid: item.id + '-' + Date.now(),
+                    productId: item.id,
+                    title: item.title,
+                    subtitle: item.subtitle,
+                    price: item.price
+                });
+                updateBag();
+                if (hadSingleChapters) {
+                    showToast('✦ Đã nâng cấp các chương lẻ thành Trọn Bộ 10 Chương (666.000đ)');
+                } else {
+                    showToast(`Đã thêm “${item.title}” vào túi`);
+                }
+                toggleBag(true);
+                return;
+            }
+
             bagItems.push({
                 uid: item.id + '-' + Date.now(),
                 productId: item.id,
@@ -3295,7 +3321,88 @@
             updateBag();
         }
 
+        const COMBO_PRESETS = {
+            study: { label: 'Học tập & bứt phá', indices: [1, 4, 5] },
+            aura: { label: 'Khí chất & nhan sắc', indices: [0, 6, 8] },
+            peace: { label: 'Bình an & hồi phục', indices: [2, 7, 9] },
+            upgrade: { label: 'Nâng cấp toàn diện', indices: [0, 1, 4, 6, 8] },
+            harmony: { label: 'Vững tâm & vượng khí', indices: [2, 3, 7, 8, 9] }
+        };
+
+        function addComboPresetToBag(presetKey) {
+            const preset = COMBO_PRESETS[presetKey];
+            if (!preset) return;
+
+            if (bagItems.some(i => i.productId === 'bt-special-10')) {
+                showToast('Trọn Bộ 10 Chương Thập Toàn Thập Mỹ đã có trong túi của bạn');
+                toggleBag(true);
+                return;
+            }
+
+            const layersList = getActiveLayersList();
+            let addedCount = 0;
+
+            preset.indices.forEach((idx) => {
+                const layer = layersList[idx];
+                if (!layer) return;
+                const chapterId = `thaptoan-ch-${idx + 1}`;
+                if (bagItems.some(i => i.chapterId === chapterId)) return;
+
+                bagItems.push({
+                    uid: chapterId + '-' + Date.now() + '-' + idx,
+                    chapterId: chapterId,
+                    isSpecialChapter: true,
+                    title: `Thập Toàn Thập Mỹ — Chương ${layer.num}: ${layer.shortTitle}`,
+                    subtitle: 'Đầy đủ bản Nhạc Theo Yêu Cầu & Tiếng Mưa • Drive & YouTube Unlisted gắn tên riêng',
+                    price: 149000
+                });
+                addedCount++;
+            });
+
+            updateBag();
+
+            if (addedCount === 0) {
+                showToast(`Combo “${preset.label}” đã có đủ trong túi của bạn`);
+            } else {
+                const tierNote = preset.indices.length === 3 ? '333k' : '555k';
+                showToast(`✦ Đã thêm ${addedCount} chương từ Combo “${preset.label}” (${tierNote}) vào túi`);
+            }
+            toggleBag(true);
+        }
+
+        function updatePresetComboStates() {
+            const hasFullBundle = bagItems.some(i => i.productId === 'bt-special-10');
+            const selectedIds = new Set(bagItems.filter(i => i.isSpecialChapter).map(i => i.chapterId));
+
+            document.querySelectorAll('[data-combo-preset]').forEach(btn => {
+                const key = btn.dataset.comboPreset;
+                if (key === 'full10') {
+                    if (hasFullBundle) {
+                        btn.textContent = '✓ Đã chọn';
+                        btn.classList.add('opacity-80');
+                    } else {
+                        btn.textContent = '✦ Chọn Cả 10';
+                        btn.classList.remove('opacity-80');
+                    }
+                    return;
+                }
+                const preset = COMBO_PRESETS[key];
+                if (!preset) return;
+                const allIncluded = hasFullBundle || preset.indices.every(idx => selectedIds.has(`thaptoan-ch-${idx + 1}`));
+                if (allIncluded) {
+                    btn.textContent = '✓ Đã có';
+                    btn.classList.add('btn-champagne');
+                    btn.classList.remove('btn-outline-gold');
+                } else {
+                    btn.textContent = '+ Thêm';
+                    btn.classList.add('btn-outline-gold');
+                    btn.classList.remove('btn-champagne');
+                }
+            });
+        }
+
         function updateComboProgressHint() {
+            updatePresetComboStates();
             const el = document.getElementById('pd-combo-progress-hint');
             if (!el) return;
             const chCount = bagItems.filter(i => i.isSpecialChapter).length;
@@ -3305,8 +3412,10 @@
                 el.textContent = `Trong túi đang có ${chCount} chương — thêm ${3 - chCount} chương nữa để tự động áp dụng Combo Tam Tinh (333.000đ)`;
             } else if (chCount < 5) {
                 el.textContent = `✦ Đã đạt Combo Tam Tinh (333k)! Thêm ${5 - chCount} chương nữa để nâng lên Combo Ngũ Phúc (555.000đ)`;
+            } else if (chCount === 5) {
+                el.textContent = `✦ Đã đạt Combo Ngũ Phúc (555k)! Thêm 5 chương nữa để quy đổi Trọn Bộ 10 Chương (666.000đ)`;
             } else if (chCount < 10) {
-                el.textContent = `✦ Đã đạt Combo Ngũ Phúc (555k)! Thêm ${10 - chCount} chương nữa để quy đổi Trọn Bộ 10 Chương (666.000đ)`;
+                el.textContent = `✦ Đang có ${chCount} chương — lấy Trọn Bộ 10 Chương chỉ 666.000đ sẽ lợi hơn mua lẻ!`;
             } else {
                 el.textContent = '✦ Đã đủ Trọn Bộ 10 Chương Viên Mãn (666.000đ)!';
             }
@@ -3385,22 +3494,40 @@
             }
 
             const pricing = calculateBagPricing();
-            const lines = bagItems.map((item, idx) => `${idx + 1}. ${item.title} (${formatPrice(item.price)})`).join('\n');
+            const lines = bagItems.map((item, idx) => {
+                const detailLine = item.subtitle ? `\n   ${item.subtitle}` : '';
+                return `${idx + 1}. ${item.title} (${formatPrice(item.price)})${detailLine}`;
+            }).join('\n');
             const discountLine = pricing.discountAmount > 0
                 ? `\nƯu đãi áp dụng: ${pricing.discountLabel} (-${formatPrice(pricing.discountAmount)})`
                 : '';
             const text = `CHARMAINE — ĐƠN ĐẶT ẤN PHẨM\nKhách hàng: ${contact}\n\nDanh sách:\n${lines}${discountLine}\n\nTổng thanh toán: ${formatPrice(pricing.finalTotal)}`;
 
-            const ta = document.createElement('textarea');
-            ta.value = text;
-            document.body.appendChild(ta);
-            ta.select();
-            try {
-                document.execCommand('copy');
-                showToast('✦ Đã niêm phong & sao chép đơn hàng! Dán gửi qua IG @charmaine260822 hoặc FB.');
-            } catch (err) {
-                showToast('✦ Đã tạo đơn hàng thành công!');
+            const fallbackCopy = () => {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.setAttribute('readonly', '');
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                try {
+                    document.execCommand('copy');
+                    showToast('✦ Đã niêm phong & sao chép đơn hàng! Dán gửi qua IG @charmaine260822 hoặc FB.');
+                } catch (err) {
+                    showToast('✦ Đã tạo đơn hàng thành công!');
+                }
+                document.body.removeChild(ta);
+            };
+
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text)
+                    .then(() => showToast('✦ Đã niêm phong & sao chép đơn hàng! Dán gửi qua IG @charmaine260822 hoặc FB.'))
+                    .catch(fallbackCopy);
+            } else {
+                fallbackCopy();
             }
+
             const copyBtn = document.getElementById('copy-order-btn');
             if (copyBtn) {
                 const origHtml = copyBtn.innerHTML;
@@ -3415,7 +3542,6 @@
                     copyBtn.innerHTML = origHtml;
                 }, 1800);
             }
-            document.body.removeChild(ta);
         }
 
         // ==========================================
@@ -3427,7 +3553,6 @@
             if (!pages.includes(pageId)) pageId = 'home';
 
             if (pageId !== 'detail') {
-                stopDetailPreviewAudio();
                 if (!keepWorld) setWorldTheme('');
             }
 
@@ -3460,6 +3585,8 @@
             document.getElementById('mobile-menu').classList.add('hidden');
             if (pageId === 'journal') closeArticle(false);
             window.scrollTo({ top: 0, behavior: 'smooth' });
+            updateReadingProgressBar();
+            setTimeout(updateReadingProgressBar, 350);
             attach3DCardTilt();
             observeScrollReveals();
         }
@@ -3547,7 +3674,6 @@
         // ==========================================
         // 9. BESPOKE FAIRY TRAIL, CLICK SPARKLE BURST & 432HZ RIPPLES
         // ==========================================
-        let audioCtx = null;
         let isAmbientPlaying = false;
         let chimeInterval = null;
         let bgFadeTimer = null;
@@ -4063,6 +4189,12 @@
             if (typeof selectPageChapter === 'function') {
                 selectPageChapter(activeAstrolabeIdx, false);
             }
+            setTimeout(() => {
+                const chaptersWrap = document.getElementById('pd-chapters-wrapper');
+                if (chaptersWrap) {
+                    chaptersWrap.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            }, 350);
         }
 
         function copyCurrentOracle() {
