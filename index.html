@@ -1419,13 +1419,13 @@
 
     <!-- MINIMAL STICKY HEADER -->
     <header class="maison-header sticky top-0 z-40 backdrop-blur-md border-quiet-b">
-        <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+        <div class="max-w-6xl mx-auto px-3.5 sm:px-8 h-16 sm:h-20 flex items-center justify-between gap-2 sm:gap-4">
             <!-- Brand Wordmark -->
-            <button onclick="navigateTo('home')" class="text-left focus:outline-none group shrink-0">
-                <span class="font-serif text-lg sm:text-xl tracking-[0.24em] uppercase text-ivory group-hover:text-champagne transition-colors block leading-none">
+            <button onclick="navigateTo('home')" class="text-left focus:outline-none group min-w-0 shrink">
+                <span class="font-serif text-base sm:text-xl tracking-[0.18em] sm:tracking-[0.24em] uppercase text-ivory group-hover:text-champagne transition-colors block leading-none">
                     CHARMAINE
                 </span>
-                <span class="text-[9px] uppercase tracking-[0.24em] text-champagne block mt-1">
+                <span class="text-[8px] sm:text-[9px] uppercase tracking-[0.14em] sm:tracking-[0.24em] text-champagne block mt-1 truncate">
                     @charmaine9435 • Est. 2022
                 </span>
             </button>
@@ -1439,23 +1439,28 @@
             </nav>
 
             <!-- Right Actions: Enchanted Sound Toggle, Bag Drawer & Mobile Toggle -->
-            <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+            <div class="flex items-center gap-1.5 sm:gap-3 shrink-0">
                 <audio id="bg-music" src="golden-hour.mp3" loop preload="none"></audio>
-                <button id="ambient-toggle-btn" onclick="toggleEnchantedAudio()" class="px-3 py-1.5 surface-pill hover:border-champagne text-xs text-ivory inline-flex items-center gap-2 whitespace-nowrap shrink-0 transition-colors rounded-sm" title="Bật/Tắt nhạc nền Golden Hour">
-                    <span class="crystal-ripple-ring" aria-hidden="true"></span>
-                    <span class="crystal-ripple-ring" aria-hidden="true"></span>
-                    <span id="vinyl-icon" class="vinyl-disc"></span>
-                    <span class="sound-bars hidden sm:inline-flex" aria-hidden="true"><span></span><span></span><span></span></span>
-                    <span id="ambient-label" class="text-[10px] uppercase tracking-[0.14em] text-champagne whitespace-nowrap">Âm Hưởng</span>
-                </button>
+                <div class="relative shrink-0">
+                    <button id="ambient-toggle-btn" onclick="toggleEnchantedAudio()" class="p-2 sm:px-3 sm:py-1.5 surface-pill hover:border-champagne text-xs text-ivory inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0 transition-colors rounded-sm" title="Bật/Tắt nhạc nền Golden Hour" aria-label="Bật hoặc tắt nhạc nền">
+                        <span class="crystal-ripple-ring" aria-hidden="true"></span>
+                        <span class="crystal-ripple-ring" aria-hidden="true"></span>
+                        <span id="vinyl-icon" class="vinyl-disc"></span>
+                        <span class="sound-bars hidden sm:inline-flex" aria-hidden="true"><span></span><span></span><span></span></span>
+                        <span id="ambient-label" class="hidden sm:inline text-[10px] uppercase tracking-[0.14em] text-champagne whitespace-nowrap">Âm Hưởng</span>
+                    </button>
+                    <div id="ambient-hint-tooltip" role="status" aria-live="polite" class="pointer-events-none opacity-0 -translate-y-1 transition-all duration-500 absolute right-0 top-full mt-2 z-50 whitespace-nowrap surface-pill border border-champagne/60 px-3 py-1.5 rounded-sm shadow-lg text-[10px] text-ivory font-light tracking-[0.04em]">
+                        <span class="text-champagne mr-1">✦</span>Chạm để mở âm hưởng của Maison
+                    </div>
+                </div>
 
-                <button onclick="toggleBag(true)" class="px-3.5 py-2 surface-pill hover:border-champagne text-xs tracking-[0.12em] uppercase text-ivory inline-flex items-center gap-2 whitespace-nowrap shrink-0 transition-colors rounded-sm">
+                <button onclick="toggleBag(true)" class="px-2.5 py-2 sm:px-3.5 sm:py-2 surface-pill hover:border-champagne text-xs tracking-[0.12em] uppercase text-ivory inline-flex items-center gap-1.5 sm:gap-2 whitespace-nowrap shrink-0 transition-colors rounded-sm" aria-label="Mở túi ấn phẩm">
                     <i class="fa-solid fa-bag-shopping text-champagne text-xs"></i>
                     <span class="hidden sm:inline text-[11px]">Túi</span>
                     <span id="bag-badge" class="text-[11px] font-medium text-champagne">0</span>
                 </button>
 
-                <button onclick="toggleMobileMenu()" class="lg:hidden p-2.5 surface-pill text-ivory hover:text-champagne rounded-sm shrink-0" aria-label="Menu">
+                <button onclick="toggleMobileMenu()" class="lg:hidden p-2 sm:p-2.5 surface-pill text-ivory hover:text-champagne rounded-sm shrink-0" aria-label="Menu">
                     <i class="fa-solid fa-bars text-xs"></i>
                 </button>
             </div>
@@ -1931,7 +1936,7 @@
 
                     <div class="mb-5 text-center">
                         <span class="inline-flex items-center gap-2 px-4 py-1.5 surface-pill rounded-full text-[11px] text-champagne tracking-[0.06em]">
-                            <span>✦ Giá ưu đãi đợt đầu áp dụng đến hết <strong class="font-medium text-ivory">15/01/2027</strong></span>
+                            <span>✦ Giá ưu đãi đợt đầu áp dụng đến hết <strong class="font-medium text-ivory">31/01/2027</strong></span>
                         </span>
                     </div>
                     <div id="pd-comparison-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
@@ -1995,7 +2000,7 @@
                                 </div>
                                 <div class="pt-2 border-quiet-t flex items-center justify-between gap-3">
                                     <span class="text-[11px] text-ivory/75"><strong class="text-ivory font-medium">Trọn Bộ 10 Chương</strong> • 666.000đ</span>
-                                    <button type="button" data-combo-preset="full10" onclick="addProductToBag('bt-special-10')" class="btn-champagne px-3 py-1.5 text-[10px] uppercase tracking-[0.12em] rounded-sm shrink-0 font-medium">
+                                    <button type="button" data-combo-preset="full10" onclick="addProductToBag('bt-special-10')" class="btn-gold px-3 py-1.5 text-[10px] uppercase tracking-[0.12em] rounded-sm shrink-0 font-medium">
                                         ✦ Chọn Cả 10
                                     </button>
                                 </div>
@@ -2034,20 +2039,15 @@
 
                             <div id="pd-ch-story" class="space-y-5 text-[15px] sm:text-base text-ivory/90 font-light leading-[1.85] mb-8"></div>
 
-                            <!-- Poetic Blessing Stream -->
-                            <div class="p-6 sm:p-8 surface-inset rounded-sm space-y-5">
-                                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-quiet-b">
-                                    <div>
-                                        <span class="text-[10px] uppercase tracking-[0.24em] text-champagne block">✦ Trích Đoạn Minh Họa • Khúc Chúc Phúc</span>
-                                        <span class="text-xs text-ivory/65 font-light leading-relaxed block mt-0.5">3 câu gợi mở phong cách viết của chương — bản audio hoàn chỉnh gồm hệ thống affirmations chuyên sâu được biên soạn riêng cho từng chủ đề.</span>
-                                    </div>
-                                    <button id="pd-add-chapter-btn" onclick="addSingleChapterToBag(selectedModalChapterIdx)" class="shrink-0 btn-gold px-5 py-2.5 text-xs uppercase tracking-wider font-medium rounded-sm">
-                                        + Thỉnh Chương Này (149.000đ)
-                                    </button>
+                            <!-- Chapter Action Bar -->
+                            <div class="p-5 sm:p-6 surface-inset rounded-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                                <div>
+                                    <span class="text-[10px] uppercase tracking-[0.24em] text-champagne block">✦ Ấn Phẩm Độc Quyền</span>
+                                    <span class="text-xs text-ivory/70 font-light leading-relaxed block mt-0.5">Bản audio hoàn chỉnh gồm hệ thống affirmations chuyên sâu được biên soạn riêng cho từng chủ đề.</span>
                                 </div>
-                                <div id="pd-ch-poetic-stream" class="space-y-3.5 font-editorial italic text-lg sm:text-xl text-ivory/95 leading-relaxed">
-                                    <!-- Multi-verse poetic blessing injected via JS -->
-                                </div>
+                                <button id="pd-add-chapter-btn" onclick="addSingleChapterToBag(selectedModalChapterIdx)" class="shrink-0 btn-gold px-5 py-2.5 text-xs uppercase tracking-wider font-medium rounded-sm">
+                                    + Thỉnh Chương Này (149.000đ)
+                                </button>
                             </div>
 
                             <!-- Prev / Next Chapter Storybook Navigation -->
@@ -2432,11 +2432,6 @@
                     'Chương Nhất Mệnh trong ấn phẩm Thập Toàn Thập Mỹ được biên soạn như một nghi thức hồi quy về với bản nguyên thuần khiết nhất của bạn. Từng tầng câu khẳng định trong chương này không cố gắng biến bạn thành một phiên bản rập khuôn theo chuẩn mực của đám đông, mà nhẹ nhàng bóc tách những lớp sương mù của sự hoài nghi, những niềm tin giới hạn đã bám rễ từ quá khứ. Khi âm thanh vang lên, nó đánh thức bên trong bạn sự điềm tĩnh của bậc vương giả: bạn không cần phải gồng mình chứng minh giá trị với bất kỳ ai, bởi sự hiện diện của bạn tự thân đã là một món quà trọn vẹn.',
                     'Hãy hình dung khoảnh khắc bạn bước vào một khán phòng lớn ngập tràn ánh đèn chùm pha lê. Người nắm giữ trọn vẹn sức mạnh của Nhất Mệnh không cần phải lên tiếng thật lớn để thu hút sự chú ý; chính khí chất an nhiên, ánh mắt sáng trong và sự tự tôn mềm mại nhưng bất khả xâm phạm của họ tự động khiến không gian xung quanh phải dịu lại và nhường lối. Bạn biết rõ mình là ai, mình xứng đáng với những điều tốt đẹp ở tầm cao nào, và trái tim bạn đủ rộng lớn để đón nhận mọi ân sủng của vũ trụ mà không chút e dè hay cảm giác mình chưa đủ tốt.',
                     'Khi gốc rễ bản mệnh được tưới tắm bằng sự trân trọng và yêu thương vô điều kiện, toàn bộ trường năng lượng của bạn bắt đầu chuyển dịch. Bạn ngừng chạy theo những điều không thuộc về mình, ngừng tiêu hao tâm sức vào những mối quan hệ hay hoàn cảnh làm lu mờ ánh sáng cá nhân. Thay vào đó, bạn đứng vững ở trung tâm vũ trụ của riêng mình — điềm đạm, kiêu hãnh và rạng ngời. Và chính từ khoảnh khắc bạn thực sự cầm lấy quyền trượng của cuộc đời mình, phép màu của chín chương tiếp theo mới chính thức được kích hoạt.'
-                ],
-                poeticVerses: [
-                    '“Trước khi thế giới kịp đặt tên cho tôi, bầu trời đã khắc sẵn một vị trí dành riêng cho hào quang của tôi — độc bản, kiêu hãnh và duy nhất.”',
-                    '“Tôi bước vào vương quốc đời mình với tâm thế an nhiên của người thực sự nắm giữ quyền trượng số phận.”',
-                    '“Mỗi hơi thở của tôi đều mang theo sự vững vàng của thiên mệnh; tôi xứng đáng với những điều rực rỡ nhất một cách tự nhiên và nhẹ nhàng.”'
                 ]
             },
             {
@@ -2453,11 +2448,6 @@
                     'Chương Nhì Vận được dệt nên để tháo gỡ những nút thắt vô hình cản trở dòng chảy may mắn trong cuộc sống của bạn. Từng lớp affirmation được tinh chỉnh để tái lập trình trực giác của bạn trở nên nhạy bén như ánh sao dẫn đường: bạn luôn có mặt đúng nơi, gặp gỡ đúng người, đưa ra quyết định sáng suốt ngay tại thời điểm then chốt nhất. Những bế tắc kéo dài bỗng tìm thấy lối ra nhẹ nhàng như băng tan dưới nắng xuân; những cánh cửa từng đóng chặt nay tự động mở ra với sự chào đón nồng hậu nhất.',
                     'Hãy cảm nhận trạng thái của một người đang ở đỉnh cao của vận hội hanh thông. Mọi việc trong ngày của bạn diễn ra với một sự trôi chảy đầy duyên dáng — từ những niềm vui nhỏ bé như một tin nhắn bất ngờ mang theo tin lành, một lời mời hợp tác giá trị, cho đến những bước ngoặt lớn làm thay đổi hoàn toàn vị thế của bạn. Bạn không còn phải chật vật ngược dòng hay đánh đổi sự bình yên của mình để giành giật từng cơ hội. Thay vào đó, bạn bước đi với tâm thế ung dung của người biết rằng vũ trụ luôn đứng về phía mình, rằng mọi sự chậm trễ trước đây đều chỉ là bước lấy đà cần thiết cho một cú bứt phá ngoạn mục hôm nay.',
                     'Khi dòng chảy Nhì Vận được khơi thông, may mắn không còn là những đốm lửa lóe lên rồi vụt tắt, mà trở thành một dải ngân hà bền bỉ trải dài dưới từng bước chân bạn đi. Bạn trở thành thỏi nam châm tự nhiên thu hút những nhân duyên lành, những nguồn lực dồi dào và những thời cơ vàng son nhất — biến mỗi chương trong cuộc đời bạn thành một hành trình thăng hoa đầy kiêu hãnh.'
-                ],
-                poeticVerses: [
-                    '“Khi đồng hồ điểm đúng khoảnh khắc nhiệm màu, mọi ngã rẽ trong đời tôi đều dịu dàng mở lối về phía ánh sáng.”',
-                    '“Vận may luôn mỉm cười với tôi như một người bạn tri kỷ, mang những cơ hội rực rỡ tìm đến đúng lúc.”',
-                    '“Tần số bình yên của tôi tự nhiên thu hút những bước ngoặt hanh thông nhất về phía mình.”'
                 ]
             },
             {
@@ -2474,11 +2464,6 @@
                     'Chương Tam Phong Thủy trong Thập Toàn Thập Mỹ hoạt động như một làn gió thanh tẩy dịu dàng nhưng sâu sắc, giúp thanh lọc toàn bộ trường khí quanh bạn và biến chính không gian bạn hiện diện thành một vùng đất lành vượng khí. Những tầng câu khẳng định trong chương này đánh thức sự nhạy cảm thẩm mỹ và trực giác sắp đặt bên trong bạn: bạn tự nhiên biết cách buông bỏ những gì cũ kỹ, chật chội — cả trong căn phòng vật lý lẫn trong ngăn kéo ký ức — để nhường chỗ cho ánh sáng, sự thông thoáng và những nguồn năng lượng tươi mới tràn vào.',
                     'Hãy tưởng tượng mỗi buổi sáng thức dậy, căn phòng của bạn ngập tràn ánh nắng vàng mật ong ấm áp, không khí trong lành mang theo cảm giác bình yên tuyệt đối. Từng góc nhỏ trên bàn làm việc, chiếc giường êm ái, hay bất cứ nơi đâu bạn đặt chân đến đều tỏa ra sự hài hòa, nâng đỡ tinh thần và khơi nguồn cảm hứng bất tận. Không chỉ dừng lại ở nơi chốn bạn ở, chương Tam Phong Thủy còn tạo nên một “vùng hào quang bảo hộ” vô hình di chuyển cùng bạn: đi đến đâu bạn cũng mang theo sự dễ chịu, thanh lịch và sinh khí ấm áp, khiến những nơi bạn ghé qua trở nên rạng rỡ hơn và những người ở cạnh bạn luôn cảm thấy được chữa lành.',
                     'Khi không gian bên ngoài và nội tâm bên trong cùng hòa chung một nhịp điệu thanh khiết, cuộc sống của bạn trở thành một khu vườn địa đàng thu nhỏ — nơi mọi ý tưởng đẹp đẽ đều có đất để nảy mầm, nơi tâm hồn bạn luôn được vỗ về sau những giờ phút bận rộn, và nơi linh khí đất trời luôn âm thầm bồi đắp cho sự thịnh vượng lâu dài của bạn.'
-                ],
-                poeticVerses: [
-                    '“Không gian sống và làm việc quanh tôi luôn thông thoáng, ngập tràn ánh sáng tự nhiên, tàng phong tụ khí và sinh sôi vượng khí mỗi ngày.”',
-                    '“Tôi đi tới đâu cũng gặp đất lành chim đậu; mọi nơi tôi đặt chân qua đều hài hòa địa lợi, thuận hướng đón tài lộc và bình an.”',
-                    '“Gió lành luân chuyển, thủy khí hanh thông — ngôi nhà và góc nhỏ của tôi chính là chốn địa linh nuôi dưỡng sự thịnh vượng và an cư lạc nghiệp.”'
                 ]
             },
             {
@@ -2495,11 +2480,6 @@
                     'Chương Tứ Tích Đức được thiết kế như một bản giao hưởng chữa lành, nhẹ nhàng thanh lọc những vết xước cảm xúc cũ kỹ và đánh thức suối nguồn yêu thương vô điều kiện bên trong bạn. Từng câu khẳng định thấm sâu vào tiềm thức giúp bạn nhận ra rằng: sự tử tế của bạn không bao giờ là yếu đuối, mà là biểu hiện cao nhất của một tâm hồn vương giả, giàu có và tự chủ. Bạn cho đi sự chân thành không phải để mong cầu sự đền đáp, mà bởi bên trong bạn tràn đầy ánh sáng đến mức tự nhiên tỏa rạng ra xung quanh.',
                     'Hãy hình dung sức mạnh của một trường năng lượng được bao bọc bởi phúc đức tự thân. Bạn đi giữa cuộc đời với tâm thế thanh thản, không vướng bận oán hờn hay đố kỵ. Sự ấm áp toát ra từ ánh mắt và giọng nói của bạn khiến người đối diện cảm thấy an tâm, tin tưởng và tự nhiên muốn dành cho bạn những điều tốt đẹp nhất. Những khúc mắc tưởng chừng khó gỡ bỗng được hóa giải êm đềm; những điều không phù hợp lặng lẽ rời đi để nhường chỗ cho những phúc lành xứng đáng bước vào đời bạn.',
                     'Khi hạt giống Tứ Tích Đức đâm chồi nảy lộc trong tâm hồn, bạn sở hữu một loại bảo vật mà không thế lực nào có thể tước đoạt: đó là sự bình an sâu thẳm và niềm tin vững chắc rằng thế giới này luôn dịu dàng với những trái tim thuần khiết. Càng sống chân thành, bạn càng gặp nhiều may mắn; càng lan tỏa ánh sáng, cuộc đời bạn càng được dệt nên bằng những phép màu ấm áp và bền lâu.'
-                ],
-                poeticVerses: [
-                    '“Sự dịu dàng và lòng chân thành bên trong tôi chính là thứ phép màu bền bỉ nhất, mang lại bình an trên mọi nẻo đường đời.”',
-                    '“Tôi biết yêu thương và trân trọng chính mình, giữ cho trái tim luôn ấm áp, thuần khiết và tràn đầy lòng bao dung.”',
-                    '“Mọi hạt mầm tử tế tôi gieo đi đều lặng lẽ nở hoa, mang lại cho tôi những phúc lành dịu dàng và sâu thẳm nhất.”'
                 ]
             },
             {
@@ -2516,11 +2496,6 @@
                     'Chương Ngũ Độc Thư được biên soạn để đưa não bộ và tâm thức của bạn bước vào trạng thái “dòng chảy tĩnh tại” (flow state). Từng lớp âm thanh và lời khẳng định nhẹ nhàng đánh thức khả năng tập trung sâu sắc, khơi thông trí nhớ mạch lạc và kích hoạt trực giác sáng tạo bên trong bạn. Việc học tập, nghiên cứu, tiếp thu kỹ năng mới hay giải quyết các bài toán hóc búa trong công việc và cuộc sống trở nên nhẹ nhàng, hứng khởi như đang khám phá một kho báu đầy say mê.',
                     'Hãy cảm nhận sự chuyển mình đầy kiêu hãnh khi trí tuệ của bạn ngày một thăng hoa. Bạn giao tiếp với sự điềm đạm, từ tốn nhưng mỗi câu chữ đều mang trọng lượng, sự tinh tế và chiều sâu khiến người nghe phải nể phục. Bạn tự tin bước vào bất kỳ cuộc trò chuyện nào, bất kỳ môi trường học thuật hay kinh doanh đỉnh cao nào với phong thái của một người hiểu biết, sắc sảo nhưng vẫn giữ trọn nét khiêm nhường, thanh lịch.',
                     'Khi ngôi sao Ngũ Độc Thư tỏa sáng trên bầu trời bản mệnh, trí tuệ trở thành người bạn đồng hành trung thành nhất suốt cuộc đời bạn. Nó không bao giờ phai tàn theo năm tháng như nhan sắc hữu hình, mà trái lại, càng qua thời gian lại càng thêm phần sâu lắng, rực rỡ — biến bạn thành phiên bản đầy bản lĩnh, tự chủ và rạng ngời khí chất minh triết.'
-                ],
-                poeticVerses: [
-                    '“Tâm trí tôi tĩnh tại như mặt hồ trong vắt, đón nhận tri thức mới một cách nhẹ nhàng, mạch lạc và sâu sắc.”',
-                    '“Trí nhớ của tôi sắc bén, tư duy tinh anh giúp tôi luôn nhìn thấu cốt lõi vấn đề và đưa ra những quyết định sáng suốt nhất.”',
-                    '“Vẻ đẹp của tôi được thắp sáng từ bên trong bởi chiều sâu trí tuệ, khiến từng lời tôi nói đều mang sức thuyết phục tự nhiên.”'
                 ]
             },
             {
@@ -2537,11 +2512,6 @@
                     'Chương Lục Danh Tính giúp bạn bước ra khỏi vùng bóng tối của sự rụt rè để tự tin khẳng định dấu ấn cá nhân một cách thanh lịch và đầy thuyết phục. Các tầng câu khẳng định trong chương này nuôi dưỡng lòng tự tin vững chắc, giúp bạn xây dựng hình ảnh cá nhân nhất quán, chuyên nghiệp và cuốn hút. Mọi việc bạn làm đều mang dấu ấn chỉn chu đặc trưng; lời hứa của bạn luôn giữ trọn chữ tín, khiến người khác hoàn toàn yên tâm khi trao gửi niềm tin và cơ hội lớn cho bạn.',
                     'Hãy hình dung khoảnh khắc tên tuổi và những thành quả của bạn được nhắc đến với sự ngưỡng mộ và trân quý. Dù bạn đang theo đuổi con đường học thuật, nghệ thuật, kinh doanh hay bất kỳ lĩnh vực nào, bạn đều tạo dựng được một vị thế vững vàng, một phong cách riêng biệt khiến ai từng tiếp xúc cũng đều nhớ mãi. Cơ hội hợp tác, lời mời danh giá và sự công nhận xứng đáng tự nhiên tìm đến như một lẽ tất yếu.',
                     'Khi ngôi sao Lục Danh Tính khai mở trọn vẹn, bạn không còn phải chật vật đi tìm sự công nhận từ bên ngoài nữa. Chính sự tự tôn, uy tín và hào quang rạng rỡ của bạn đã trở thành tấm danh thiếp quyền lực nhất — mở ra những cánh cửa danh vọng rực rỡ và bền vững theo năm tháng.'
-                ],
-                poeticVerses: [
-                    '“Giữa muôn ngàn ánh nến của thế gian, khí chất độc bản của tôi tỏa sáng theo một cách rất riêng đầy kiêu hãnh.”',
-                    '“Tôi bước đi với phong thái thanh lịch, tự chủ và điềm tĩnh; sự hiện diện của tôi tự nhiên gợi lên sự trân trọng và ngưỡng mộ.”',
-                    '“Tiếng nói của tôi có trọng lượng, giá trị của tôi được ghi nhận và tên tuổi tôi luôn gắn liền với những dấu ấn rực rỡ.”'
                 ]
             },
             {
@@ -2549,21 +2519,16 @@
                 shortTitle: 'Thất Tướng Mạo',
                 starName: 'Ngôi Sao Nhan Sắc',
                 motif: '✦ Biểu Tượng: Chiếc Gương Thần Ánh Trăng',
-                title: 'Thất Tướng Mạo — Tuyệt Tác Nhan Sắc & Thần Thái Khuynh Thành',
+                title: 'Thất Tướng Mạo — Tâm Sinh Tướng & Khí Sắc Hài Hòa',
                 subtitle: '“Khi tâm hồn nở hoa trong sự bình yên và yêu chiều, từng đường nét trên gương mặt cũng được ánh trăng chạm khắc dịu dàng.”',
                 story: [
-                    'Vẻ đẹp của nhân vật chính trong cổ tích luôn khiến cả khu rừng phải nín thở: làn da mịn màng như cánh hoa ban mai đọng sương, đôi mắt sâu thẳm lấp lánh ánh sao trời, nụ cười dịu dàng tựa nắng xuân và dáng vẻ thanh thoát như bước ra từ một bức họa thủy mặc. Vẻ đẹp ấy không hề gượng gạo hay xa cách, mà mang theo một sức sống tươi mới khiến bất cứ ai chạm ánh nhìn cũng cảm thấy say đắm và bình yên.',
-                    'Và người xưa gói gọn vẻ đẹp ấy trong ba chữ kinh điển: “Tâm sinh tướng” — đặt “Thất Tướng Mạo” ở vị trí thứ bảy như một sự kết tinh tự nhiên sau khi đã tu dưỡng nội tâm, trí tuệ và phúc đức. Trong nhân tướng học phương Đông, tướng mạo không chỉ là những đường nét ngũ quan cố định, mà quan trọng hơn cả là “Thần” và “Khí” tỏa ra từ gương mặt và vóc dáng. Một gương mặt có đường nét hài hòa, ánh mắt sáng trong có thần, sắc diện hồng hào tươi nhuận chính là tấm gương phản chiếu một tâm hồn an lạc và một cơ thể tràn đầy sinh khí.',
-                    'Thực tế cho thấy, khi chúng ta sống trong căng thẳng, tự ti hoặc liên tục soi mói khuyết điểm của bản thân trước gương, cơ mặt trở nên căng cứng, ánh mắt mệt mỏi và hào quang tự nhiên cũng bị lu mờ đi. Ngược lại, ngay từ khoảnh khắc bạn học cách ngắm nhìn mình bằng ánh mắt yêu thương và trân trọng, các tế bào bên trong cơ thể bắt đầu thư giãn, tuần hoàn khí huyết trở nên thông suốt và từng đường nét trên gương mặt cũng dần trở nên mềm mại, thanh tú hơn.',
-                    'Chương Thất Tướng Mạo được dệt nên như một nghi thức chăm sóc nhan sắc từ tầng sâu tiềm thức. Từng câu khẳng định nhẹ nhàng đánh thức vẻ đẹp nguyên bản hài hòa nhất của riêng bạn: làn da sáng khỏe mịn màng, đôi mắt long lanh có thần thái cuốn hút, đường nét gương mặt cân đối thanh thoát và vóc dáng cân đối, tràn đầy sức sống. Bạn tự nhiên hình thành những thói quen yêu chiều bản thân tinh tế — từ cách chọn trang phục tôn lên khí chất, cách chăm sóc làn da cho đến nụ cười rạng rỡ luôn nở trên môi.',
-                    'Hãy cảm nhận niềm hạnh phúc khi mỗi buổi sáng đứng trước gương, bạn thực sự say mê vẻ đẹp của chính mình. Không cần phải chạy theo bất kỳ khuôn mẫu rập khuôn nào, bạn tỏa sáng với thần thái quý phái, tự nhiên và cuốn hút khó rời mắt. Khi bạn yêu chiều và tự tin vào dung mạo của mình, thế giới xung quanh cũng phản chiếu lại sự ngưỡng mộ và ưu ái dành cho bạn.',
-                    'Khi ngôi sao Thất Tướng Mạo rực sáng, nhan sắc của bạn trở thành một tuyệt tác hài hòa giữa đường nét bên ngoài và thần thái bên trong — rạng ngời, thanh cao và ngày càng sắc sảo, cuốn hút theo năm tháng.'
-                ],
-                poeticVerses: [
-                    '“Khi tâm hồn tôi nở hoa, từng đường nét trên gương mặt cũng được ánh trăng chạm khắc trở nên thanh tú và hài hòa.”',
-                    '“Đôi mắt tôi có thần sâu thẳm biết nói, làn da sáng mịn tràn đầy sinh khí và nụ cười mang sức hút dịu dàng.”',
-                    '“Tôi say mê vẻ đẹp nguyên bản của chính mình mỗi khi soi gương, tỏa ra thần thái kiêu sa và rạng rỡ tự nhiên.”'
-                ]
+                        'Người xưa không đánh giá một diện mạo bằng những khuôn mẫu rập khuôn, mà nhìn sâu vào cái “Thanh” và cái “Thần” tỏa ra từ tổng thể gương mặt. Đó là lý do “Thất Tướng Mạo” được đặt ở vị trí thứ bảy trong Thập Toàn — như một sự kết tinh tự nhiên sau khi đã tu dưỡng nội tâm, trí tuệ và phúc đức. Có những người không mang đường nét sắc sảo theo chuẩn mực nhất thời, nhưng vừa bước vào phòng đã khiến người đối diện thấy sáng sủa, an tâm và khó rời mắt.',
+                        'Trong nhân tướng học phương Đông, cốt lõi của một diện mạo cuốn hút gói gọn trong ba chữ: “Thần — Khí — Sắc”. Thần nằm ở ánh mắt sáng trong, định tĩnh và có chiều sâu. Khí thể hiện qua phong thái điềm đạm, dáng đứng ngay ngắn và giọng nói trầm ấm, rõ ràng. Sắc là vẻ tươi nhuận, đều màu và tràn đầy sinh khí trên gương mặt — tấm gương trung thực nhất phản chiếu sức khỏe, sự cân bằng và nhịp sống của mỗi người.',
+                        'Bên cạnh Thần – Khí – Sắc, cổ học còn xem trọng sự cân đối của Tam Đình (Thượng Đình nơi trán sáng rộng, Trung Đình nơi sống mũi ngay ngắn vững vàng, Hạ Đình nơi cằm hài hòa) và độ thanh thoát của Ngũ Quan (mắt, mày, mũi, tai, miệng). Khi bên trong bất an, căng thẳng hay thường xuyên tự ti, cơ mặt vô thức siết lại, ánh mắt tán loạn và khí sắc dễ trở nên u tối. Ngược lại, khi tâm trí tĩnh tại và cơ thể được nghỉ ngơi đúng nghĩa, từng đường nét cũng dần giãn ra, trở nên gọn gàng, sáng sủa và hài hòa hơn rõ rệt.',
+                        'Chương Thất Tướng Mạo được dệt nên như một bản nâng cấp toàn diện dựa trên nguyên lý “Tâm sinh tướng” — hoàn thiện diện mạo vốn có của chính bạn từ gốc rễ bên trong ra đến phong thái bên ngoài. Từng câu khẳng định hướng về sự hài hòa của Tam Đình và Ngũ Quan, đánh thức ánh mắt có thần, sắc diện tươi nhuận và dáng vẻ ngay ngắn, tự tại. Bạn tự nhiên giữ được nhịp sinh hoạt lành mạnh, tư thế đĩnh đạc và cách chăm sóc bản thân chỉn chu, khiến vẻ ngoài mỗi ngày một sáng và có chiều sâu hơn.',
+                        'Vẻ đẹp bền vững nhất trong nhân tướng học chính là “phúc tướng” và “thiện cảm” — diện mạo mang lại cảm giác dễ chịu, tin cậy và tôn trọng cho bất kỳ ai tiếp xúc. Không cần gồng mình đóng vai bất kỳ ai, sự đồng nhất giữa nội tâm vững vàng và vẻ ngoài thanh tú, chỉn chu tự khắc tạo nên một sức hút điềm tĩnh, sang trọng và rất riêng.',
+                        'Khi ngôi sao Thất Tướng Mạo rực sáng, tướng mạo của bạn trở thành một tổng thể hài hòa giữa đường nét cân đối, ánh mắt sáng sâu và khí chất thanh cao — càng nhìn càng thấy cuốn hút, càng đi qua năm tháng lại càng chín muồi và quý phái.'
+                    ]
             },
             {
                 num: 'VIII',
@@ -2579,11 +2544,6 @@
                     'Chương Bát Kính Thần đưa bạn trở về trạng thái tĩnh tại và kết nối sâu sắc với trí tuệ vũ trụ bên trong chính mình. Từng tầng âm thanh êm ái xoa dịu những bất an vô cớ, đánh thức trực giác nhạy bén và nuôi dưỡng lòng biết ơn ấm áp trong từng khoảnh khắc hiện tại. Bạn cảm nhận rõ rệt sự che chở, nâng đỡ vô hình của trời đất trên từng chặng đường mình đi qua.',
                     'Hãy hình dung cảm giác an tâm tuyệt đối khi bạn biết rằng mình không bao giờ đơn độc giữa thế gian rộng lớn này. Mọi biến cố tưởng chừng bất ngờ đều được trực giác của bạn cảm nhận trước và chuyển hóa nhẹ nhàng; những nguy cơ tiềm ẩn tự động lùi xa, nhường chỗ cho sự bình an, sáng suốt và may mắn bao bọc lấy bạn.',
                     'Khi ngôi sao Bát Kính Thần tỏa sáng trong tâm thức, bạn bước đi giữa cuộc đời với đôi mắt sáng rõ, trái tim khiêm cung và một niềm tin vững chãi rằng vũ trụ luôn mở rộng vòng tay bảo vệ và dẫn lối bạn đến những bến bờ hạnh phúc nhất.'
-                ],
-                poeticVerses: [
-                    '“Giữa những ngã rẽ của cuộc đời, tiếng nói trực giác bên trong tôi luôn sáng rõ như ngọn đèn pha lê dẫn lối bình an.”',
-                    '“Tôi sống ngay thẳng, khiêm nhường và tinh nhạy trước những tín hiệu tốt đẹp mà vũ trụ dịu dàng gửi đến.”',
-                    '“Tôi luôn cảm thấy được che chở, bảo vệ và vững tâm trên từng bước chân mình đi.”'
                 ]
             },
             {
@@ -2600,11 +2560,6 @@
                     'Chương Cửu Kết Giao thanh lọc trường năng lượng giao tiếp của bạn, giúp bạn tỏa ra sức hút ấm áp, tinh tế và đáng tin cậy. Từng câu khẳng định trong chương này mở rộng vòng tròn nhân duyên lành mạnh: bạn dễ dàng kết nối với những người bạn chân thành, những cộng sự tài năng, những vị quý nhân sẵn lòng nâng đỡ và một tình yêu ngọt ngào, tôn trọng lẫn nhau.',
                     'Hãy cảm nhận niềm hạnh phúc khi xung quanh bạn luôn hiện diện những nụ cười ấm áp, những cuộc trò chuyện truyền cảm hứng và sự thấu hiểu không cần quá nhiều lời giải thích. Đi đến đâu bạn cũng được yêu mến, chào đón và trân trọng; mọi mối quan hệ bước vào cuộc đời bạn đều mang đến niềm vui, sự trưởng thành và những giá trị tốt đẹp song hành.',
                     'Khi ngôi sao Cửu Kết Giao bừng sáng, bạn không bao giờ phải cô độc trên hành trình chinh phục ước mơ. Cả một mạng lưới nhân duyên vàng son và những vị quý nhân tận tâm luôn đồng hành, nâng đỡ và cùng bạn viết nên những chương đời rực rỡ nhất.'
-                ],
-                poeticVerses: [
-                    '“Những tâm hồn đồng điệu, chân thành và tử tế luôn tự nhiên tìm thấy tôi giữa thế gian rộng lớn này.”',
-                    '“Tôi mở lòng đón nhận những người bạn tri kỷ, quý nhân nâng đỡ và tình yêu thương trọn vẹn.”',
-                    '“Sự chân thành và duyên dáng của tôi khiến mọi cuộc gặp gỡ đều trở thành những kỷ niệm ấm áp và đáng trân quý.”'
                 ]
             },
             {
@@ -2621,11 +2576,6 @@
                     'Chương Thập Dưỡng Sinh được biên soạn như một liều thuốc tiên dịu dàng xoa dịu toàn bộ hệ thần kinh của bạn. Từng tần số âm thanh êm ái đưa cơ thể bạn bước vào trạng thái thư giãn sâu: từng thớ cơ căng cứng được thả lỏng, nhịp thở trở nên chậm rãi và sâu lắng, giấc ngủ ban đêm trở nên êm đềm, trọn vẹn để mỗi sớm mai thức dậy bạn đều cảm thấy nhẹ bẫng, tươi mới và tràn đầy sinh lực.',
                     'Hãy hình dung cơ thể bạn như một thánh đường linh thiêng luôn được yêu thương, lắng nghe và chăm sóc đúng cách. Bạn tự nhiên yêu thích lối sống lành mạnh, tận hưởng những bữa ăn bổ dưỡng, vận động nhẹ nhàng và giữ cho tâm trí luôn lạc quan, thư thái. Nguồn sinh lực dồi dào từ bên trong giúp làn da bạn luôn tươi tắn, ánh mắt rạng ngời và thanh xuân như được lưu giữ mãi theo thời gian.',
                     'Khi ngôi sao thứ mười — Thập Dưỡng Sinh — hoàn tất vòng tròn ánh sáng cùng chín ngôi sao trước đó, bức tranh Thập Toàn Thập Mỹ bên trong bạn chính thức viên mãn. Thân khỏe, tâm an, trí sáng, vận thông và phúc dày — bạn đứng giữa cuộc đời như một tuyệt tác trọn vẹn, sẵn sàng đón nhận và tận hưởng mọi phép màu rực rỡ nhất dành riêng cho mình.'
-                ],
-                poeticVerses: [
-                    '“Tôi lắng nghe và nâng niu cơ thể mình bằng nhịp sống cân bằng, thư thái sau mỗi ngày dài.”',
-                    '“Giấc ngủ của tôi sâu, êm ái và chữa lành; mỗi sớm mai thức dậy tôi đều cảm thấy cơ thể nhẹ bẫng và tràn đầy nhựa sống.”',
-                    '“Thân, tâm và trí của tôi hòa làm một bản giao hưởng bình yên, khỏe khoắn và rạng ngời sức sống viên mãn.”'
                 ]
             }
         ];
@@ -2707,10 +2657,6 @@
             document.getElementById('pd-ch-sub').textContent = layer.subtitle;
             document.getElementById('pd-ch-story').innerHTML = layer.story.map(p => `<p>${p}</p>`).join('');
 
-            const poeticEl = document.getElementById('pd-ch-poetic-stream');
-            if (poeticEl && layer.poeticVerses) {
-                poeticEl.innerHTML = layer.poeticVerses.map(v => `<p class="pl-4 border-l border-champagne/50">${v}</p>`).join('');
-            }
 
             const addChBtn = document.getElementById('pd-add-chapter-btn');
             if (addChBtn) {
@@ -3176,7 +3122,16 @@
         // ==========================================
         // 7. BAG DRAWER & SMART COMBO CHECKOUT
         // ==========================================
-        let bagItems = [];
+        const BAG_STORAGE_KEY = 'charmaine_bag_v1';
+        let bagItems = (() => {
+            try {
+                const raw = localStorage.getItem(BAG_STORAGE_KEY);
+                const parsed = raw ? JSON.parse(raw) : [];
+                return Array.isArray(parsed) ? parsed : [];
+            } catch (_) {
+                return [];
+            }
+        })();
 
         function calculateBagPricing() {
             const rawTotal = bagItems.reduce((sum, i) => sum + i.price, 0);
@@ -3391,12 +3346,12 @@
                 const allIncluded = hasFullBundle || preset.indices.every(idx => selectedIds.has(`thaptoan-ch-${idx + 1}`));
                 if (allIncluded) {
                     btn.textContent = '✓ Đã có';
-                    btn.classList.add('btn-champagne');
+                    btn.classList.add('btn-gold');
                     btn.classList.remove('btn-outline-gold');
                 } else {
                     btn.textContent = '+ Thêm';
                     btn.classList.add('btn-outline-gold');
-                    btn.classList.remove('btn-champagne');
+                    btn.classList.remove('btn-gold');
                 }
             });
         }
@@ -3422,6 +3377,9 @@
         }
 
         function updateBag() {
+            try {
+                localStorage.setItem(BAG_STORAGE_KEY, JSON.stringify(bagItems));
+            } catch (_) {}
             document.getElementById('bag-badge').textContent = bagItems.length;
             updateComboProgressHint();
             const listEl = document.getElementById('bag-list');
@@ -3669,6 +3627,10 @@
             setTimeout(() => {
                 openVelvetCurtains(true);
             }, 1050);
+
+            setTimeout(() => {
+                showAmbientHintOnce();
+            }, 2400);
         };
 
         // ==========================================
@@ -3739,7 +3701,34 @@
             }, stepMs);
         }
 
+        let ambientHintTimer = null;
+
+        function dismissAmbientHint() {
+            const tip = document.getElementById('ambient-hint-tooltip');
+            if (!tip) return;
+            if (ambientHintTimer) {
+                clearTimeout(ambientHintTimer);
+                ambientHintTimer = null;
+            }
+            tip.classList.add('opacity-0', '-translate-y-1');
+            tip.classList.remove('opacity-100', 'translate-y-0');
+        }
+
+        function showAmbientHintOnce() {
+            if (isAmbientPlaying) return;
+            try {
+                if (sessionStorage.getItem('charmaine_ambient_hint_seen') === '1') return;
+                sessionStorage.setItem('charmaine_ambient_hint_seen', '1');
+            } catch (_) {}
+            const tip = document.getElementById('ambient-hint-tooltip');
+            if (!tip) return;
+            tip.classList.remove('opacity-0', '-translate-y-1');
+            tip.classList.add('opacity-100', 'translate-y-0');
+            ambientHintTimer = setTimeout(dismissAmbientHint, 6000);
+        }
+
         function toggleEnchantedAudio() {
+            dismissAmbientHint();
             const btn = document.getElementById('ambient-toggle-btn');
             const disc = document.getElementById('vinyl-icon');
             const label = document.getElementById('ambient-label');
