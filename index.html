@@ -2308,13 +2308,6 @@
                 </div>
             </div>
 
-            <div>
-                <label for="customer-contact" class="block text-[11px] text-ivory/75 mb-1.5">
-                    Email / Tài khoản nhận file (tùy chọn)
-                </label>
-                <input id="customer-contact" type="text" placeholder="Email nhận file Drive (không bắt buộc)" class="w-full px-3.5 py-2.5 surface-pill focus:border-champagne focus:outline-none text-xs text-ivory placeholder:text-ivory/40 rounded-sm">
-            </div>
-
             <button id="copy-order-btn" onclick="copyCheckoutOrder()" class="w-full btn-gold py-3 text-xs uppercase tracking-[0.14em] font-medium rounded-sm flex items-center justify-center gap-2">
                 <i class="fa-regular fa-copy"></i>
                 <span>Sao Chép Đơn Đặt Hàng</span>
@@ -3451,9 +3444,6 @@
         }
 
         function copyCheckoutOrder() {
-            const contactEl = document.getElementById('customer-contact');
-            const contact = contactEl ? contactEl.value.trim() : '';
-
             const pricing = calculateBagPricing();
             const showIndex = bagItems.length > 1;
             const lines = bagItems.map((item, idx) => {
@@ -3477,8 +3467,7 @@
             const discountLine = pricing.discountAmount > 0
                 ? `\nƯu đãi: ${pricing.discountLabel.replace(/^✦\s*/, '')} (-${formatPrice(pricing.discountAmount)})`
                 : '';
-            const contactLine = contact ? `\nNhận file: ${contact}` : '';
-            const text = `✦ CHARMAINE — ĐƠN ĐẶT ẤN PHẨM${contactLine}\n\n${lines}\n\n────────────────────${discountLine}\nTổng thanh toán: ${formatPrice(pricing.finalTotal)}`;
+            const text = `✦ CHARMAINE — ĐƠN ĐẶT ẤN PHẨM\n\n${lines}\n\n────────────────────${discountLine}\nTổng thanh toán: ${formatPrice(pricing.finalTotal)}`;
 
             const fallbackCopy = () => {
                 const ta = document.createElement('textarea');
