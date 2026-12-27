@@ -1,4 +1,4 @@
-\<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
@@ -2670,8 +2670,11 @@
             const targetIdx = selectedModalChapterIdx + delta;
             if (targetIdx >= 0 && targetIdx < layersList.length) {
                 selectPageChapter(targetIdx, true);
-                const reader = document.getElementById('pd-chapters-wrapper');
-                if (reader) reader.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                const target = document.getElementById('pd-chapter-strip') || document.getElementById('vellum-reader-card');
+                if (target) {
+                    const top = target.getBoundingClientRect().top + window.scrollY - 84;
+                    window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+                }
             }
         }
 
