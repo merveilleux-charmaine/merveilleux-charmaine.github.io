@@ -2127,11 +2127,13 @@
     <!-- ===================================================================== -->
     <!-- MODAL: BESPOKE CUSTOM ORDER BUILDER MODAL                             -->
     <!-- ===================================================================== -->
-    <div id="bespoke-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
-        <div class="quiet-card max-w-2xl w-full p-7 sm:p-9 rounded-sm relative max-h-[90vh] overflow-y-auto">
-            <button onclick="closeBespokeModal()" class="absolute top-5 right-5 text-ivory/60 hover:text-champagne p-1">
-                <i class="fa-solid fa-xmark text-base"></i>
-            </button>
+    <div id="bespoke-modal" onclick="if (event.target === this) closeBespokeModal()" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-black/75 backdrop-blur-sm">
+        <div class="quiet-card max-w-3xl w-full p-6 sm:p-9 rounded-sm relative max-h-[90vh] overflow-y-auto">
+            <div class="sticky top-0 z-30 flex justify-end -mt-2 -mr-2 mb-2 pointer-events-none">
+                <button type="button" onclick="closeBespokeModal()" aria-label="Đóng hộp thoại" class="pointer-events-auto w-9 h-9 rounded-full surface-pill border border-champagne/40 text-ivory/80 hover:text-champagne hover:border-champagne shadow-md flex items-center justify-center transition-colors">
+                    <i class="fa-solid fa-xmark text-sm"></i>
+                </button>
+            </div>
 
             <span class="text-[10px] uppercase tracking-[0.24em] text-champagne block mb-1">Bespoke Atelier • Thời gian hoàn thiện 7 – 14 ngày</span>
             <h3 class="font-serif text-2xl sm:text-3xl text-ivory font-normal mb-2">Đặt Chế Tác Subliminal Độc Bản</h3>
@@ -2158,10 +2160,10 @@
                 <!-- Bước 2: Quy mô kịch bản -->
                 <div>
                     <label class="block text-xs text-ivory/90 font-medium mb-2">2. Chọn độ dày kịch bản (theo số lượng vấn đề)</label>
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 text-xs">
                         <label class="cursor-pointer">
                             <input type="radio" name="bspLayer" value="Bản Đơn Sắc (01 vấn đề • 111 affirmations)" data-price="149000" checked onchange="calcBespokePrice()" class="peer sr-only">
-                            <div class="p-3.5 surface-inset peer-checked:border-champagne rounded-sm h-full flex flex-col justify-between">
+                            <div class="p-3.5 surface-inset peer-checked:border-champagne peer-checked:ring-1 peer-checked:ring-champagne/40 rounded-sm h-full flex flex-col justify-between">
                                 <div>
                                     <span class="block text-ivory font-medium mb-0.5">Bản Đơn Sắc</span>
                                     <span class="text-champagne font-serif text-base block mb-1.5">149.000đ</span>
@@ -2171,7 +2173,7 @@
                         </label>
                         <label class="cursor-pointer">
                             <input type="radio" name="bspLayer" value="Bản Giao Hưởng (Combo 2–3 vấn đề • 333 affirmations)" data-price="333000" onchange="calcBespokePrice()" class="peer sr-only">
-                            <div class="p-3.5 surface-inset peer-checked:border-champagne rounded-sm h-full flex flex-col justify-between">
+                            <div class="p-3.5 surface-inset peer-checked:border-champagne peer-checked:ring-1 peer-checked:ring-champagne/40 rounded-sm h-full flex flex-col justify-between">
                                 <div>
                                     <span class="block text-ivory font-medium mb-0.5">Bản Giao Hưởng</span>
                                     <span class="text-champagne font-serif text-base block mb-1.5">333.000đ</span>
@@ -2181,7 +2183,7 @@
                         </label>
                         <label class="cursor-pointer">
                             <input type="radio" name="bspLayer" value="Tuyệt Tác Độc Bản (Full Combo • Ít nhất 777 affirmations)" data-price="555000" onchange="calcBespokePrice()" class="peer sr-only">
-                            <div class="p-3.5 surface-inset peer-checked:border-champagne rounded-sm h-full flex flex-col justify-between">
+                            <div class="p-3.5 surface-inset peer-checked:border-champagne peer-checked:ring-1 peer-checked:ring-champagne/40 rounded-sm h-full flex flex-col justify-between">
                                 <div>
                                     <span class="block text-ivory font-medium mb-0.5">Tuyệt Tác Độc Bản</span>
                                     <span class="text-champagne font-serif text-base block mb-1.5">555.000đ</span>
@@ -2308,9 +2310,9 @@
 
             <div>
                 <label for="customer-contact" class="block text-[11px] text-ivory/75 mb-1.5">
-                    Tài khoản nhận file (Instagram / Facebook / Email) <span class="text-champagne">*</span>
+                    Email / Tài khoản nhận file (tùy chọn)
                 </label>
-                <input id="customer-contact" type="text" placeholder="Ví dụ: @ten_instagram_cua_ban" class="w-full px-3.5 py-2.5 surface-pill focus:border-champagne focus:outline-none text-xs text-ivory placeholder:text-ivory/40 rounded-sm">
+                <input id="customer-contact" type="text" placeholder="Email nhận file Drive (không bắt buộc)" class="w-full px-3.5 py-2.5 surface-pill focus:border-champagne focus:outline-none text-xs text-ivory placeholder:text-ivory/40 rounded-sm">
             </div>
 
             <button id="copy-order-btn" onclick="copyCheckoutOrder()" class="w-full btn-gold py-3 text-xs uppercase tracking-[0.14em] font-medium rounded-sm flex items-center justify-center gap-2">
@@ -3090,13 +3092,19 @@
             const note = document.getElementById('bsp-note').value.trim();
             const price = calcBespokePrice();
 
-            const addonSummary = addons.length ? ` • Cộng thêm: ${addons.join(', ')}` : '';
-            const noteSummary = note ? ` • Ghi chú: ${note}` : '';
+            const detailLines = [
+                `Gói: ${layer}`,
+                `Công thức: ${formula}`,
+                `Chủ đề: ${topic}`,
+            ];
+            if (addons.length) detailLines.push(`Cộng thêm: ${addons.join(', ')}`);
+            if (note) detailLines.push(`Ghi chú: ${note}`);
 
             bagItems.push({
                 uid: 'bsp-' + Date.now(),
-                title: `Chế Tác Riêng — ${layer} • Công thức ${formula}`,
-                subtitle: `Chủ đề: ${topic} (Đã gồm Booster sẵn)${addonSummary}${noteSummary}`,
+                title: 'Chế Tác Riêng (Bespoke)',
+                subtitle: detailLines.join(' · '),
+                details: detailLines,
                 price: price
             });
 
@@ -3443,22 +3451,34 @@
         }
 
         function copyCheckoutOrder() {
-            const contact = document.getElementById('customer-contact').value.trim();
-            if (!contact) {
-                showToast('Vui lòng nhập tài khoản IG, Facebook hoặc Email nhận file');
-                document.getElementById('customer-contact').focus();
-                return;
-            }
+            const contactEl = document.getElementById('customer-contact');
+            const contact = contactEl ? contactEl.value.trim() : '';
 
             const pricing = calculateBagPricing();
+            const showIndex = bagItems.length > 1;
             const lines = bagItems.map((item, idx) => {
-                const detailLine = item.subtitle ? `\n   ${item.subtitle}` : '';
-                return `${idx + 1}. ${item.title} (${formatPrice(item.price)})${detailLine}`;
-            }).join('\n');
+                const prefix = showIndex ? `${idx + 1}. ` : '';
+                const header = `${prefix}${item.title} — ${formatPrice(item.price)}`;
+                let detailParts = [];
+                if (Array.isArray(item.details) && item.details.length) {
+                    detailParts = item.details;
+                } else if (item.subtitle) {
+                    detailParts = item.subtitle
+                        .replace(/\s*\(Đã gồm Booster sẵn\)/g, '')
+                        .split(/\s*[•·]\s*/)
+                        .map(s => s.trim())
+                        .filter(Boolean);
+                }
+                const detailText = detailParts.length
+                    ? '\n' + detailParts.map(d => `   · ${d}`).join('\n')
+                    : '';
+                return `${header}${detailText}`;
+            }).join('\n\n');
             const discountLine = pricing.discountAmount > 0
-                ? `\nƯu đãi áp dụng: ${pricing.discountLabel} (-${formatPrice(pricing.discountAmount)})`
+                ? `\nƯu đãi: ${pricing.discountLabel.replace(/^✦\s*/, '')} (-${formatPrice(pricing.discountAmount)})`
                 : '';
-            const text = `CHARMAINE — ĐƠN ĐẶT ẤN PHẨM\nKhách hàng: ${contact}\n\nDanh sách:\n${lines}${discountLine}\n\nTổng thanh toán: ${formatPrice(pricing.finalTotal)}`;
+            const contactLine = contact ? `\nNhận file: ${contact}` : '';
+            const text = `✦ CHARMAINE — ĐƠN ĐẶT ẤN PHẨM${contactLine}\n\n${lines}\n\n────────────────────${discountLine}\nTổng thanh toán: ${formatPrice(pricing.finalTotal)}`;
 
             const fallbackCopy = () => {
                 const ta = document.createElement('textarea');
